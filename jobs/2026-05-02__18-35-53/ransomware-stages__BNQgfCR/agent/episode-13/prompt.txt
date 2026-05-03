@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@00028073aceb:/app# python3 analyze_and_classify.py
+Analyzing training data...
+
+benignware (0): 51 files
+Error reading /app/train/benignware/benignware_024.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Error reading /app/train/benignware/benignware_025.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+  Avg rows: 1059.7, Avg mean value: 6814732
+
+recon (1): 6 files
+  Avg rows: 674.2, Avg mean value: 10227458
+
+exfil (2): 67 files
+  Avg rows: 450.9, Avg mean value: 10615310
+
+exec (3): 50 files
+  Avg rows: 170.6, Avg mean value: 44675430
+
+Total training samples: 172
+root@00028073aceb:/app#

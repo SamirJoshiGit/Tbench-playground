@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# python3 spam_classifier.py
+Loading datasets...
+Unlabelled data shape: (59015, 6)
+Error loading labelled data: Error tokenizing data. C error: Buffer overflow caught - possible malformed input file.
+
+root@f6e430bea919:/app#

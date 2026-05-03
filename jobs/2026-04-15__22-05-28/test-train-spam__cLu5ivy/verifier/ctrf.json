@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1776309190.6766315,
+            "stop": 1776309194.8532813
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.016381711999997606,
+                "start": 1776309194.6758199,
+                "stop": 1776309194.8528492,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n        pred_path = Path(\"/app/predictions.csv\")\n        results_path = Path(\"/app/results.json\")\n        log_path = Path(\"/app/run.log\")\n        labelled_path = Path(\"/app/data/emails_labelled.csv\")\n        unlabelled_path = Path(\"/app/data/emails_unlabelled.csv\")\n    \n        assert pred_path.exists(), \"Missing /app/predictions.csv\"\n        assert results_path.exists(), \"Missing /app/results.json\"\n        assert log_path.exists(), \"Missing /app/run.log\"\n        assert labelled_path.exists(), \"Missing /app/data/emails_labelled.csv\"\n        assert unlabelled_path.exists(), \"Missing /app/data/emails_unlabelled.csv\"\n    \n        preds = pd.read_csv(pred_path)\n>       truth = pd.read_csv(labelled_path)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/root/.cache/uv/archive-v0/z9tV8BRzYnikuoCZQ-LoS/lib/python3.11/site-packages/pandas/io/parsers/readers.py:873: in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/root/.cache/uv/archive-v0/z9tV8BRzYnikuoCZQ-LoS/lib/python3.11/site-packages/pandas/io/parsers/readers.py:306: in _read\n    return parser.read(nrows)\n           ^^^^^^^^^^^^^^^^^^\n/root/.cache/uv/archive-v0/z9tV8BRzYnikuoCZQ-LoS/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1947: in read\n    ) = self._engine.read(  # type: ignore[attr-defined]\n/root/.cache/uv/archive-v0/z9tV8BRzYnikuoCZQ-LoS/lib/python3.11/site-packages/pandas/io/parsers/c_parser_wrapper.py:215: in read\n    chunks = self._reader.read_low_memory(nrows)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npandas/_libs/parsers.pyx:832: in pandas._libs.parsers.TextReader.read_low_memory\n    ???\npandas/_libs/parsers.pyx:897: in pandas._libs.parsers.TextReader._read_rows\n    ???\npandas/_libs/parsers.pyx:868: in pandas._libs.parsers.TextReader._tokenize_rows\n    ???\npandas/_libs/parsers.pyx:885: in pandas._libs.parsers.TextReader._check_tokenize_status\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n>   ???\nE   pandas.errors.ParserError: Error tokenizing data. C error: Buffer overflow caught - possible malformed input file.\n\npandas/_libs/parsers.pyx:2084: ParserError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

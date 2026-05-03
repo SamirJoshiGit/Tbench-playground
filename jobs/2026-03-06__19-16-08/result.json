@@ -1,0 +1,33 @@
+{
+    "id": "ff5bc3a6-e711-404f-a816-0b7e5da5d6fa",
+    "started_at": "2026-03-06T19:16:08.691027",
+    "finished_at": "2026-03-06T19:16:49.888458",
+    "n_total_trials": 5,
+    "stats": {
+        "n_trials": 5,
+        "n_errors": 0,
+        "evals": {
+            "oracle__terminal-bench": {
+                "n_trials": 5,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "openssl-selfsigned-cert__SMQ6EJL",
+                            "openssl-selfsigned-cert__AESjCSd",
+                            "openssl-selfsigned-cert__TizrLNK",
+                            "openssl-selfsigned-cert__7m3fbqF",
+                            "openssl-selfsigned-cert__b6ZqovE"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        }
+    }
+}

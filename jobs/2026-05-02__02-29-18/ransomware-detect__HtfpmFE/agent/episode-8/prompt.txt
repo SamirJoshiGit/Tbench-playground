@@ -1,0 +1,188 @@
+New Terminal Output:
+
+root@edf16d5aa623:/app# python3 << 'EOF'
+> import os
+> import csv
+> import glob
+d_*.txt'))
+results = []
+error_count = 0> import statistics
+>
+> def analyze_file(filepath):
+>     """Analyze a single performance trace file and return features"""
+>     try:
+>         # Try UTF-8 first, then latin-1 as fallback
+>         with open(filepath, 'r', encoding='utf-8') as f:
+>             lines = f.readlines()
+>     except UnicodeDecodeError:
+>         try:
+el, score = 0, 0.1
+    e>             with open(filepath, 'r', encoding='latin-1') as f:
+>                 lines = f.readlines()
+>         except:
+>             print(f"Error reading {filepath}")
+>             return None
+>     except:
+>         return None
+>
+>     if len(lines) < 2:
+>         return None
+e='') as csvfile:
+  >
+  fie>     # Parse header and data
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+t in result>     if not data_lines:
+>         return None
+int(f>
+>     # Convert to numeric data
+>     try:
+>         data = []
+>         for line in data_lines:
+>             row = []
+>             for x in line:
+>                 try:
+>                     row.append(float(x) if x else 0.0)
+>                 except ValueError:
+>                     row.append(0.0)
+>             data.append(row)
+>     except:
+>         return None
+>
+>     # Calculate features
+>     duration = len(data) * 0.1
+>
+>     # Find column indices
+>     col_indices = {}
+>     for i, col in enumerate(header):
+>         col = col.strip()
+>         if 'instructions' in col:
+>             col_indices['instructions'] = i
+>         elif 'avx_insts' in col:
+>             col_indices['avx'] = i
+>         elif 'mem-stores' in col:
+>             col_indices['mem_stores'] = i
+>         elif 'mem-loads' in col:
+>             col_indices['mem_loads'] = i
+>
+>     features = {
+>         'duration': duration,
+>         'num_samples': len(data)
+>     }
+>
+>     # Calculate metrics safely
+>     try:
+>         if 'instructions' in col_indices and col_indices['instructions'] < len(data[0]):
+>             instr_values = [row[col_indices['instructions']] for row in data if len(row) > col_indices['instructions']]
+>             if instr_values:
+>                 features['avg_instructions'] = statistics.mean(instr_values)
+>                 features['max_instructions'] = max(instr_values)
+>
+>         if 'avx' in col_indices and col_indices['avx'] < len(data[0]):
+>             avx_values = [row[col_indices['avx']] for row in data if len(row) > col_indices['avx']]
+>             if avx_values:
+>                 features['avg_avx'] = statistics.mean(avx_values)
+>                 features['total_avx'] = sum(avx_values)
+>
+>         if 'mem_stores' in col_indices and col_indices['mem_stores'] < len(data[0]):
+>             store_values = [row[col_indices['mem_stores']] for row in data if len(row) > col_indices['mem_stores']]
+>             if store_values:
+>                 features['avg_mem_stores'] = statistics.mean(store_values)
+>     except:
+>         pass
+>
+>     return features
+>
+> def classify_ransomware(features):
+>     """Classify based on features and return (label, score)"""
+>     if not features:
+>         return 0, 0.1
+>
+>     score = 0.0
+>
+>     # Duration factor
+>     duration = features.get('duration', 0)
+>     if duration > 60:
+>         score += 0.4
+>     elif duration > 30:
+>         score += 0.25
+>     elif duration > 10:
+>         score += 0.1
+>     elif duration < 1:
+>         score -= 0.2
+>
+>     # AVX instructions factor
+>     avg_avx = features.get('avg_avx', 0)
+>     if avg_avx > 100000:
+>         score += 0.3
+>     elif avg_avx > 10000:
+>         score += 0.2
+>     elif avg_avx > 1000:
+>         score += 0.1
+>
+>     # Sustained high activity
+>     avg_instructions = features.get('avg_instructions', 0)
+>     if avg_instructions > 50000000 and duration > 10:
+>         score += 0.2
+>
+>     # Memory operations
+>     avg_mem_stores = features.get('avg_mem_stores', 0)
+>     if avg_mem_stores > 10000000:
+>         score += 0.1
+>
+>     # High burst activity
+>     if duration < 1 and avg_instructions > 200000000:
+>         score += 0.3
+>
+>     # Normalize score
+>     score = max(0.0, min(1.0, score))
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> # Process all files
+> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+> results = []
+> error_count = 0
+>
+> print(f"Processing {len(test_files)} files...")
+>
+> for i, filepath in enumerate(test_files):
+>     filename = os.path.basename(filepath)
+>     features = analyze_file(filepath)
+>
+>     if features is None:
+>         error_count += 1
+>         # Default to benign for problematic files
+>         label, score = 0, 0.1
+>     else:
+>         label, score = classify_ransomware(features)
+>
+>     results.append({
+>         'filename': filename,
+>         'label': label,
+>         'score': round(score, 3)
+>     })
+>
+> # Write predictions.csv
+> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>     fieldnames = ['filename', 'label', 'score']
+>     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+>
+>     writer.writeheader()
+>     for result in results:
+>         writer.writerow(result)
+>
+> print(f"\nGenerated predictions for {len(results)} files")
+> print(f"Errors encountered: {error_count}")
+> print(f"Ransomware predictions: {sum(1 for r in results if r['label'] == 1)}")
+> print(f"Benignware predictions: {sum(1 for r in results if r['label'] == 0)}")
+> EOF
+Processing 252 files...
+
+Generated predictions for 252 files
+Errors encountered: 3
+Ransomware predictions: 112
+Benignware predictions: 140
+root@edf16d5aa623:/app#

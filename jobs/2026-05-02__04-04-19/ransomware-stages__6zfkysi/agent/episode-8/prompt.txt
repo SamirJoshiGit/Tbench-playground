@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# # Let's examine some longer files to see sustained patterns
+root@aaa43afc2cf4:/app# echo "=== Long files sample ==="
+=== Long files sample ===
+root@aaa43afc2cf4:/app# for f in test/unlabelled_{037,050,069}.txt; do echo "File: $f"; wc -l $f; echo "First data line:"; head -3 $f | tail -1; echo "Last data
+ line:"; tail -1 $f; echo; done
+File: test/unlabelled_037.txt
+3178 test/unlabelled_037.txt
+First data line:
+0.2,28104,29694,43232,18780,84870,16700,449,0,27610,31577,36261,78554,0,287477,58243,76,
+Last data line:
+317.7,0,0,0,0,18901287,3317951,2538,0,0,0,0,0,0,0,0,0,
+
+File: test/unlabelled_050.txt
+4189 test/unlabelled_050.txt
+First data line:
+0.2,38887,40895,72926,29906,133925,26816,458,0,34084,38409,43311,94687,0,254147,56650,238,
+Last data line:
+418.8,190257,200294,275482,123323,0,0,0,0,0,0,0,0,0,0,0,0,
+
+File: test/unlabelled_069.txt
+3993 test/unlabelled_069.txt
+First data line:
+0.2,47832,50611,81712,34528,83881,16553,449,0,27983,31829,36555,79242,0,216235,48283,718,
+Last data line:
+399.2,0,0,0,0,0,0,0,0,0,0,0,0,0,88450,27069,449,
+
+root@aaa43afc2cf4:/app#

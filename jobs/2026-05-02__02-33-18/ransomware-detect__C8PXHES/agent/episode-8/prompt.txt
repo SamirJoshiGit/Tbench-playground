@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@6312a48aa8d7:/app# python3 -c "
+> import os
+> import csv
+> import glob
+>
+> # Get all files
+> files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+> print(f'Found {len(files)} files')
+>
+> # Quick analysis of a few files
+> for i in [0, 1, 10]:
+>     filepath = files[i]
+>     filename = os.path.basename(filepath)
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>     print(f'{filename}: {len(lines)} lines')
+>     if len(lines) > 1:
+>         # Parse first data line
+>         data_line = lines[1].strip().split(',')
+>         print(f'  Time: {data_line[0]}, Instructions: {data_line[5] if len(data_line) > 5 else "N/A"}')
+> "
+Found 252 files
+unlabelled_000.txt: 589 lines
+  Time: 0.1, Instructions: 9817616
+unlabelled_001.txt: 3 lines
+  Time: 0.1, Instructions: 0
+unlabelled_010.txt: 4189 lines
+  Time: 0.1, Instructions: 36999
+root@6312a48aa8d7:/app#

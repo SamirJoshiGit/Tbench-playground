@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@42c328a05150:/app# ls -la /app/predictions.csv
+-rw-r--r-- 1 root root 7407 May  2 07:40 /app/predictions.csv
+root@42c328a05150:/app#

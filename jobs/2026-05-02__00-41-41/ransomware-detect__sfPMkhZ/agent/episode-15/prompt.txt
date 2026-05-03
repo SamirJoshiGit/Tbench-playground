@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@49629b4914ff:/app# python3 classify_all_fixed.py
+Analyzing all 252 files...
+
+Classification complete! Results written to /app/predictions.csv
+Classified 98 as ransomware (1)
+Classified 154 as benignware (0)
+root@49629b4914ff:/app#

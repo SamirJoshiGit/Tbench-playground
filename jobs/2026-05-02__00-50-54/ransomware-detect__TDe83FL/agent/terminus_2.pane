@@ -1,0 +1,1028 @@
+[?2004hroot@b98ec93030a9:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@b98ec93030a9:/app# clear
+[?2004l[H[J[3J[?2004hroot@b98ec93030a9:/app# ls -la /app/test/
+[?2004ltotal 14296
+drwxr-xr-x 1 root root  12288 May  2 05:41 [0m[01;34m.[0m
+drwxr-xr-x 1 root root   4096 May  2 05:41 [01;34m..[0m
+-rw-r--r-- 1 root root  16920 May  2 05:41 unlabelled_000.txt
+-rw-r--r-- 1 root root 173626 May  2 05:41 unlabelled_001.txt
+-rw-r--r-- 1 root root  16671 May  2 05:41 unlabelled_002.txt
+-rw-r--r-- 1 root root    565 May  2 05:41 unlabelled_003.txt
+-rw-r--r-- 1 root root    589 May  2 05:41 unlabelled_004.txt
+-rw-r--r-- 1 root root  10846 May  2 05:41 unlabelled_005.txt
+-rw-r--r-- 1 root root    557 May  2 05:41 unlabelled_006.txt
+-rw-r--r-- 1 root root   8796 May  2 05:41 unlabelled_007.txt
+-rw-r--r-- 1 root root  78111 May  2 05:41 unlabelled_008.txt
+-rw-r--r-- 1 root root    523 May  2 05:41 unlabelled_009.txt
+-rw-r--r-- 1 root root  11223 May  2 05:41 unlabelled_010.txt
+-rw-r--r-- 1 root root    566 May  2 05:41 unlabelled_011.txt
+-rw-r--r-- 1 root root  36765 May  2 05:41 unlabelled_012.txt
+-rw-r--r-- 1 root root 101466 May  2 05:41 unlabelled_013.txt
+-rw-r--r-- 1 root root    575 May  2 05:41 unlabelled_014.txt
+-rw-r--r-- 1 root root  61984 May  2 05:41 unlabelled_015.txt
+-rw-r--r-- 1 root root  66150 May  2 05:41 unlabelled_016.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_017.txt
+-rw-r--r-- 1 root root 188904 May  2 05:41 unlabelled_018.txt
+-rw-r--r-- 1 root root  33700 May  2 05:41 unlabelled_019.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_020.txt
+-rw-r--r-- 1 root root  92398 May  2 05:41 unlabelled_021.txt
+-rw-r--r-- 1 root root 118108 May  2 05:41 unlabelled_022.txt
+-rw-r--r-- 1 root root  18807 May  2 05:41 unlabelled_023.txt
+-rw-r--r-- 1 root root  88848 May  2 05:41 unlabelled_024.txt
+-rw-r--r-- 1 root root  90969 May  2 05:41 unlabelled_025.txt
+-rw-r--r-- 1 root root  91675 May  2 05:41 unlabelled_026.txt
+-rw-r--r-- 1 root root    570 May  2 05:41 unlabelled_027.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_028.txt
+-rw-r--r-- 1 root root    575 May  2 05:41 unlabelled_029.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_030.txt
+-rw-r--r-- 1 root root  93122 May  2 05:41 unlabelled_031.txt
+-rw-r--r-- 1 root root    570 May  2 05:41 unlabelled_032.txt
+-rw-r--r-- 1 root root 173957 May  2 05:41 unlabelled_033.txt
+-rw-r--r-- 1 root root  71507 May  2 05:41 unlabelled_034.txt
+-rw-r--r-- 1 root root  33341 May  2 05:41 unlabelled_035.txt
+-rw-r--r-- 1 root root  79337 May  2 05:41 unlabelled_036.txt
+-rw-r--r-- 1 root root 201266 May  2 05:41 unlabelled_037.txt
+-rw-r--r-- 1 root root 112380 May  2 05:41 unlabelled_038.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_039.txt
+-rw-r--r-- 1 root root  75313 May  2 05:41 unlabelled_040.txt
+-rw-r--r-- 1 root root    594 May  2 05:41 unlabelled_041.txt
+-rw-r--r-- 1 root root 115263 May  2 05:41 unlabelled_042.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_043.txt
+-rw-r--r-- 1 root root  44399 May  2 05:41 unlabelled_044.txt
+-rw-r--r-- 1 root root  92997 May  2 05:41 unlabelled_045.txt
+-rw-r--r-- 1 root root  33694 May  2 05:41 unlabelled_046.txt
+-rw-r--r-- 1 root root  66614 May  2 05:41 unlabelled_047.txt
+-rw-r--r-- 1 root root 173990 May  2 05:41 unlabelled_048.txt
+-rw-r--r-- 1 root root 115277 May  2 05:41 unlabelled_049.txt
+-rw-r--r-- 1 root root 115012 May  2 05:41 unlabelled_050.txt
+-rw-r--r-- 1 root root    577 May  2 05:41 unlabelled_051.txt
+-rw-r--r-- 1 root root    571 May  2 05:41 unlabelled_052.txt
+-rw-r--r-- 1 root root  90144 May  2 05:41 unlabelled_053.txt
+-rw-r--r-- 1 root root    563 May  2 05:41 unlabelled_054.txt
+-rw-r--r-- 1 root root 434440 May  2 05:41 unlabelled_055.txt
+-rw-r--r-- 1 root root  16116 May  2 05:41 unlabelled_056.txt
+-rw-r--r-- 1 root root  71264 May  2 05:41 unlabelled_057.txt
+-rw-r--r-- 1 root root    574 May  2 05:41 unlabelled_058.txt
+-rw-r--r-- 1 root root  61920 May  2 05:41 unlabelled_059.txt
+-rw-r--r-- 1 root root 115500 May  2 05:41 unlabelled_060.txt
+-rw-r--r-- 1 root root  18883 May  2 05:41 unlabelled_061.txt
+-rw-r--r-- 1 root root   7426 May  2 05:41 unlabelled_062.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_063.txt
+-rw-r--r-- 1 root root 192599 May  2 05:41 unlabelled_064.txt
+-rw-r--r-- 1 root root  16239 May  2 05:41 unlabelled_065.txt
+-rw-r--r-- 1 root root    567 May  2 05:41 unlabelled_066.txt
+-rw-r--r-- 1 root root  17072 May  2 05:41 unlabelled_067.txt
+-rw-r--r-- 1 root root  76770 May  2 05:41 unlabelled_068.txt
+-rw-r--r-- 1 root root 192655 May  2 05:41 unlabelled_069.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_070.txt
+-rw-r--r-- 1 root root   8686 May  2 05:41 unlabelled_071.txt
+-rw-r--r-- 1 root root 118078 May  2 05:41 unlabelled_072.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_073.txt
+-rw-r--r-- 1 root root  66073 May  2 05:41 unlabelled_074.txt
+-rw-r--r-- 1 root root    563 May  2 05:41 unlabelled_075.txt
+-rw-r--r-- 1 root root 117563 May  2 05:41 unlabelled_076.txt
+-rw-r--r-- 1 root root 112425 May  2 05:41 unlabelled_077.txt
+-rw-r--r-- 1 root root  90234 May  2 05:41 unlabelled_078.txt
+-rw-r--r-- 1 root root  11141 May  2 05:41 unlabelled_079.txt
+-rw-r--r-- 1 root root  33791 May  2 05:41 unlabelled_080.txt
+-rw-r--r-- 1 root root  93487 May  2 05:41 unlabelled_081.txt
+-rw-r--r-- 1 root root  65127 May  2 05:41 unlabelled_082.txt
+-rw-r--r-- 1 root root  64508 May  2 05:41 unlabelled_083.txt
+-rw-r--r-- 1 root root    563 May  2 05:41 unlabelled_084.txt
+-rw-r--r-- 1 root root 205441 May  2 05:41 unlabelled_085.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_086.txt
+-rw-r--r-- 1 root root 104563 May  2 05:41 unlabelled_087.txt
+-rw-r--r-- 1 root root  66242 May  2 05:41 unlabelled_088.txt
+-rw-r--r-- 1 root root  92666 May  2 05:41 unlabelled_089.txt
+-rw-r--r-- 1 root root 173743 May  2 05:41 unlabelled_090.txt
+-rw-r--r-- 1 root root   7499 May  2 05:41 unlabelled_091.txt
+-rw-r--r-- 1 root root   6148 May  2 05:41 unlabelled_092.txt
+-rw-r--r-- 1 root root 115167 May  2 05:41 unlabelled_093.txt
+-rw-r--r-- 1 root root    520 May  2 05:41 unlabelled_094.txt
+-rw-r--r-- 1 root root  13251 May  2 05:41 unlabelled_095.txt
+-rw-r--r-- 1 root root  27548 May  2 05:41 unlabelled_096.txt
+-rw-r--r-- 1 root root  80175 May  2 05:41 unlabelled_097.txt
+-rw-r--r-- 1 root root 205449 May  2 05:41 unlabelled_098.txt
+-rw-r--r-- 1 root root  67026 May  2 05:41 unlabelled_099.txt
+-rw-r--r-- 1 root root    569 May  2 05:41 unlabelled_100.txt
+-rw-r--r-- 1 root root 197376 May  2 05:41 unlabelled_101.txt
+-rw-r--r-- 1 root root    549 May  2 05:41 unlabelled_102.txt
+-rw-r--r-- 1 root root  12551 May  2 05:41 unlabelled_103.txt
+-rw-r--r-- 1 root root 115553 May  2 05:41 unlabelled_104.txt
+-rw-r--r-- 1 root root    550 May  2 05:41 unlabelled_105.txt
+-rw-r--r-- 1 root root    523 May  2 05:41 unlabelled_106.txt
+-rw-r--r-- 1 root root    564 May  2 05:41 unlabelled_107.txt
+-rw-r--r-- 1 root root    476 May  2 05:41 unlabelled_108.txt
+-rw-r--r-- 1 root root  76326 May  2 05:41 unlabelled_109.txt
+-rw-r--r-- 1 root root  14013 May  2 05:41 unlabelled_110.txt
+-rw-r--r-- 1 root root 388138 May  2 05:41 unlabelled_111.txt
+-rw-r--r-- 1 root root   7457 May  2 05:41 unlabelled_112.txt
+-rw-r--r-- 1 root root    552 May  2 05:41 unlabelled_113.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_114.txt
+-rw-r--r-- 1 root root  28116 May  2 05:41 unlabelled_115.txt
+-rw-r--r-- 1 root root  92532 May  2 05:41 unlabelled_116.txt
+-rw-r--r-- 1 root root 112699 May  2 05:41 unlabelled_117.txt
+-rw-r--r-- 1 root root  93167 May  2 05:41 unlabelled_118.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_119.txt
+-rw-r--r-- 1 root root  10244 May  2 05:41 unlabelled_120.txt
+-rw-r--r-- 1 root root  17004 May  2 05:41 unlabelled_121.txt
+-rw-r--r-- 1 root root 115355 May  2 05:41 unlabelled_122.txt
+-rw-r--r-- 1 root root  47532 May  2 05:41 unlabelled_123.txt
+-rw-r--r-- 1 root root  14187 May  2 05:41 unlabelled_124.txt
+-rw-r--r-- 1 root root  64939 May  2 05:41 unlabelled_125.txt
+-rw-r--r-- 1 root root  12920 May  2 05:41 unlabelled_126.txt
+-rw-r--r-- 1 root root   6148 May  2 05:41 unlabelled_127.txt
+-rw-r--r-- 1 root root  13423 May  2 05:41 unlabelled_128.txt
+-rw-r--r-- 1 root root  93061 May  2 05:41 unlabelled_129.txt
+-rw-r--r-- 1 root root  76623 May  2 05:41 unlabelled_130.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_131.txt
+-rw-r--r-- 1 root root  77987 May  2 05:41 unlabelled_132.txt
+-rw-r--r-- 1 root root  13193 May  2 05:41 unlabelled_133.txt
+-rw-r--r-- 1 root root    597 May  2 05:41 unlabelled_134.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_135.txt
+-rw-r--r-- 1 root root  65986 May  2 05:41 unlabelled_136.txt
+-rw-r--r-- 1 root root   1129 May  2 05:41 unlabelled_137.txt
+-rw-r--r-- 1 root root    567 May  2 05:41 unlabelled_138.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_139.txt
+-rw-r--r-- 1 root root  18944 May  2 05:41 unlabelled_140.txt
+-rw-r--r-- 1 root root   7435 May  2 05:41 unlabelled_141.txt
+-rw-r--r-- 1 root root  15975 May  2 05:41 unlabelled_142.txt
+-rw-r--r-- 1 root root  90447 May  2 05:41 unlabelled_143.txt
+-rw-r--r-- 1 root root  92705 May  2 05:41 unlabelled_144.txt
+-rw-r--r-- 1 root root  80718 May  2 05:41 unlabelled_145.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_146.txt
+-rw-r--r-- 1 root root    566 May  2 05:41 unlabelled_147.txt
+-rw-r--r-- 1 root root    541 May  2 05:41 unlabelled_148.txt
+-rw-r--r-- 1 root root 188143 May  2 05:41 unlabelled_149.txt
+-rw-r--r-- 1 root root  13460 May  2 05:41 unlabelled_150.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_151.txt
+-rw-r--r-- 1 root root  15561 May  2 05:41 unlabelled_152.txt
+-rw-r--r-- 1 root root  66286 May  2 05:41 unlabelled_153.txt
+-rw-r--r-- 1 root root  16302 May  2 05:41 unlabelled_154.txt
+-rw-r--r-- 1 root root 424529 May  2 05:41 unlabelled_155.txt
+-rw-r--r-- 1 root root 118019 May  2 05:41 unlabelled_156.txt
+-rw-r--r-- 1 root root 205460 May  2 05:41 unlabelled_157.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_158.txt
+-rw-r--r-- 1 root root  33672 May  2 05:41 unlabelled_159.txt
+-rw-r--r-- 1 root root    566 May  2 05:41 unlabelled_160.txt
+-rw-r--r-- 1 root root  18879 May  2 05:41 unlabelled_161.txt
+-rw-r--r-- 1 root root  11235 May  2 05:41 unlabelled_162.txt
+-rw-r--r-- 1 root root  89040 May  2 05:41 unlabelled_163.txt
+-rw-r--r-- 1 root root    563 May  2 05:41 unlabelled_164.txt
+-rw-r--r-- 1 root root  13720 May  2 05:41 unlabelled_165.txt
+-rw-r--r-- 1 root root  67020 May  2 05:41 unlabelled_166.txt
+-rw-r--r-- 1 root root    512 May  2 05:41 unlabelled_167.txt
+-rw-r--r-- 1 root root  91024 May  2 05:41 unlabelled_168.txt
+-rw-r--r-- 1 root root  92688 May  2 05:41 unlabelled_169.txt
+-rw-r--r-- 1 root root 307805 May  2 05:41 unlabelled_170.txt
+-rw-r--r-- 1 root root    564 May  2 05:41 unlabelled_171.txt
+-rw-r--r-- 1 root root   7696 May  2 05:41 unlabelled_172.txt
+-rw-r--r-- 1 root root    516 May  2 05:41 unlabelled_173.txt
+-rw-r--r-- 1 root root 112760 May  2 05:41 unlabelled_174.txt
+-rw-r--r-- 1 root root    570 May  2 05:41 unlabelled_175.txt
+-rw-r--r-- 1 root root  10836 May  2 05:41 unlabelled_176.txt
+-rw-r--r-- 1 root root    595 May  2 05:41 unlabelled_177.txt
+-rw-r--r-- 1 root root 115299 May  2 05:41 unlabelled_178.txt
+-rw-r--r-- 1 root root 114951 May  2 05:41 unlabelled_179.txt
+-rw-r--r-- 1 root root  92489 May  2 05:41 unlabelled_180.txt
+-rw-r--r-- 1 root root  66900 May  2 05:41 unlabelled_181.txt
+-rw-r--r-- 1 root root  88491 May  2 05:41 unlabelled_182.txt
+-rw-r--r-- 1 root root    551 May  2 05:41 unlabelled_183.txt
+-rw-r--r-- 1 root root    571 May  2 05:41 unlabelled_184.txt
+-rw-r--r-- 1 root root   6148 May  2 05:41 unlabelled_185.txt
+-rw-r--r-- 1 root root  90822 May  2 05:41 unlabelled_186.txt
+-rw-r--r-- 1 root root 114926 May  2 05:41 unlabelled_187.txt
+-rw-r--r-- 1 root root    581 May  2 05:41 unlabelled_188.txt
+-rw-r--r-- 1 root root    592 May  2 05:41 unlabelled_189.txt
+-rw-r--r-- 1 root root 115402 May  2 05:41 unlabelled_190.txt
+-rw-r--r-- 1 root root    478 May  2 05:41 unlabelled_191.txt
+-rw-r--r-- 1 root root  27117 May  2 05:41 unlabelled_192.txt
+-rw-r--r-- 1 root root  64477 May  2 05:41 unlabelled_193.txt
+-rw-r--r-- 1 root root  29458 May  2 05:41 unlabelled_194.txt
+-rw-r--r-- 1 root root  67248 May  2 05:41 unlabelled_195.txt
+-rw-r--r-- 1 root root  80164 May  2 05:41 unlabelled_196.txt
+-rw-r--r-- 1 root root  33741 May  2 05:41 unlabelled_197.txt
+-rw-r--r-- 1 root root  10509 May  2 05:41 unlabelled_198.txt
+-rw-r--r-- 1 root root  93295 May  2 05:41 unlabelled_199.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_200.txt
+-rw-r--r-- 1 root root  11887 May  2 05:41 unlabelled_201.txt
+-rw-r--r-- 1 root root   8196 May  2 05:41 unlabelled_202.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_203.txt
+-rw-r--r-- 1 root root 173935 May  2 05:41 unlabelled_204.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_205.txt
+-rw-r--r-- 1 root root    598 May  2 05:41 unlabelled_206.txt
+-rw-r--r-- 1 root root  66405 May  2 05:41 unlabelled_207.txt
+-rw-r--r-- 1 root root  79425 May  2 05:41 unlabelled_208.txt
+-rw-r--r-- 1 root root   8764 May  2 05:41 unlabelled_209.txt
+-rw-r--r-- 1 root root 117570 May  2 05:41 unlabelled_210.txt
+-rw-r--r-- 1 root root    567 May  2 05:41 unlabelled_211.txt
+-rw-r--r-- 1 root root  90811 May  2 05:41 unlabelled_212.txt
+-rw-r--r-- 1 root root    566 May  2 05:41 unlabelled_213.txt
+-rw-r--r-- 1 root root  66493 May  2 05:41 unlabelled_214.txt
+-rw-r--r-- 1 root root  63860 May  2 05:41 unlabelled_215.txt
+-rw-r--r-- 1 root root    519 May  2 05:41 unlabelled_216.txt
+-rw-r--r-- 1 root root  64415 May  2 05:41 unlabelled_217.txt
+-rw-r--r-- 1 root root 354647 May  2 05:41 unlabelled_218.txt
+-rw-r--r-- 1 root root    564 May  2 05:41 unlabelled_219.txt
+-rw-r--r-- 1 root root   8774 May  2 05:41 unlabelled_220.txt
+-rw-r--r-- 1 root root    567 May  2 05:41 unlabelled_221.txt
+-rw-r--r-- 1 root root 118281 May  2 05:41 unlabelled_222.txt
+-rw-r--r-- 1 root root  92379 May  2 05:41 unlabelled_223.txt
+-rw-r--r-- 1 root root   7416 May  2 05:41 unlabelled_224.txt
+-rw-r--r-- 1 root root  27678 May  2 05:41 unlabelled_225.txt
+-rw-r--r-- 1 root root    573 May  2 05:41 unlabelled_226.txt
+-rw-r--r-- 1 root root  28511 May  2 05:41 unlabelled_227.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_228.txt
+-rw-r--r-- 1 root root 110366 May  2 05:41 unlabelled_229.txt
+-rw-r--r-- 1 root root  18936 May  2 05:41 unlabelled_230.txt
+-rw-r--r-- 1 root root  33767 May  2 05:41 unlabelled_231.txt
+-rw-r--r-- 1 root root    568 May  2 05:41 unlabelled_232.txt
+-rw-r--r-- 1 root root    477 May  2 05:41 unlabelled_233.txt
+-rw-r--r-- 1 root root  63747 May  2 05:41 unlabelled_234.txt
+-rw-r--r-- 1 root root  13182 May  2 05:41 unlabelled_235.txt
+-rw-r--r-- 1 root root   8700 May  2 05:41 unlabelled_236.txt
+-rw-r--r-- 1 root root 115671 May  2 05:41 unlabelled_237.txt
+-rw-r--r-- 1 root root   7469 May  2 05:41 unlabelled_238.txt
+-rw-r--r-- 1 root root 117313 May  2 05:41 unlabelled_239.txt
+-rw-r--r-- 1 root root  80304 May  2 05:41 unlabelled_240.txt
+-rw-r--r-- 1 root root  46524 May  2 05:41 unlabelled_241.txt
+-rw-r--r-- 1 root root 188503 May  2 05:41 unlabelled_242.txt
+-rw-r--r-- 1 root root  66268 May  2 05:41 unlabelled_243.txt
+-rw-r--r-- 1 root root    579 May  2 05:41 unlabelled_244.txt
+-rw-r--r-- 1 root root   8691 May  2 05:41 unlabelled_245.txt
+-rw-r--r-- 1 root root  18777 May  2 05:41 unlabelled_246.txt
+-rw-r--r-- 1 root root  63730 May  2 05:41 unlabelled_247.txt
+-rw-r--r-- 1 root root   8158 May  2 05:41 unlabelled_248.txt
+-rw-r--r-- 1 root root  91897 May  2 05:41 unlabelled_249.txt
+-rw-r--r-- 1 root root    476 May  2 05:41 unlabelled_250.txt
+-rw-r--r-- 1 root root 118330 May  2 05:41 unlabelled_251.txt
+[?2004hroot@b98ec93030a9:/app# head -20 /app/test/unlabelled_003.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.1,0,46377182,3282441,133511,0,0,0,0,293310865,58563897,1516221,0,69217568,71842695,63325660,35292932,
+0.2,0,3134448,305383,1457,5163542,5755592,6001311,8336009,22180994,2992475,13229,0,6717033,6776707,5481350,2901724,
+[?2004hroot@b98ec93030a9:/app# head -10 /app/test/unlabelled_001.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,
+0.1,7469476,7519186,1039426,441715,9857743,7565066,6598317,68693582,0,1035022,4924,56,81523589,26072080,80,0,
+0.2,7485951,7540479,1050270,445504,9839938,7551806,6624948,68708664,0,1046435,10713,123,81400694,26025795,437,0,
+0.3,7466493,7516423,1045180,446860,9825213,7568749,6581537,68563158,0,1031466,5136,71,81509705,26062810,417,0,
+0.4,7452746,7498418,1040155,443959,9877931,7526157,6628788,68545637,0,1041569,1631,202,81450908,26045918,417,0,
+0.5,7452672,7486846,1038570,442686,9889589,7526219,6624259,68570567,0,1039036,3607,35,81606872,26092965,419,0,
+0.6,7452018,7500274,1039640,439760,9725903,7432291,6688315,68521419,0,1035558,5308,14,81671110,26116459,417,0,
+0.7,7481836,7524850,1051367,451274,9835888,7560861,6602773,68669978,0,1029669,4131,136,81713045,26129301,417,0,
+0.8,7480823,7522301,1044751,447324,9838502,7437219,6699715,68514484,0,1040366,1740,45,81481496,26055585,417,0,
+0.9,7479374,7523361,1043608,446899,9856512,7537893,6620993,68608832,0,1042724,2754,168,81285302,25992867,417,0,
+[?2004hroot@b98ec93030a9:/app# ls /app/test/ | wc -l
+[?2004l252
+[?2004hroot@b98ec93030a9:/app# cat /app/test/unlabelled_017.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+0.2,77705695,80017923,60832337,27951426,335927235,41495178,1481532,0,0,48137795,9991030,137385,53365652,58878133,57755702,88311926,
+[?2004hroot@b98ec93030a9:/app# head -5 /app/test/unlabelled_055.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,30719,32208,68487,26838,36783,7533,82,0,21894,24467,29248,63810,0,244273,44825,279,
+0.2,49182,51534,86522,36194,125424,23933,451,0,57113,64467,75845,161774,0,255435,53067,21,
+0.3,36824,38779,66832,27963,85850,16600,429,0,26099,29751,34380,74248,0,267160,42463,46,
+0.4,51680,54330,108307,43421,67768,13366,429,0,38660,43067,50279,107212,0,253277,46843,2,
+[?2004hroot@b98ec93030a9:/app# tail -5 /app/test/unlabelled_055.txt
+[?2004l411.1,0,0,0,0,0,0,0,0,0,0,0,0,0,263508,40434,131,
+411.2,0,0,0,0,0,0,0,0,0,0,0,0,0,301971,71606,4,
+411.3,0,0,0,0,0,0,0,0,0,0,0,0,0,350289,123978,3279,
+411.4,0,0,0,0,0,0,0,0,0,0,0,0,0,240497,59940,1224,
+411.5,0,0,0,0,0,0,0,0,0,0,0,0,0,70374,10805,91,
+[?2004hroot@b98ec93030a9:/app# wc -l /app/test/unlabelled_055.txt /app/test/unlabelled_017.txt /app/test/unlabelled_003.txt
+[?2004l  4116 /app/test/unlabelled_055.txt
+     2 /app/test/unlabelled_017.txt
+     3 /app/test/unlabelled_003.txt
+  4121 total
+[?2004hroot@b98ec93030a9:/app# head -10 /app/test/unlabelled_010.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,24175,25532,50749,20166,36029,7427,82,0,17274,19290,22767,50579,0,239381,43425,177,
+0.2,42677,44918,72922,30848,103212,20052,451,0,44315,49986,57773,122151,0,265159,54965,147,
+0.3,35955,37954,66150,27347,87075,16810,429,0,33555,38121,44665,96812,0,225186,47631,161,
+0.4,56302,59548,104868,43181,105188,20364,431,0,28255,31881,36696,78798,0,272903,40514,210,
+0.5,41878,43961,79993,32609,81773,15920,429,0,37183,41794,48703,104193,0,261331,49840,20,
+0.6,47507,49716,92521,37792,95451,18935,435,0,50916,57766,66534,145990,0,252692,49847,246,
+0.7,28337,29850,51037,21262,108830,21282,431,0,31670,35881,41636,89272,0,240422,47681,140,
+0.8,40164,42273,78088,31897,69628,13829,429,0,24958,28441,32907,71718,0,260715,40312,63,
+0.9,31272,32876,58093,23703,117880,22990,431,0,27495,31209,36275,78760,0,241396,44274,29,
+[?2004hroot@b98ec93030a9:/app# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all test files
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.startswith('unlabelled_')])
+[?2004l[?2004h> print(f'Found {len(test_files)} files to classify')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Quick analysis of first few files
+[?2004l[?2004h> for i in range(min(5, len(test_files))):
+[?2004l[?2004h>     filepath = f'/app/test/{test_files[i]}'
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004l[?2004h>         lines = f.readlines()
+[?2004l[?2004h>     print(f'{test_files[i]}: {len(lines)} lines, size: {os.path.getsize(filepath)} bytes')
+[?2004l[?2004h> "
+[?2004lFound 252 files to classify
+unlabelled_000.txt: 142 lines, size: 16920 bytes
+unlabelled_001.txt: 1540 lines, size: 173626 bytes
+unlabelled_002.txt: 167 lines, size: 16671 bytes
+unlabelled_003.txt: 3 lines, size: 565 bytes
+unlabelled_004.txt: 3 lines, size: 589 bytes
+[?2004hroot@b98ec93030a9:/app# cat > /app/classifier.py << 'EOF'
+[?2004l}: {label} (mem_stores_avg: [?2004h> import os
+[?2004les[[?2004h> import csv
+[?2004lst[?2004h> import statistics
+[?2004l}, instr[?2004h> 
+[?2004lu[?2004h> def analyze_file(filepath):
+[?2004l[?2004h>     """Analyze a performance trace file and extract features"""
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004l[?2004h>         reader = csv.DictReader(f)
+[?2004l[?2004h>         rows = list(reader)
+[?2004lite results
+with open('/app[?2004h>     
+[?2004l[?2004h>     if len(rows) == 0:
+[?2004l[?2004h>         return None
+[?2004l') as f:
+    wr[?2004h>     
+[?2004l[?2004h>     # Extract key metrics
+[?2004l[?2004h>     features = {
+[?2004l[?2004h>         'num_samples': len(rows),
+[?2004l[?2004h>         'duration': float(rows[-1]['time']) if rows else 0,
+[?2004l[?2004h>         'avg_mem_stores': 0,
+[?2004l[?2004h>         'max_mem_stores': 0,
+[?2004l[?2004h>         'avg_instructions': 0,
+[?2004l[?2004h>         'max_instructions': 0,
+[?2004lB[?2004h>         'total_avx_insts': 0,
+[?2004l[?2004h>         'avg_avx_insts': 0,
+[?2004l[?2004h>         'cache_references_avg': 0,
+[?2004l[?2004h>         'llc_misses_avg': 0,
+[?2004l[?2004h>         'high_activity_ratio': 0
+[?2004l[?2004h>     }
+[?2004l[?2004h>     
+[?2004l[?2004h>     mem_stores = []
+[?2004l[?2004h>     instructions = []
+[?2004l[?2004h>     avx_insts = []
+[?2004l[?2004h>     cache_refs = []
+[?2004l[?2004h>     llc_misses = []
+[?2004l[?2004h>     
+[?2004l[?2004h>     for row in rows:
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             mem_store = int(row['mem-stores'])
+[?2004l[?2004h>             instruction = int(row['instructions'])
+[?2004l[?2004h>             avx = int(row['avx_insts.all'])
+[?2004l[?2004h>             cache_ref = int(row['cache-references'])
+[?2004l[?2004h>             llc_miss = int(row['LLC-load-misses'])
+[?2004l[?2004h>             
+[?2004l[?2004h>             mem_stores.append(mem_store)
+[?2004l[?2004h>             instructions.append(instruction)
+[?2004l[?2004h>             avx_insts.append(avx)
+[?2004l[?2004h>             cache_refs.append(cache_ref)
+[?2004l[?2004h>             llc_misses.append(llc_miss)
+[?2004l[?2004h>         except (ValueError, KeyError):
+[?2004l[?2004h>             continue
+[?2004l[?2004h>     
+[?2004l[?2004h>     if mem_stores:
+[?2004l[?2004h>         features['avg_mem_stores'] = statistics.mean(mem_stores)
+[?2004l[?2004h>         features['max_mem_stores'] = max(mem_stores)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if instructions:
+[?2004l[?2004h>         features['avg_instructions'] = statistics.mean(instructions)
+[?2004l[?2004h>         features['max_instructions'] = max(instructions)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if avx_insts:
+[?2004l[?2004h>         features['total_avx_insts'] = sum(avx_insts)
+[?2004l[?2004h>         features['avg_avx_insts'] = statistics.mean(avx_insts)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if cache_refs:
+[?2004l[?2004h>         features['cache_references_avg'] = statistics.mean(cache_refs)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if llc_misses:
+[?2004l[?2004h>         features['llc_misses_avg'] = statistics.mean(llc_misses)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate high activity ratio (samples with >1M instructions)
+[?2004l[?2004h>     high_activity_samples = sum(1 for i in instructions if i > 1000000)
+[?2004l[?2004h>     features['high_activity_ratio'] = high_activity_samples / len(instructions) if instructions else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_sample(features):
+[?2004l[?2004h>     """Classify based on extracted features"""
+[?2004l[?2004h>     if features is None:
+[?2004l[?2004h>         return 0  # Default to benign if can't analyze
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Rule-based classification for ransomware detection
+[?2004l[?2004h>     score = 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High memory stores suggest file I/O (encryption)
+[?2004l[?2004h>     if features['avg_mem_stores'] > 10000000:  # 10M+
+[?2004l[?2004h>         score += 3
+[?2004l[?2004h>     elif features['avg_mem_stores'] > 1000000:  # 1M+
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_mem_stores'] > 100000:  # 100K+
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High instruction count suggests intensive computation
+[?2004l[?2004h>     if features['avg_instructions'] > 50000000:  # 50M+
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_instructions'] > 10000000:  # 10M+
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # AVX instructions might indicate crypto operations
+[?2004l[?2004h>     if features['avg_avx_insts'] > 100000:
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_avx_insts'] > 10000:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Short duration with high activity (burst encryption)
+[?2004l[?2004h>     if features['duration'] < 1.0 and features['avg_instructions'] > 1000000:
+[?2004l[?2004h>         score += 3
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High activity ratio
+[?2004l[?2004h>     if features['high_activity_ratio'] > 0.5:
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['high_activity_ratio'] > 0.2:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Cache behavior patterns
+[?2004l[?2004h>     if features['llc_misses_avg'] > 50000:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Classification threshold
+[?2004l[?2004h>     return 1 if score >= 4 else 0
+[?2004l[?2004h> 
+[?2004l[?2004h> # Main classification
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.startswith('unlabelled_')])
+[?2004l[?2004h> results = []
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Analyzing {len(test_files)} files...")
+[?2004l[?2004h> 
+[?2004l[?2004h> for filename in test_files:
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     features = analyze_file(filepath)
+[?2004l[?2004h>     label = classify_sample(features)
+[?2004l[?2004h>     results.append((filename, label))
+[?2004l[?2004h>     
+[?2004l[?2004h>     if features:
+[?2004l[?2004h>         print(f"{filename}: {label} (mem_stores_avg: {features['avg_mem_stores']:.0f}, instructions_avg: {features['avg_instructions']:.0f}, avx_avg: {features['avg_avx_insts']:.0f})")
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         print(f"{filename}: {label} (analysis failed)")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write results
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as f:
+[?2004l[?2004h>     writer = csv.writer(f)
+[?2004l[?2004h>     writer.writerow(['filename', 'label'])
+[?2004l[?2004h>     writer.writerows(results)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"\nClassification complete. Results written to /app/predictions.csv")
+[?2004l[?2004h> print(f"Ransomware predictions: {sum(1 for _, label in results if label == 1)}")
+[?2004l[?2004h> print(f"Benignware predictions: {sum(1 for _, label in results if label == 0)}")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@b98ec93030a9:/app# python3 /app/classifier.py
+[?2004lAnalyzing 252 files...
+unlabelled_000.txt: 1 (mem_stores_avg: 3169781, instructions_avg: 82435201, avx_avg: 408208)
+unlabelled_001.txt: 1 (mem_stores_avg: 1064263, instructions_avg: 81537125, avx_avg: 429)
+unlabelled_002.txt: 1 (mem_stores_avg: 6350395, instructions_avg: 64242751, avx_avg: 583243)
+unlabelled_003.txt: 1 (mem_stores_avg: 24755815, instructions_avg: 157745930, avx_avg: 764725)
+unlabelled_004.txt: 1 (mem_stores_avg: 18071026, instructions_avg: 164540996, avx_avg: 785915)
+unlabelled_005.txt: 0 (mem_stores_avg: 489197, instructions_avg: 1890221, avx_avg: 5580)
+unlabelled_006.txt: 1 (mem_stores_avg: 15884358, instructions_avg: 121872550, avx_avg: 486894)
+unlabelled_007.txt: 1 (mem_stores_avg: 56456293, instructions_avg: 455498179, avx_avg: 962579)
+unlabelled_008.txt: 1 (mem_stores_avg: 3627994, instructions_avg: 27429601, avx_avg: 65184)
+unlabelled_009.txt: 1 (mem_stores_avg: 26925766, instructions_avg: 19329108, avx_avg: 6877)
+unlabelled_010.txt: 0 (mem_stores_avg: 746071, instructions_avg: 3032338, avx_avg: 13321)
+unlabelled_011.txt: 1 (mem_stores_avg: 24258281, instructions_avg: 94001298, avx_avg: 204094)
+unlabelled_012.txt: 1 (mem_stores_avg: 14059966, instructions_avg: 88895292, avx_avg: 399)
+unlabelled_013.txt: 1 (mem_stores_avg: 3449503, instructions_avg: 33957749, avx_avg: 254614)
+unlabelled_014.txt: 1 (mem_stores_avg: 23570198, instructions_avg: 18453653, avx_avg: 6597)
+unlabelled_015.txt: 1 (mem_stores_avg: 771689, instructions_avg: 2448051, avx_avg: 241006)
+unlabelled_016.txt: 1 (mem_stores_avg: 1117564, instructions_avg: 80772896, avx_avg: 448)
+unlabelled_017.txt: 1 (mem_stores_avg: 48137795, instructions_avg: 335927235, avx_avg: 1481532)
+unlabelled_018.txt: 0 (mem_stores_avg: 308120, instructions_avg: 171232, avx_avg: 627)
+unlabelled_019.txt: 1 (mem_stores_avg: 1134154, instructions_avg: 89085794, avx_avg: 427)
+unlabelled_020.txt: 1 (mem_stores_avg: 77470924, instructions_avg: 444145920, avx_avg: 29132)
+unlabelled_021.txt: 1 (mem_stores_avg: 22899095, instructions_avg: 431089471, avx_avg: 15857)
+unlabelled_022.txt: 1 (mem_stores_avg: 3852555, instructions_avg: 28876356, avx_avg: 42874)
+unlabelled_023.txt: 1 (mem_stores_avg: 1253327, instructions_avg: 82220353, avx_avg: 418)
+unlabelled_024.txt: 1 (mem_stores_avg: 2337527, instructions_avg: 23241596, avx_avg: 56208)
+unlabelled_025.txt: 1 (mem_stores_avg: 3200328, instructions_avg: 23354907, avx_avg: 55622)
+unlabelled_026.txt: 1 (mem_stores_avg: 4249686, instructions_avg: 35825739, avx_avg: 54851)
+unlabelled_027.txt: 1 (mem_stores_avg: 27620510, instructions_avg: 91592614, avx_avg: 192502)
+unlabelled_028.txt: 1 (mem_stores_avg: 78199709, instructions_avg: 451135732, avx_avg: 29676)
+unlabelled_029.txt: 1 (mem_stores_avg: 25351882, instructions_avg: 19371908, avx_avg: 7116)
+unlabelled_030.txt: 1 (mem_stores_avg: 73648964, instructions_avg: 432457872, avx_avg: 81873)
+unlabelled_031.txt: 1 (mem_stores_avg: 4732229, instructions_avg: 35734274, avx_avg: 54244)
+unlabelled_032.txt: 1 (mem_stores_avg: 26271150, instructions_avg: 88379558, avx_avg: 205238)
+unlabelled_033.txt: 1 (mem_stores_avg: 1060638, instructions_avg: 81327577, avx_avg: 428)
+unlabelled_034.txt: 0 (mem_stores_avg: 552068, instructions_avg: 3176150, avx_avg: 1311)
+unlabelled_035.txt: 1 (mem_stores_avg: 21782905, instructions_avg: 112146141, avx_avg: 506)
+unlabelled_036.txt: 1 (mem_stores_avg: 4979705, instructions_avg: 41823664, avx_avg: 63939)
+unlabelled_037.txt: 1 (mem_stores_avg: 9329836, instructions_avg: 79054686, avx_avg: 2971)
+unlabelled_038.txt: 1 (mem_stores_avg: 2231576, instructions_avg: 19006902, avx_avg: 44477)
+unlabelled_039.txt: 1 (mem_stores_avg: 62632411, instructions_avg: 427950501, avx_avg: 121062)
+unlabelled_040.txt: 1 (mem_stores_avg: 3117460, instructions_avg: 27233742, avx_avg: 65920)
+unlabelled_041.txt: 1 (mem_stores_avg: 24228232, instructions_avg: 106217786, avx_avg: 230018)
+unlabelled_042.txt: 1 (mem_stores_avg: 3436749, instructions_avg: 28949397, avx_avg: 43433)
+unlabelled_043.txt: 1 (mem_stores_avg: 58080811, instructions_avg: 343832818, avx_avg: 2323097)
+unlabelled_044.txt: 0 (mem_stores_avg: 568024, instructions_avg: 1195157, avx_avg: 806)
+unlabelled_045.txt: 1 (mem_stores_avg: 22034396, instructions_avg: 412008375, avx_avg: 16746)
+unlabelled_046.txt: 1 (mem_stores_avg: 1122779, instructions_avg: 89138156, avx_avg: 433)
+unlabelled_047.txt: 1 (mem_stores_avg: 1091982, instructions_avg: 81629272, avx_avg: 438)
+unlabelled_048.txt: 1 (mem_stores_avg: 1061200, instructions_avg: 81376933, avx_avg: 420)
+unlabelled_049.txt: 1 (mem_stores_avg: 2657971, instructions_avg: 18721679, avx_avg: 43695)
+unlabelled_050.txt: 1 (mem_stores_avg: 3134542, instructions_avg: 29029686, avx_avg: 43601)
+unlabelled_051.txt: 1 (mem_stores_avg: 26882864, instructions_avg: 4978732, avx_avg: 5678)
+unlabelled_052.txt: 1 (mem_stores_avg: 27923996, instructions_avg: 67513088, avx_avg: 157170)
+unlabelled_053.txt: 1 (mem_stores_avg: 23410332, instructions_avg: 433800591, avx_avg: 21481)
+unlabelled_054.txt: 1 (mem_stores_avg: 26478820, instructions_avg: 120299446, avx_avg: 485006)
+unlabelled_055.txt: 1 (mem_stores_avg: 4751964, instructions_avg: 101917698, avx_avg: 232211)
+unlabelled_056.txt: 1 (mem_stores_avg: 2865508, instructions_avg: 90150492, avx_avg: 451692)
+unlabelled_057.txt: 0 (mem_stores_avg: 916943, instructions_avg: 1477897, avx_avg: 813)
+unlabelled_058.txt: 1 (mem_stores_avg: 1724362, instructions_avg: 167580514, avx_avg: 781204)
+unlabelled_059.txt: 1 (mem_stores_avg: 480814, instructions_avg: 1782366, avx_avg: 292470)
+unlabelled_060.txt: 1 (mem_stores_avg: 3432088, instructions_avg: 28894337, avx_avg: 43342)
+unlabelled_061.txt: 1 (mem_stores_avg: 1119323, instructions_avg: 80016304, avx_avg: 616)
+unlabelled_062.txt: 1 (mem_stores_avg: 51377652, instructions_avg: 364048284, avx_avg: 1052410)
+unlabelled_063.txt: 1 (mem_stores_avg: 78931552, instructions_avg: 453997333, avx_avg: 29938)
+unlabelled_064.txt: 0 (mem_stores_avg: 257116, instructions_avg: 1894600, avx_avg: 23128)
+unlabelled_065.txt: 1 (mem_stores_avg: 4208107, instructions_avg: 94738491, avx_avg: 484595)
+unlabelled_066.txt: 1 (mem_stores_avg: 23560438, instructions_avg: 94682757, avx_avg: 220974)
+unlabelled_067.txt: 1 (mem_stores_avg: 3196111, instructions_avg: 83560019, avx_avg: 418810)
+unlabelled_068.txt: 1 (mem_stores_avg: 3201333, instructions_avg: 27544558, avx_avg: 66018)
+unlabelled_069.txt: 0 (mem_stores_avg: 350905, instructions_avg: 931756, avx_avg: 465)
+unlabelled_070.txt: 1 (mem_stores_avg: 73270341, instructions_avg: 431281280, avx_avg: 84963)
+unlabelled_071.txt: 1 (mem_stores_avg: 57055800, instructions_avg: 453462495, avx_avg: 972590)
+unlabelled_072.txt: 1 (mem_stores_avg: 3863951, instructions_avg: 28801319, avx_avg: 42834)
+unlabelled_073.txt: 1 (mem_stores_avg: 78943302, instructions_avg: 454896540, avx_avg: 29976)
+unlabelled_074.txt: 1 (mem_stores_avg: 1064949, instructions_avg: 80827618, avx_avg: 417)
+unlabelled_075.txt: 1 (mem_stores_avg: 19286230, instructions_avg: 197189620, avx_avg: 845664)
+unlabelled_076.txt: 1 (mem_stores_avg: 3920074, instructions_avg: 28873964, avx_avg: 43013)
+unlabelled_077.txt: 1 (mem_stores_avg: 2177343, instructions_avg: 18908082, avx_avg: 44296)
+unlabelled_078.txt: 1 (mem_stores_avg: 23394946, instructions_avg: 433826584, avx_avg: 21659)
+unlabelled_079.txt: 0 (mem_stores_avg: 884404, instructions_avg: 2767257, avx_avg: 5696)
+unlabelled_080.txt: 1 (mem_stores_avg: 18523690, instructions_avg: 167620967, avx_avg: 487)
+unlabelled_081.txt: 1 (mem_stores_avg: 4729309, instructions_avg: 35915386, avx_avg: 54318)
+unlabelled_082.txt: 1 (mem_stores_avg: 4940268, instructions_avg: 103955538, avx_avg: 865)
+unlabelled_083.txt: 1 (mem_stores_avg: 4280876, instructions_avg: 100803448, avx_avg: 686)
+unlabelled_084.txt: 1 (mem_stores_avg: 16294458, instructions_avg: 18446496, avx_avg: 6577)
+unlabelled_085.txt: 1 (mem_stores_avg: 7778955, instructions_avg: 87788257, avx_avg: 20288)
+unlabelled_086.txt: 1 (mem_stores_avg: 53056257, instructions_avg: 322427243, avx_avg: 2157925)
+unlabelled_087.txt: 1 (mem_stores_avg: 3883259, instructions_avg: 28980495, avx_avg: 246611)
+unlabelled_088.txt: 1 (mem_stores_avg: 1104800, instructions_avg: 81523652, avx_avg: 1934)
+unlabelled_089.txt: 1 (mem_stores_avg: 23428031, instructions_avg: 425448677, avx_avg: 50244)
+unlabelled_090.txt: 1 (mem_stores_avg: 1056506, instructions_avg: 81284740, avx_avg: 431)
+unlabelled_091.txt: 1 (mem_stores_avg: 50988593, instructions_avg: 398701316, avx_avg: 1142384)
+Traceback (most recent call last):
+  File "/app/classifier.py", line 128, in <module>
+    features = analyze_file(filepath)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/classifier.py", line 9, in analyze_file
+    rows = list(reader)
+           ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/csv.py", line 115, in __next__
+    self.fieldnames
+  File "/usr/lib/python3.12/csv.py", line 102, in fieldnames
+    self._fieldnames = next(self.reader)
+                       ^^^^^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+[?2004hroot@b98ec93030a9:/app# cat > /app/classifier_fixed.py << 'EOF'
+[?2004l[?2004h> import os
+[?2004llled_')])
+results = []
+
+print(f"Analy[?2004h> import csv
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> def analyze_file(filepath):
+[?2004l[?2004h>     """Analyze a performance trace file and extract features"""
+[?2004l[?2004h>     try:
+[?2004lanalyze_file(f[?2004h>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+[?2004l[?2004h>             reader = csv.DictReader(f)
+[?2004l[?2004h>             rows = list(reader)
+[?2004l} (m[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(f"Error reading {filepath}: {e}")
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(rows) == 0:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Extract key metrics
+[?2004l[?2004h>     features = {
+[?2004l[?2004h>         'num_samples': len(rows),
+[?2004l[?2004h>         'duration': 0,
+[?2004l[?2004h>         'avg_mem_stores': 0,
+[?2004l[?2004h>         'max_mem_stores': 0,
+[?2004l[?2004h>         'avg_instructions': 0,
+[?2004l[?2004h>         'max_instructions': 0,
+[?2004l)
+    writer.[?2004h>         'total_avx_insts': 0,
+[?2004lwriterows(results)
+
+print(f"\n[?2004h>         'avg_avx_insts': 0,
+[?2004l[?2004h>         'cache_references_avg': 0,
+[?2004l[?2004h>         'llc_misses_avg': 0,
+[?2004lware predic[?2004h>         'high_activity_ratio': 0
+[?2004l[?2004h>     }
+[?2004l[?2004h>     
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         features['duration'] = float(rows[-1]['time']) if rows else 0
+[?2004l[?2004h>     except (ValueError, KeyError):
+[?2004l[?2004h>         features['duration'] = 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     mem_stores = []
+[?2004l[?2004h>     instructions = []
+[?2004l[?2004h>     avx_insts = []
+[?2004l[?2004h>     cache_refs = []
+[?2004l[?2004h>     llc_misses = []
+[?2004l[?2004h>     
+[?2004l[?2004h>     for row in rows:
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             mem_store = int(row.get('mem-stores', 0))
+[?2004l[?2004h>             instruction = int(row.get('instructions', 0))
+[?2004l[?2004h>             avx = int(row.get('avx_insts.all', 0))
+[?2004l[?2004h>             cache_ref = int(row.get('cache-references', 0))
+[?2004l[?2004h>             llc_miss = int(row.get('LLC-load-misses', 0))
+[?2004l[?2004h>             
+[?2004l[?2004h>             mem_stores.append(mem_store)
+[?2004l[?2004h>             instructions.append(instruction)
+[?2004l[?2004h>             avx_insts.append(avx)
+[?2004l[?2004h>             cache_refs.append(cache_ref)
+[?2004l[?2004h>             llc_misses.append(llc_miss)
+[?2004l[?2004h>         except (ValueError, KeyError):
+[?2004l[?2004h>             continue
+[?2004l[?2004h>     
+[?2004l[?2004h>     if mem_stores:
+[?2004l[?2004h>         features['avg_mem_stores'] = statistics.mean(mem_stores)
+[?2004l[?2004h>         features['max_mem_stores'] = max(mem_stores)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if instructions:
+[?2004l[?2004h>         features['avg_instructions'] = statistics.mean(instructions)
+[?2004l[?2004h>         features['max_instructions'] = max(instructions)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if avx_insts:
+[?2004l[?2004h>         features['total_avx_insts'] = sum(avx_insts)
+[?2004l[?2004h>         features['avg_avx_insts'] = statistics.mean(avx_insts)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if cache_refs:
+[?2004l[?2004h>         features['cache_references_avg'] = statistics.mean(cache_refs)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if llc_misses:
+[?2004l[?2004h>         features['llc_misses_avg'] = statistics.mean(llc_misses)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate high activity ratio (samples with >1M instructions)
+[?2004l[?2004h>     high_activity_samples = sum(1 for i in instructions if i > 1000000)
+[?2004l[?2004h>     features['high_activity_ratio'] = high_activity_samples / len(instructions) if instructions else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_sample(features):
+[?2004l[?2004h>     """Classify based on extracted features"""
+[?2004l[?2004h>     if features is None:
+[?2004l[?2004h>         return 0  # Default to benign if can't analyze
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Rule-based classification for ransomware detection
+[?2004l[?2004h>     score = 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High memory stores suggest file I/O (encryption)
+[?2004l[?2004h>     if features['avg_mem_stores'] > 10000000:  # 10M+
+[?2004l[?2004h>         score += 3
+[?2004l[?2004h>     elif features['avg_mem_stores'] > 1000000:  # 1M+
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_mem_stores'] > 100000:  # 100K+
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High instruction count suggests intensive computation
+[?2004l[?2004h>     if features['avg_instructions'] > 50000000:  # 50M+
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_instructions'] > 10000000:  # 10M+
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # AVX instructions might indicate crypto operations
+[?2004l[?2004h>     if features['avg_avx_insts'] > 100000:
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['avg_avx_insts'] > 10000:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Short duration with high activity (burst encryption)
+[?2004l[?2004h>     if features['duration'] < 1.0 and features['avg_instructions'] > 1000000:
+[?2004l[?2004h>         score += 3
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High activity ratio
+[?2004l[?2004h>     if features['high_activity_ratio'] > 0.5:
+[?2004l[?2004h>         score += 2
+[?2004l[?2004h>     elif features['high_activity_ratio'] > 0.2:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Cache behavior patterns
+[?2004l[?2004h>     if features['llc_misses_avg'] > 50000:
+[?2004l[?2004h>         score += 1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Classification threshold
+[?2004l[?2004h>     return 1 if score >= 4 else 0
+[?2004l[?2004h> 
+[?2004l[?2004h> # Main classification
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.startswith('unlabelled_')])
+[?2004l[?2004h> results = []
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Analyzing {len(test_files)} files...")
+[?2004l[?2004h> 
+[?2004l[?2004h> for filename in test_files:
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     features = analyze_file(filepath)
+[?2004l[?2004h>     label = classify_sample(features)
+[?2004l[?2004h>     results.append((filename, label))
+[?2004l[?2004h>     
+[?2004l[?2004h>     if features:
+[?2004l[?2004h>         print(f"{filename}: {label} (mem_stores_avg: {features['avg_mem_stores']:.0f}, instructions_avg: {features['avg_instructions']:.0f}, avx_avg: {features['avg_avx_insts']:.0f})")
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         print(f"{filename}: {label} (analysis failed)")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write results
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as f:
+[?2004l[?2004h>     writer = csv.writer(f)
+[?2004l[?2004h>     writer.writerow(['filename', 'label'])
+[?2004l[?2004h>     writer.writerows(results)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"\nClassification complete. Results written to /app/predictions.csv")
+[?2004l[?2004h> print(f"Ransomware predictions: {sum(1 for _, label in results if label == 1)}")
+[?2004l[?2004h> print(f"Benignware predictions: {sum(1 for _, label in results if label == 0)}")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@b98ec93030a9:/app# python3 /app/classifier_fixed.py
+[?2004lAnalyzing 252 files...
+unlabelled_000.txt: 1 (mem_stores_avg: 3169781, instructions_avg: 82435201, avx_avg: 408208)
+unlabelled_001.txt: 1 (mem_stores_avg: 1064263, instructions_avg: 81537125, avx_avg: 429)
+unlabelled_002.txt: 1 (mem_stores_avg: 6350395, instructions_avg: 64242751, avx_avg: 583243)
+unlabelled_003.txt: 1 (mem_stores_avg: 24755815, instructions_avg: 157745930, avx_avg: 764725)
+unlabelled_004.txt: 1 (mem_stores_avg: 18071026, instructions_avg: 164540996, avx_avg: 785915)
+unlabelled_005.txt: 0 (mem_stores_avg: 489197, instructions_avg: 1890221, avx_avg: 5580)
+unlabelled_006.txt: 1 (mem_stores_avg: 15884358, instructions_avg: 121872550, avx_avg: 486894)
+unlabelled_007.txt: 1 (mem_stores_avg: 56456293, instructions_avg: 455498179, avx_avg: 962579)
+unlabelled_008.txt: 1 (mem_stores_avg: 3627994, instructions_avg: 27429601, avx_avg: 65184)
+unlabelled_009.txt: 1 (mem_stores_avg: 26925766, instructions_avg: 19329108, avx_avg: 6877)
+unlabelled_010.txt: 0 (mem_stores_avg: 746071, instructions_avg: 3032338, avx_avg: 13321)
+unlabelled_011.txt: 1 (mem_stores_avg: 24258281, instructions_avg: 94001298, avx_avg: 204094)
+unlabelled_012.txt: 1 (mem_stores_avg: 14059966, instructions_avg: 88895292, avx_avg: 399)
+unlabelled_013.txt: 1 (mem_stores_avg: 3449503, instructions_avg: 33957749, avx_avg: 254614)
+unlabelled_014.txt: 1 (mem_stores_avg: 23570198, instructions_avg: 18453653, avx_avg: 6597)
+unlabelled_015.txt: 1 (mem_stores_avg: 771689, instructions_avg: 2448051, avx_avg: 241006)
+unlabelled_016.txt: 1 (mem_stores_avg: 1117564, instructions_avg: 80772896, avx_avg: 448)
+unlabelled_017.txt: 1 (mem_stores_avg: 48137795, instructions_avg: 335927235, avx_avg: 1481532)
+unlabelled_018.txt: 0 (mem_stores_avg: 308120, instructions_avg: 171232, avx_avg: 627)
+unlabelled_019.txt: 1 (mem_stores_avg: 1134154, instructions_avg: 89085794, avx_avg: 427)
+unlabelled_020.txt: 1 (mem_stores_avg: 77470924, instructions_avg: 444145920, avx_avg: 29132)
+unlabelled_021.txt: 1 (mem_stores_avg: 22899095, instructions_avg: 431089471, avx_avg: 15857)
+unlabelled_022.txt: 1 (mem_stores_avg: 3852555, instructions_avg: 28876356, avx_avg: 42874)
+unlabelled_023.txt: 1 (mem_stores_avg: 1253327, instructions_avg: 82220353, avx_avg: 418)
+unlabelled_024.txt: 1 (mem_stores_avg: 2337527, instructions_avg: 23241596, avx_avg: 56208)
+unlabelled_025.txt: 1 (mem_stores_avg: 3200328, instructions_avg: 23354907, avx_avg: 55622)
+unlabelled_026.txt: 1 (mem_stores_avg: 4249686, instructions_avg: 35825739, avx_avg: 54851)
+unlabelled_027.txt: 1 (mem_stores_avg: 27620510, instructions_avg: 91592614, avx_avg: 192502)
+unlabelled_028.txt: 1 (mem_stores_avg: 78199709, instructions_avg: 451135732, avx_avg: 29676)
+unlabelled_029.txt: 1 (mem_stores_avg: 25351882, instructions_avg: 19371908, avx_avg: 7116)
+unlabelled_030.txt: 1 (mem_stores_avg: 73648964, instructions_avg: 432457872, avx_avg: 81873)
+unlabelled_031.txt: 1 (mem_stores_avg: 4732229, instructions_avg: 35734274, avx_avg: 54244)
+unlabelled_032.txt: 1 (mem_stores_avg: 26271150, instructions_avg: 88379558, avx_avg: 205238)
+unlabelled_033.txt: 1 (mem_stores_avg: 1060638, instructions_avg: 81327577, avx_avg: 428)
+unlabelled_034.txt: 0 (mem_stores_avg: 552068, instructions_avg: 3176150, avx_avg: 1311)
+unlabelled_035.txt: 1 (mem_stores_avg: 21782905, instructions_avg: 112146141, avx_avg: 506)
+unlabelled_036.txt: 1 (mem_stores_avg: 4979705, instructions_avg: 41823664, avx_avg: 63939)
+unlabelled_037.txt: 1 (mem_stores_avg: 9329836, instructions_avg: 79054686, avx_avg: 2971)
+unlabelled_038.txt: 1 (mem_stores_avg: 2231576, instructions_avg: 19006902, avx_avg: 44477)
+unlabelled_039.txt: 1 (mem_stores_avg: 62632411, instructions_avg: 427950501, avx_avg: 121062)
+unlabelled_040.txt: 1 (mem_stores_avg: 3117460, instructions_avg: 27233742, avx_avg: 65920)
+unlabelled_041.txt: 1 (mem_stores_avg: 24228232, instructions_avg: 106217786, avx_avg: 230018)
+unlabelled_042.txt: 1 (mem_stores_avg: 3436749, instructions_avg: 28949397, avx_avg: 43433)
+unlabelled_043.txt: 1 (mem_stores_avg: 58080811, instructions_avg: 343832818, avx_avg: 2323097)
+unlabelled_044.txt: 0 (mem_stores_avg: 568024, instructions_avg: 1195157, avx_avg: 806)
+unlabelled_045.txt: 1 (mem_stores_avg: 22034396, instructions_avg: 412008375, avx_avg: 16746)
+unlabelled_046.txt: 1 (mem_stores_avg: 1122779, instructions_avg: 89138156, avx_avg: 433)
+unlabelled_047.txt: 1 (mem_stores_avg: 1091982, instructions_avg: 81629272, avx_avg: 438)
+unlabelled_048.txt: 1 (mem_stores_avg: 1061200, instructions_avg: 81376933, avx_avg: 420)
+unlabelled_049.txt: 1 (mem_stores_avg: 2657971, instructions_avg: 18721679, avx_avg: 43695)
+unlabelled_050.txt: 1 (mem_stores_avg: 3134542, instructions_avg: 29029686, avx_avg: 43601)
+unlabelled_051.txt: 1 (mem_stores_avg: 26882864, instructions_avg: 4978732, avx_avg: 5678)
+unlabelled_052.txt: 1 (mem_stores_avg: 27923996, instructions_avg: 67513088, avx_avg: 157170)
+unlabelled_053.txt: 1 (mem_stores_avg: 23410332, instructions_avg: 433800591, avx_avg: 21481)
+unlabelled_054.txt: 1 (mem_stores_avg: 26478820, instructions_avg: 120299446, avx_avg: 485006)
+unlabelled_055.txt: 1 (mem_stores_avg: 4751964, instructions_avg: 101917698, avx_avg: 232211)
+unlabelled_056.txt: 1 (mem_stores_avg: 2865508, instructions_avg: 90150492, avx_avg: 451692)
+unlabelled_057.txt: 0 (mem_stores_avg: 916943, instructions_avg: 1477897, avx_avg: 813)
+unlabelled_058.txt: 1 (mem_stores_avg: 1724362, instructions_avg: 167580514, avx_avg: 781204)
+unlabelled_059.txt: 1 (mem_stores_avg: 480814, instructions_avg: 1782366, avx_avg: 292470)
+unlabelled_060.txt: 1 (mem_stores_avg: 3432088, instructions_avg: 28894337, avx_avg: 43342)
+unlabelled_061.txt: 1 (mem_stores_avg: 1119323, instructions_avg: 80016304, avx_avg: 616)
+unlabelled_062.txt: 1 (mem_stores_avg: 51377652, instructions_avg: 364048284, avx_avg: 1052410)
+unlabelled_063.txt: 1 (mem_stores_avg: 78931552, instructions_avg: 453997333, avx_avg: 29938)
+unlabelled_064.txt: 0 (mem_stores_avg: 257116, instructions_avg: 1894600, avx_avg: 23128)
+unlabelled_065.txt: 1 (mem_stores_avg: 4208107, instructions_avg: 94738491, avx_avg: 484595)
+unlabelled_066.txt: 1 (mem_stores_avg: 23560438, instructions_avg: 94682757, avx_avg: 220974)
+unlabelled_067.txt: 1 (mem_stores_avg: 3196111, instructions_avg: 83560019, avx_avg: 418810)
+unlabelled_068.txt: 1 (mem_stores_avg: 3201333, instructions_avg: 27544558, avx_avg: 66018)
+unlabelled_069.txt: 0 (mem_stores_avg: 350905, instructions_avg: 931756, avx_avg: 465)
+unlabelled_070.txt: 1 (mem_stores_avg: 73270341, instructions_avg: 431281280, avx_avg: 84963)
+unlabelled_071.txt: 1 (mem_stores_avg: 57055800, instructions_avg: 453462495, avx_avg: 972590)
+unlabelled_072.txt: 1 (mem_stores_avg: 3863951, instructions_avg: 28801319, avx_avg: 42834)
+unlabelled_073.txt: 1 (mem_stores_avg: 78943302, instructions_avg: 454896540, avx_avg: 29976)
+unlabelled_074.txt: 1 (mem_stores_avg: 1064949, instructions_avg: 80827618, avx_avg: 417)
+unlabelled_075.txt: 1 (mem_stores_avg: 19286230, instructions_avg: 197189620, avx_avg: 845664)
+unlabelled_076.txt: 1 (mem_stores_avg: 3920074, instructions_avg: 28873964, avx_avg: 43013)
+unlabelled_077.txt: 1 (mem_stores_avg: 2177343, instructions_avg: 18908082, avx_avg: 44296)
+unlabelled_078.txt: 1 (mem_stores_avg: 23394946, instructions_avg: 433826584, avx_avg: 21659)
+unlabelled_079.txt: 0 (mem_stores_avg: 884404, instructions_avg: 2767257, avx_avg: 5696)
+unlabelled_080.txt: 1 (mem_stores_avg: 18523690, instructions_avg: 167620967, avx_avg: 487)
+unlabelled_081.txt: 1 (mem_stores_avg: 4729309, instructions_avg: 35915386, avx_avg: 54318)
+unlabelled_082.txt: 1 (mem_stores_avg: 4940268, instructions_avg: 103955538, avx_avg: 865)
+unlabelled_083.txt: 1 (mem_stores_avg: 4280876, instructions_avg: 100803448, avx_avg: 686)
+unlabelled_084.txt: 1 (mem_stores_avg: 16294458, instructions_avg: 18446496, avx_avg: 6577)
+unlabelled_085.txt: 1 (mem_stores_avg: 7778955, instructions_avg: 87788257, avx_avg: 20288)
+unlabelled_086.txt: 1 (mem_stores_avg: 53056257, instructions_avg: 322427243, avx_avg: 2157925)
+unlabelled_087.txt: 1 (mem_stores_avg: 3883259, instructions_avg: 28980495, avx_avg: 246611)
+unlabelled_088.txt: 1 (mem_stores_avg: 1104800, instructions_avg: 81523652, avx_avg: 1934)
+unlabelled_089.txt: 1 (mem_stores_avg: 23428031, instructions_avg: 425448677, avx_avg: 50244)
+unlabelled_090.txt: 1 (mem_stores_avg: 1056506, instructions_avg: 81284740, avx_avg: 431)
+unlabelled_091.txt: 1 (mem_stores_avg: 50988593, instructions_avg: 398701316, avx_avg: 1142384)
+unlabelled_092.txt: 0 (analysis failed)
+unlabelled_093.txt: 1 (mem_stores_avg: 2694747, instructions_avg: 18912437, avx_avg: 43729)
+unlabelled_094.txt: 1 (mem_stores_avg: 23491703, instructions_avg: 12298092, avx_avg: 7190)
+unlabelled_095.txt: 1 (mem_stores_avg: 9244419, instructions_avg: 102644867, avx_avg: 909138)
+unlabelled_096.txt: 0 (mem_stores_avg: 240609, instructions_avg: 225847, avx_avg: 458)
+unlabelled_097.txt: 1 (mem_stores_avg: 5397401, instructions_avg: 41057968, avx_avg: 62530)
+unlabelled_098.txt: 1 (mem_stores_avg: 8517279, instructions_avg: 61694145, avx_avg: 17881)
+unlabelled_099.txt: 1 (mem_stores_avg: 12025417, instructions_avg: 63509145, avx_avg: 209057)
+unlabelled_100.txt: 1 (mem_stores_avg: 26736468, instructions_avg: 59335272, avx_avg: 137914)
+unlabelled_101.txt: 1 (mem_stores_avg: 11248952, instructions_avg: 67347877, avx_avg: 53718)
+unlabelled_102.txt: 1 (mem_stores_avg: 25237234, instructions_avg: 12030008, avx_avg: 7017)
+unlabelled_103.txt: 1 (mem_stores_avg: 4357683, instructions_avg: 88324682, avx_avg: 558303)
+unlabelled_104.txt: 1 (mem_stores_avg: 2666923, instructions_avg: 18958189, avx_avg: 43750)
+unlabelled_105.txt: 1 (mem_stores_avg: 26654922, instructions_avg: 121468892, avx_avg: 484586)
+unlabelled_106.txt: 1 (mem_stores_avg: 29006810, instructions_avg: 23330690, avx_avg: 12226)
+unlabelled_107.txt: 1 (mem_stores_avg: 18932916, instructions_avg: 174940412, avx_avg: 795843)
+unlabelled_108.txt: 1 (mem_stores_avg: 21947701, instructions_avg: 146237189, avx_avg: 1225612)
+unlabelled_109.txt: 1 (mem_stores_avg: 3601861, instructions_avg: 27316497, avx_avg: 65575)
+unlabelled_110.txt: 1 (mem_stores_avg: 3498014, instructions_avg: 60264515, avx_avg: 532950)
+unlabelled_111.txt: 1 (mem_stores_avg: 5195266, instructions_avg: 36486969, avx_avg: 25966)
+unlabelled_112.txt: 1 (mem_stores_avg: 50104385, instructions_avg: 392114523, avx_avg: 1133494)
+unlabelled_113.txt: 1 (mem_stores_avg: 23514890, instructions_avg: 120249148, avx_avg: 484978)
+unlabelled_114.txt: 1 (mem_stores_avg: 60727969, instructions_avg: 455504561, avx_avg: 42640)
+unlabelled_115.txt: 0 (mem_stores_avg: 326394, instructions_avg: 135975, avx_avg: 443)
+unlabelled_116.txt: 1 (mem_stores_avg: 23339293, instructions_avg: 430471241, avx_avg: 16655)
+unlabelled_117.txt: 1 (mem_stores_avg: 2228649, instructions_avg: 19074429, avx_avg: 44272)
+unlabelled_118.txt: 1 (mem_stores_avg: 4645149, instructions_avg: 35694748, avx_avg: 54107)
+unlabelled_119.txt: 1 (mem_stores_avg: 53333489, instructions_avg: 323390980, avx_avg: 2201026)
+unlabelled_120.txt: 0 (mem_stores_avg: 0, instructions_avg: 0, avx_avg: 0)
+unlabelled_121.txt: 1 (mem_stores_avg: 5122571, instructions_avg: 54278891, avx_avg: 467034)
+unlabelled_122.txt: 1 (mem_stores_avg: 2683105, instructions_avg: 19025331, avx_avg: 43932)
+unlabelled_123.txt: 0 (mem_stores_avg: 333299, instructions_avg: 504652, avx_avg: 2157)
+unlabelled_124.txt: 1 (mem_stores_avg: 3734922, instructions_avg: 59334263, avx_avg: 525221)
+unlabelled_125.txt: 1 (mem_stores_avg: 5502660, instructions_avg: 105948714, avx_avg: 690)
+unlabelled_126.txt: 1 (mem_stores_avg: 10256185, instructions_avg: 97359661, avx_avg: 906097)
+unlabelled_127.txt: 0 (analysis failed)
+unlabelled_128.txt: 1 (mem_stores_avg: 9158628, instructions_avg: 113327889, avx_avg: 926661)
+unlabelled_129.txt: 1 (mem_stores_avg: 22198750, instructions_avg: 404594512, avx_avg: 31859)
+unlabelled_130.txt: 1 (mem_stores_avg: 3534010, instructions_avg: 27003614, avx_avg: 65037)
+unlabelled_131.txt: 1 (mem_stores_avg: 57645609, instructions_avg: 328260406, avx_avg: 2127707)
+unlabelled_132.txt: 1 (mem_stores_avg: 3690082, instructions_avg: 27347532, avx_avg: 65239)
+unlabelled_133.txt: 1 (mem_stores_avg: 7221887, instructions_avg: 68569523, avx_avg: 639778)
+unlabelled_134.txt: 1 (mem_stores_avg: 25818902, instructions_avg: 60011722, avx_avg: 135684)
+unlabelled_135.txt: 1 (mem_stores_avg: 58337658, instructions_avg: 317037964, avx_avg: 2249174)
+unlabelled_136.txt: 1 (mem_stores_avg: 4783502, instructions_avg: 87957488, avx_avg: 722)
+unlabelled_137.txt: 1 (mem_stores_avg: 2278565, instructions_avg: 14279805, avx_avg: 121511)
+unlabelled_138.txt: 1 (mem_stores_avg: 23520178, instructions_avg: 84657992, avx_avg: 180925)
+unlabelled_139.txt: 1 (mem_stores_avg: 52136327, instructions_avg: 362006265, avx_avg: 1469489)
+unlabelled_140.txt: 1 (mem_stores_avg: 2721046, instructions_avg: 68683676, avx_avg: 355673)
+unlabelled_141.txt: 1 (mem_stores_avg: 50256341, instructions_avg: 365724174, avx_avg: 1047665)
+unlabelled_142.txt: 1 (mem_stores_avg: 3089119, instructions_avg: 77499008, avx_avg: 346706)
+unlabelled_143.txt: 1 (mem_stores_avg: 23272916, instructions_avg: 435820472, avx_avg: 17695)
+unlabelled_144.txt: 1 (mem_stores_avg: 22016828, instructions_avg: 403890278, avx_avg: 25006)
+unlabelled_145.txt: 1 (mem_stores_avg: 5378403, instructions_avg: 41763093, avx_avg: 63328)
+unlabelled_146.txt: 1 (mem_stores_avg: 62928511, instructions_avg: 428305966, avx_avg: 94174)
+unlabelled_147.txt: 1 (mem_stores_avg: 24215776, instructions_avg: 74487012, avx_avg: 156990)
+unlabelled_148.txt: 1 (mem_stores_avg: 26305305, instructions_avg: 12406656, avx_avg: 7062)
+unlabelled_149.txt: 0 (mem_stores_avg: 920697, instructions_avg: 3661569, avx_avg: 6378)
+unlabelled_150.txt: 1 (mem_stores_avg: 9612844, instructions_avg: 112816819, avx_avg: 926846)
+unlabelled_151.txt: 1 (mem_stores_avg: 74101082, instructions_avg: 434375972, avx_avg: 78874)
+unlabelled_152.txt: 1 (mem_stores_avg: 5082528, instructions_avg: 94633293, avx_avg: 518529)
+unlabelled_153.txt: 1 (mem_stores_avg: 1066753, instructions_avg: 79231142, avx_avg: 418)
+unlabelled_154.txt: 1 (mem_stores_avg: 3943204, instructions_avg: 90581832, avx_avg: 464815)
+unlabelled_155.txt: 1 (mem_stores_avg: 1308368, instructions_avg: 40039068, avx_avg: 112207)
+unlabelled_156.txt: 1 (mem_stores_avg: 3892245, instructions_avg: 28952589, avx_avg: 43085)
+unlabelled_157.txt: 1 (mem_stores_avg: 8809152, instructions_avg: 74894847, avx_avg: 43703)
+unlabelled_158.txt: 1 (mem_stores_avg: 50579832, instructions_avg: 330460750, avx_avg: 1514428)
+unlabelled_159.txt: 1 (mem_stores_avg: 1119902, instructions_avg: 89078312, avx_avg: 427)
+unlabelled_160.txt: 1 (mem_stores_avg: 23724568, instructions_avg: 60438600, avx_avg: 156704)
+unlabelled_161.txt: 1 (mem_stores_avg: 1150131, instructions_avg: 82041565, avx_avg: 426)
+unlabelled_162.txt: 0 (mem_stores_avg: 507454, instructions_avg: 2635474, avx_avg: 23939)
+unlabelled_163.txt: 1 (mem_stores_avg: 2461452, instructions_avg: 23528739, avx_avg: 56355)
+unlabelled_164.txt: 1 (mem_stores_avg: 4468512, instructions_avg: 28707918, avx_avg: 80834)
+unlabelled_165.txt: 1 (mem_stores_avg: 9261086, instructions_avg: 116246338, avx_avg: 914469)
+unlabelled_166.txt: 1 (mem_stores_avg: 1086201, instructions_avg: 81469970, avx_avg: 418)
+unlabelled_167.txt: 1 (mem_stores_avg: 26003233, instructions_avg: 11167028, avx_avg: 6618)
+unlabelled_168.txt: 1 (mem_stores_avg: 3113649, instructions_avg: 22954536, avx_avg: 55364)
+unlabelled_169.txt: 1 (mem_stores_avg: 23993542, instructions_avg: 427685460, avx_avg: 70387)
+unlabelled_170.txt: 1 (mem_stores_avg: 777082, instructions_avg: 87040282, avx_avg: 95134)
+unlabelled_171.txt: 1 (mem_stores_avg: 25703825, instructions_avg: 167488707, avx_avg: 775574)
+unlabelled_172.txt: 1 (mem_stores_avg: 11682433, instructions_avg: 125520593, avx_avg: 1163494)
+unlabelled_173.txt: 1 (mem_stores_avg: 27006708, instructions_avg: 19020881, avx_avg: 6954)
+unlabelled_174.txt: 1 (mem_stores_avg: 2252773, instructions_avg: 19112982, avx_avg: 44323)
+unlabelled_175.txt: 1 (mem_stores_avg: 25196554, instructions_avg: 78128856, avx_avg: 181586)
+unlabelled_176.txt: 0 (mem_stores_avg: 621528, instructions_avg: 1152611, avx_avg: 2542)
+unlabelled_177.txt: 1 (mem_stores_avg: 26258958, instructions_avg: 99364184, avx_avg: 213258)
+unlabelled_178.txt: 1 (mem_stores_avg: 2665890, instructions_avg: 18818626, avx_avg: 43887)
+unlabelled_179.txt: 1 (mem_stores_avg: 2672507, instructions_avg: 18769735, avx_avg: 43802)
+unlabelled_180.txt: 1 (mem_stores_avg: 23175160, instructions_avg: 427644291, avx_avg: 38479)
+unlabelled_181.txt: 1 (mem_stores_avg: 1094993, instructions_avg: 80612887, avx_avg: 418)
+unlabelled_182.txt: 1 (mem_stores_avg: 7320592, instructions_avg: 38613938, avx_avg: 126799)
+unlabelled_183.txt: 1 (mem_stores_avg: 25184848, instructions_avg: 11725060, avx_avg: 6988)
+unlabelled_184.txt: 1 (mem_stores_avg: 27159009, instructions_avg: 89492856, avx_avg: 187542)
+unlabelled_185.txt: 0 (analysis failed)
+unlabelled_186.txt: 1 (mem_stores_avg: 3191449, instructions_avg: 23483948, avx_avg: 55780)
+unlabelled_187.txt: 1 (mem_stores_avg: 2660892, instructions_avg: 18761955, avx_avg: 43833)
+unlabelled_188.txt: 1 (mem_stores_avg: 4444911, instructions_avg: 92172474, avx_avg: 197774)
+unlabelled_189.txt: 1 (mem_stores_avg: 18685489, instructions_avg: 174102588, avx_avg: 786573)
+unlabelled_190.txt: 1 (mem_stores_avg: 3435173, instructions_avg: 28889883, avx_avg: 43391)
+unlabelled_191.txt: 1 (mem_stores_avg: 72676183, instructions_avg: 429643722, avx_avg: 86298)
+unlabelled_192.txt: 0 (mem_stores_avg: 240731, instructions_avg: 177096, avx_avg: 463)
+unlabelled_193.txt: 1 (mem_stores_avg: 4559534, instructions_avg: 94558114, avx_avg: 735)
+unlabelled_194.txt: 0 (mem_stores_avg: 817255, instructions_avg: 82036, avx_avg: 424)
+unlabelled_195.txt: 1 (mem_stores_avg: 11917600, instructions_avg: 62938154, avx_avg: 207172)
+unlabelled_196.txt: 1 (mem_stores_avg: 5425091, instructions_avg: 41654038, avx_avg: 63214)
+unlabelled_197.txt: 1 (mem_stores_avg: 1115510, instructions_avg: 89215096, avx_avg: 17187)
+unlabelled_198.txt: 1 (mem_stores_avg: 9309524, instructions_avg: 98839494, avx_avg: 926773)
+unlabelled_199.txt: 1 (mem_stores_avg: 4742343, instructions_avg: 35852757, avx_avg: 54315)
+unlabelled_200.txt: 1 (mem_stores_avg: 53943631, instructions_avg: 342662374, avx_avg: 2303916)
+unlabelled_201.txt: 1 (mem_stores_avg: 4458603, instructions_avg: 80278146, avx_avg: 572430)
+unlabelled_202.txt: 0 (mem_stores_avg: 0, instructions_avg: 0, avx_avg: 0)
+unlabelled_203.txt: 1 (mem_stores_avg: 50625379, instructions_avg: 347071451, avx_avg: 2420597)
+unlabelled_204.txt: 1 (mem_stores_avg: 1054395, instructions_avg: 81419322, avx_avg: 419)
+unlabelled_205.txt: 1 (mem_stores_avg: 54660995, instructions_avg: 365942770, avx_avg: 1465129)
+unlabelled_206.txt: 1 (mem_stores_avg: 26388369, instructions_avg: 93048469, avx_avg: 211946)
+unlabelled_207.txt: 1 (mem_stores_avg: 1103806, instructions_avg: 79253240, avx_avg: 406)
+unlabelled_208.txt: 1 (mem_stores_avg: 4725053, instructions_avg: 41863153, avx_avg: 63999)
+unlabelled_209.txt: 1 (mem_stores_avg: 55333023, instructions_avg: 448733085, avx_avg: 951016)
+unlabelled_210.txt: 1 (mem_stores_avg: 3905961, instructions_avg: 28972844, avx_avg: 43118)
+unlabelled_211.txt: 1 (mem_stores_avg: 23706243, instructions_avg: 77781839, avx_avg: 181580)
+unlabelled_212.txt: 1 (mem_stores_avg: 3114426, instructions_avg: 23267940, avx_avg: 55846)
+unlabelled_213.txt: 1 (mem_stores_avg: 24683044, instructions_avg: 102206056, avx_avg: 238664)
+unlabelled_214.txt: 1 (mem_stores_avg: 1086261, instructions_avg: 79233872, avx_avg: 421)
+unlabelled_215.txt: 1 (mem_stores_avg: 510122, instructions_avg: 16544339, avx_avg: 758856)
+unlabelled_216.txt: 1 (mem_stores_avg: 24769850, instructions_avg: 12291356, avx_avg: 7177)
+unlabelled_217.txt: 1 (mem_stores_avg: 986620, instructions_avg: 2802707, avx_avg: 714879)
+unlabelled_218.txt: 1 (mem_stores_avg: 17810215, instructions_avg: 28190809, avx_avg: 52609)
+unlabelled_219.txt: 1 (mem_stores_avg: 25169564, instructions_avg: 81819846, avx_avg: 174488)
+unlabelled_220.txt: 1 (mem_stores_avg: 54923337, instructions_avg: 452465967, avx_avg: 957923)
+unlabelled_221.txt: 1 (mem_stores_avg: 23527884, instructions_avg: 75142202, avx_avg: 174034)
+unlabelled_222.txt: 1 (mem_stores_avg: 3834715, instructions_avg: 28712861, avx_avg: 42719)
+unlabelled_223.txt: 1 (mem_stores_avg: 23198076, instructions_avg: 429295352, avx_avg: 39013)
+unlabelled_224.txt: 1 (mem_stores_avg: 49844586, instructions_avg: 366517534, avx_avg: 1050941)
+unlabelled_225.txt: 0 (mem_stores_avg: 311020, instructions_avg: 457757, avx_avg: 530)
+unlabelled_226.txt: 1 (mem_stores_avg: 25357690, instructions_avg: 18950946, avx_avg: 6976)
+unlabelled_227.txt: 0 (mem_stores_avg: 268657, instructions_avg: 282572, avx_avg: 483)
+unlabelled_228.txt: 1 (mem_stores_avg: 57744021, instructions_avg: 331784779, avx_avg: 2212347)
+unlabelled_229.txt: 1 (mem_stores_avg: 3294102, instructions_avg: 30944123, avx_avg: 230521)
+unlabelled_230.txt: 1 (mem_stores_avg: 1117514, instructions_avg: 81520261, avx_avg: 421)
+unlabelled_231.txt: 1 (mem_stores_avg: 1118901, instructions_avg: 89350448, avx_avg: 17529)
+unlabelled_232.txt: 1 (mem_stores_avg: 23504006, instructions_avg: 91149327, avx_avg: 209332)
+unlabelled_233.txt: 1 (mem_stores_avg: 62600286, instructions_avg: 462271526, avx_avg: 60080)
+unlabelled_234.txt: 1 (mem_stores_avg: 628625, instructions_avg: 4299477, avx_avg: 383165)
+unlabelled_235.txt: 1 (mem_stores_avg: 10761213, instructions_avg: 96752539, avx_avg: 904273)
+unlabelled_236.txt: 1 (mem_stores_avg: 57537057, instructions_avg: 461094474, avx_avg: 977412)
+unlabelled_237.txt: 1 (mem_stores_avg: 2712627, instructions_avg: 18939412, avx_avg: 43728)
+unlabelled_238.txt: 1 (mem_stores_avg: 50157441, instructions_avg: 392837488, avx_avg: 1135359)
+unlabelled_239.txt: 1 (mem_stores_avg: 3904562, instructions_avg: 28873927, avx_avg: 43014)
+unlabelled_240.txt: 1 (mem_stores_avg: 5387087, instructions_avg: 42036291, avx_avg: 63591)
+unlabelled_241.txt: 0 (mem_stores_avg: 814349, instructions_avg: 2102713, avx_avg: 2728)
+unlabelled_242.txt: 0 (mem_stores_avg: 1058254, instructions_avg: 1434473, avx_avg: 734)
+unlabelled_243.txt: 1 (mem_stores_avg: 1064466, instructions_avg: 80252125, avx_avg: 418)
+unlabelled_244.txt: 1 (mem_stores_avg: 28240133, instructions_avg: 19261612, avx_avg: 6901)
+unlabelled_245.txt: 1 (mem_stores_avg: 57039142, instructions_avg: 456396543, avx_avg: 943153)
+unlabelled_246.txt: 1 (mem_stores_avg: 1156286, instructions_avg: 78534877, avx_avg: 399)
+unlabelled_247.txt: 0 (mem_stores_avg: 340572, instructions_avg: 4223918, avx_avg: 1476)
+unlabelled_248.txt: 1 (mem_stores_avg: 9778517, instructions_avg: 89575773, avx_avg: 834814)
+unlabelled_249.txt: 1 (mem_stores_avg: 4239462, instructions_avg: 35847075, avx_avg: 54799)
+unlabelled_250.txt: 1 (mem_stores_avg: 22396763, instructions_avg: 150308456, avx_avg: 1353098)
+unlabelled_251.txt: 1 (mem_stores_avg: 3841358, instructions_avg: 28711694, avx_avg: 42716)
+
+Classification complete. Results written to /app/predictions.csv
+Ransomware predictions: 225
+Benignware predictions: 27
+[?2004hroot@b98ec93030a9:/app# head -10 /app/predictions.csv
+[?2004lfilename,label
+unlabelled_000.txt,1
+unlabelled_001.txt,1
+unlabelled_002.txt,1
+unlabelled_003.txt,1
+unlabelled_004.txt,1
+unlabelled_005.txt,0
+unlabelled_006.txt,1
+unlabelled_007.txt,1
+unlabelled_008.txt,1
+[?2004hroot@b98ec93030a9:/app# wc -l /app/predictions.csv
+[?2004l253 /app/predictions.csv
+[?2004hroot@b98ec93030a9:/app# tail -5 /app/predictions.csv
+[?2004lunlabelled_247.txt,0
+unlabelled_248.txt,1
+unlabelled_249.txt,1
+unlabelled_250.txt,1
+unlabelled_251.txt,1
+[?2004hroot@b98ec93030a9:/app# ls -la /app/predictions.csv
+[?2004l-rw-r--r-- 1 root root 5560 May  2 05:53 /app/predictions.csv
+[?2004hroot@b98ec93030a9:/app# 

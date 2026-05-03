@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# grep -L "mem-loads,mem-stores,cache" test/unlabelled_*.txt
+test/unlabelled_012.txt
+test/unlabelled_027.txt
+test/unlabelled_064.txt
+test/unlabelled_101.txt
+root@e71fc0a32a10:/app#

@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# which iptables-legacy
+/usr/sbin/iptables-legacy
+root@b4b65f2ecc4b:/app# iptables-legacy -A INPUT -p tcp --dport 8080 -j DROP 2>&1
+getsockopt failed strangely: Operation not permitted
+root@b4b65f2ecc4b:/app# iptables-legacy -L INPUT -n 2>&1
+iptables v1.8.10 (legacy): can't initialize iptables table `filter': Permission denied (you must be root)
+Perhaps iptables or your kernel needs to be upgraded.
+root@b4b65f2ecc4b:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

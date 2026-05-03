@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@6312a48aa8d7:/app# python3 classify.py
+Processing 252 files...
+Processing unlabelled_000.txt... (1/252)
+Error processing /app/test/unlabelled_038.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Processing unlabelled_050.txt... (51/252)
+Processing unlabelled_100.txt... (101/252)
+Error processing /app/test/unlabelled_140.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Error processing /app/test/unlabelled_141.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Processing unlabelled_150.txt... (151/252)
+Processing unlabelled_200.txt... (201/252)
+Error processing /app/test/unlabelled_218.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Error processing /app/test/unlabelled_219.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Processing unlabelled_250.txt... (251/252)
+Classification complete. Results written to /app/predictions.csv
+Predicted: 203 ransomware, 49 benignware
+Score statistics: avg=0.681, min=0.100, max=1.000
+root@6312a48aa8d7:/app#

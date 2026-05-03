@@ -1,0 +1,38 @@
+Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Err:1 http://archive.ubuntu.com/ubuntu noble InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+Err:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+Err:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+Err:2 http://security.ubuntu.com/ubuntu noble-security InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+Reading package lists...
+W: GPG error: http://archive.ubuntu.com/ubuntu noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+E: The repository 'http://archive.ubuntu.com/ubuntu noble InRelease' is not signed.
+W: GPG error: http://archive.ubuntu.com/ubuntu noble-updates InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+E: The repository 'http://archive.ubuntu.com/ubuntu noble-updates InRelease' is not signed.
+W: GPG error: http://archive.ubuntu.com/ubuntu noble-backports InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+E: The repository 'http://archive.ubuntu.com/ubuntu noble-backports InRelease' is not signed.
+W: GPG error: http://security.ubuntu.com/ubuntu noble-security InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 871920D1991BC93C
+E: The repository 'http://security.ubuntu.com/ubuntu noble-security InRelease' is not signed.
+E: Problem executing scripts APT::Update::Post-Invoke 'rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true'
+E: Sub-process returned an error code
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package git
+/solution/solve.sh: line 14: git: command not found
+/solution/solve.sh: line 15: git: command not found
+/solution/solve.sh: line 16: git: command not found
+/solution/solve.sh: line 20: git: command not found
+/solution/solve.sh: line 21: git: command not found
+/solution/solve.sh: line 24: git: command not found
+/solution/solve.sh: line 25: git: command not found
+/solution/solve.sh: line 28: git: command not found
+/solution/solve.sh: line 32: git: command not found
+/solution/solve.sh: line 52: git: command not found
+/solution/solve.sh: line 53: git: command not found

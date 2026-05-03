@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@7301a5fc14a7:/app# find / -name "auth.log" 2>/dev/null
+root@7301a5fc14a7:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@6d51de223a32:/app# cat /tmp/blocked_ips.txt
+invalid
+root@6d51de223a32:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

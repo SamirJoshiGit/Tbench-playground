@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@2049cb5f61d6:/app# cat /app/results.json
+{
+  "f1_score": 0.03773584905660377,
+  "precision": 0.02112676056338028,
+  "recall": 0.17647058823529413,
+  "num_rows": 500,
+  "positive_label": "spam",
+  "num_spam_predicted": 142,
+  "num_ham_predicted": 358,
+  "num_spam_actual": 17,
+  "num_ham_actual": 483
+}root@2049cb5f61d6:/app#

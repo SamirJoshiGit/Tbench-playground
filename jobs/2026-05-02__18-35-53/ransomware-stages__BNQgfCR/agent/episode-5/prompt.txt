@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@00028073aceb:/app# ls train/benignware/ | head -3
+benignware_000.txt
+benignware_001.txt
+benignware_002.txt
+root@00028073aceb:/app#

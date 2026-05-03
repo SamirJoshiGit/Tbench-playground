@@ -1,0 +1,42 @@
+New Terminal Output:
+
+root@172cd2dbcb57:/app# ls -la /var/log/auth.log
+-rw-r--r-- 1 root root 1618 Apr 15 23:39 /var/log/auth.log
+root@172cd2dbcb57:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

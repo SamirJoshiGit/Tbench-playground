@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# iptables-save 2>&1
+iptables-save v1.8.10 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)
+root@b4b65f2ecc4b:/app# echo 'Attempting modprobe for iptables modules...'
+Attempting modprobe for iptables modules...
+root@b4b65f2ecc4b:/app# modprobe iptable_filter 2>&1 || echo 'Cannot load iptable_filter module'
+bash: modprobe: command not found
+Cannot load iptable_filter module
+root@b4b65f2ecc4b:/app#

@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@2049cb5f61d6:/app# ls -la /app/
+total 32
+drwxr-xr-x 1 root root 4096 Apr 16 03:37 .
+drwxr-xr-x 1 root root 4096 Apr 16 03:35 ..
+-rw-r--r-- 1 root root 6419 Apr 16 03:36 classify_emails.py
+drwxr-xr-x 1 root root 4096 Apr 16 03:06 data
+-rw-r--r-- 1 root root 2153 Apr 16 03:37 predictions.csv
+-rw-r--r-- 1 root root  260 Apr 16 03:37 results.json
+-rw-r--r-- 1 root root 1038 Apr 16 03:37 run.log
+root@2049cb5f61d6:/app#

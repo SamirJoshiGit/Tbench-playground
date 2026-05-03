@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@60c2d614bf1b:/app# cat /app/test/unlabelled_008.txt
+time,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts
+.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uo
+ps_executed_port.port_6,
+0.2,80436449,82439774,66015198,28396494,343832818,45704559,2323097,0,0,58080811,9562787,236430,52372305,56481750,55732869,86741902,
+root@60c2d614bf1b:/app#

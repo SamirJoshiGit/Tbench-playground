@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# file train/benignware/benignware_000.txt
+bash: file: command not found
+root@39aa3758a67a:/app#

@@ -1,0 +1,120 @@
+{
+    "id": "7e7b0b0a-c731-44e3-a070-e4e3238fe1b7",
+    "task_name": "ransomware-detect",
+    "trial_name": "ransomware-detect__cemVccX",
+    "trial_uri": "file:///Users/samirjoshi/samir_user/compsec/lab2/jobs/2026-05-02__02-42-23/ransomware-detect__cemVccX",
+    "task_id": {
+        "path": "ransomware-detect"
+    },
+    "source": null,
+    "task_checksum": "139833ce39f31e0558ba3f578eeab7075811ffd6465c2d3e97e274c35f852ebc",
+    "config": {
+        "task": {
+            "path": "ransomware-detect",
+            "git_url": null,
+            "git_commit_id": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ransomware-detect__cemVccX",
+        "trials_dir": "jobs/2026-05-02__02-42-23",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "anthropic/claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "61bddfb6-ec2b-4f37-a45d-ed3d08d7fe17"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "claude-sonnet-4-20250514",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 226588,
+        "n_cache_tokens": 203409,
+        "n_output_tokens": 6244,
+        "cost_usd": 0.2409057,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 18,
+            "api_request_times_msec": [
+                4597.65100479126,
+                6871.029615402222,
+                5249.872922897339,
+                3911.6461277008057,
+                4567.279100418091,
+                4326.205253601074,
+                4374.152898788452,
+                4700.890779495239,
+                3921.560049057007,
+                22135.5140209198,
+                3590.6970500946045,
+                14654.860973358154,
+                2894.9360847473145,
+                5600.945711135864,
+                3366.2548065185547,
+                2668.110132217407,
+                3724.8499393463135,
+                5306.727886199951
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-02T07:42:23.276133Z",
+    "finished_at": "2026-05-02T07:45:16.613073Z",
+    "environment_setup": {
+        "started_at": "2026-05-02T07:42:23.355176Z",
+        "finished_at": "2026-05-02T07:42:26.474167Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-02T07:42:26.474275Z",
+        "finished_at": "2026-05-02T07:42:43.341914Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-02T07:42:43.342065Z",
+        "finished_at": "2026-05-02T07:44:58.635985Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-02T07:44:58.636158Z",
+        "finished_at": "2026-05-02T07:45:14.387214Z"
+    }
+}

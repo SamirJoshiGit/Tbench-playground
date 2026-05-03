@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@def8f789607d:/app# wc -l /tmp/blocked_ips.txt && cat /tmp/blocked_ips.txt
+1 /tmp/blocked_ips.txt
+192.168.1.25
+root@def8f789607d:/app#

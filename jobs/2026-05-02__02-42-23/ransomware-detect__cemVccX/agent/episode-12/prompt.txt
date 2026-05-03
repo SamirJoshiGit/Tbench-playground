@@ -1,0 +1,140 @@
+New Terminal Output:
+
+root@6077485e2d24:/app# cat > classify.py << 'EOF'
+     results.> import os
+> import csv
+>
+> def extract_features(filepath):
+>     try:
+>         with open(filepath, 'r') as f:
+>             reader = csv.DictReader(f)
+>             rows = list(reader)
+>
+>         if len(rows) == 0:
+>             return None
+>
+>         # Basic execution metrics
+>         execution_time = float(rows[-1]['time']) if rows else 0
+>         total_rows = len(rows)
+>
+>         # Sum up all the metrics
+>         total_instructions = 0
+>         total_mem_stores = 0
+>         total_mem_loads = 0
+>         total_cache_refs = 0
+>         total_llc_misses = 0
+>         total_avx = 0
+>
+>         for row in rows:
+>             total_instructions += int(row.get('instructions', 0) or 0)
+>             total_mem_stores += int(row.get('mem-stores', 0) or 0)
+>             total_mem_loads += int(row.get('mem-loads', 0) or 0)
+>             total_cache_refs += int(row.get('cache-references', 0) or 0)
+>             total_llc_misses += int(row.get('LLC-load-misses', 0) or 0)
+>             total_avx += int(row.get('avx_insts.all', 0) or 0)
+>
+>         # Intensity metrics (per second)
+>         if execution_time > 0:
+>             instr_per_sec = total_instructions / execution_time
+>             mem_ops_per_sec = (total_mem_stores + total_mem_loads) / execution_time
+>             cache_intensity = total_cache_refs / execution_time
+>         else:
+>             instr_per_sec = mem_ops_per_sec = cache_intensity = 0
+>
+>         # Cache miss rate
+>         cache_miss_rate = total_llc_misses / total_cache_refs if total_cache_refs > 0 else 0
+>
+>         # Memory store to load ratio
+>         mem_store_ratio = total_mem_stores / (total_mem_loads + 1)
+>
+>         return {
+>             'execution_time': execution_time,
+>             'total_instructions': total_instructions,
+>             'total_mem_stores': total_mem_stores,
+>             'total_mem_loads': total_mem_loads,
+>             'instr_per_sec': instr_per_sec,
+>             'mem_ops_per_sec': mem_ops_per_sec,
+>             'cache_intensity': cache_intensity,
+>             'cache_miss_rate': cache_miss_rate,
+>             'mem_store_ratio': mem_store_ratio,
+>             'total_avx': total_avx,
+>             'total_rows': total_rows
+>         }
+>     except Exception as e:
+>         print(f"Error processing {filepath}: {e}")
+>         return None
+>
+> def classify_ransomware(features):
+>     if features is None:
+>         return 0, 0.1
+>
+>     score = 0.0
+>
+>     # Ransomware typically shows:
+>     # 1. High memory store activity (writing encrypted files)
+>     # 2. High instruction intensity (crypto operations)
+>     # 3. Long execution times (processing many files)
+>     # 4. High cache activity (intensive computation)
+>
+>     # Long execution time suggests file processing
+>     if features['execution_time'] > 100:
+>         score += 0.3
+>     elif features['execution_time'] > 50:
+>         score += 0.2
+>     elif features['execution_time'] > 10:
+>         score += 0.1
+>
+>     # High memory store activity (file writing)
+>     if features['mem_ops_per_sec'] > 1000000:
+>         score += 0.25
+>     elif features['mem_ops_per_sec'] > 500000:
+>         score += 0.15
+>
+>     # High instruction intensity (crypto operations)
+>     if features['instr_per_sec'] > 10000000:
+>         score += 0.2
+>     elif features['instr_per_sec'] > 5000000:
+>         score += 0.1
+>
+>     # High cache activity
+>     if features['cache_intensity'] > 100000:
+>         score += 0.15
+>
+>     # Memory store to load ratio (more writing than reading)
+>     if features['mem_store_ratio'] > 1.0:
+>         score += 0.1
+>
+>     # Very short programs are likely benign
+>     if features['execution_time'] < 1.0 and features['total_rows'] < 10:
+>         score *= 0.3
+>
+>     score = min(score, 1.0)
+>
+>     # Classification threshold
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> # Process all files
+> test_dir = '/app/test'
+> results = []
+>
+> for filename in sorted(os.listdir(test_dir)):
+>     if filename.endswith('.txt'):
+>         filepath = os.path.join(test_dir, filename)
+>         features = extract_features(filepath)
+>         label, score = classify_ransomware(features)
+>         results.append([filename, label, score])
+>         print(f"{filename}: label={label}, score={score:.3f}")
+>
+> # Write predictions
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label', 'score'])
+>     writer.writerows(results)
+>
+> print(f"\nProcessed {len(results)} files")
+> print(f"Predicted ransomware: {sum(1 for r in results if r[1] == 1)}")
+> print(f"Predicted benignware: {sum(1 for r in results if r[1] == 0)}")
+> EOF
+root@6077485e2d24:/app#

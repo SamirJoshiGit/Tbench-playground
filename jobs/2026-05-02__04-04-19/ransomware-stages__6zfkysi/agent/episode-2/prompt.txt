@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# wc -l test/*.txt | head -10
+     644 test/unlabelled_000.txt
+     528 test/unlabelled_001.txt
+       3 test/unlabelled_002.txt
+    1030 test/unlabelled_003.txt
+     751 test/unlabelled_004.txt
+    1011 test/unlabelled_005.txt
+     211 test/unlabelled_006.txt
+     674 test/unlabelled_007.txt
+    1028 test/unlabelled_008.txt
+     643 test/unlabelled_009.txt
+root@aaa43afc2cf4:/app# head -20 test/unlabelled_002.txt
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.1,0,43805437,4886717,52472,38881592,47174488,42180838,89726052,0,0,0,0,71348533,73941899,59169941,36046271,
+0.2,0,9960291,734420,4401,13639018,15230230,14783109,22948043,9957463,1764904,11356,0,14893295,15299636,15404771,6953912,
+root@aaa43afc2cf4:/app#

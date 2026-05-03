@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@b98ec93030a9:/app# head -20 /app/test/unlabelled_003.txt
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.1,0,46377182,3282441,133511,0,0,0,0,293310865,58563897,1516221,0,69217568,71842695,63325660,35292932,
+0.2,0,3134448,305383,1457,5163542,5755592,6001311,8336009,22180994,2992475,13229,0,6717033,6776707,5481350,2901724,
+root@b98ec93030a9:/app#

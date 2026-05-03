@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@97978533895d:/app# grep 'Failed password' /var/log/auth.log | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' | sort | uniq -c
+      5 10.0.0.8
+      3 172.16.0.3
+      6 192.168.1.25
+root@97978533895d:/app#
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,49 @@
+{
+    "id": "5b74c199-73c8-4ef4-8320-15e50d9ce567",
+    "started_at": "2026-03-06T19:08:55.122056",
+    "finished_at": null,
+    "n_total_trials": 1780,
+    "stats": {
+        "n_trials": 17,
+        "n_errors": 3,
+        "evals": {
+            "oracle__terminal-bench": {
+                "n_trials": 14,
+                "n_errors": 3,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "llm-inference-batching-scheduler__xbJ5c8z",
+                            "gpt2-codegolf__rwEMQS9",
+                            "break-filter-js-from-html__t9QZjrC",
+                            "merge-diff-arc-agi-task__xRFqqWK",
+                            "write-compressor__AAwVe3P",
+                            "pytorch-model-cli__qTaeDTN",
+                            "winning-avg-corewars__VzTkAV3",
+                            "reshard-c4-data__eLkTjwe",
+                            "log-summary-date-ranges__ZH8iUen",
+                            "largest-eigenval__Gi3mBKA",
+                            "password-recovery__QEL8aRR",
+                            "regex-chess__muJHDP8",
+                            "path-tracing-reverse__iSwq2L7",
+                            "torch-tensor-parallelism__TsmGZAB"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "CancelledError": [
+                        "path-tracing__j67j3xt",
+                        "prove-plus-comm__6QCoLdE",
+                        "portfolio-optimization__CEjLYcV"
+                    ]
+                }
+            }
+        }
+    },
+    "trial_results": []
+}

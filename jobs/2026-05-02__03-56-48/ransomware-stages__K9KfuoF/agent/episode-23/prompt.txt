@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# wc -l /app/predictions.csv && tail -5 /app/predictions.csv
+252 /app/predictions.csv
+unlabelled_246.txt,3
+unlabelled_247.txt,2
+unlabelled_248.txt,2
+unlabelled_249.txt,1
+unlabelled_250.txt,3
+root@e71fc0a32a10:/app#

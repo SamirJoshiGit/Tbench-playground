@@ -1,0 +1,20 @@
+Both tmux and asciinema are already installed
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['ls -la /var/log/auth.log\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Sending keys: ['head -20 /var/log/auth.log\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Sending keys: ['grep \'Failed password\' /var/log/auth.log | awk \'{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}\' | sort | uniq -c | awk \'$1 > 5 {print $2}\' | sort > /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Sending keys: ['cat /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Sending keys: ['grep \'Failed password\' /var/log/auth.log | awk \'{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}\' | sort | uniq -c\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Sending keys: ["ls -la /tmp/blocked_ips.txt && echo '--- File contents:' && cat /tmp/blocked_ips.txt && echo '--- End of file'\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__18-28-03/ssh-login-analysis__y6wgwMs/agent/trajectory.json

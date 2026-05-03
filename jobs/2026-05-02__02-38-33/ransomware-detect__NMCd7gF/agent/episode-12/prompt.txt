@@ -1,0 +1,53 @@
+New Terminal Output:
+
+root@42c328a05150:/app# python3 classify.py
+Processed unlabelled_000.txt: label=1, score=0.700
+Processed unlabelled_001.txt: label=0, score=0.400
+Processed unlabelled_002.txt: label=0, score=0.300
+Processed unlabelled_003.txt: label=1, score=1.000
+Processed unlabelled_004.txt: label=1, score=0.800
+Processed unlabelled_005.txt: label=1, score=0.700
+Processed unlabelled_006.txt: label=1, score=0.700
+Processed unlabelled_007.txt: label=1, score=0.700
+Processed unlabelled_008.txt: label=1, score=0.900
+Processed unlabelled_009.txt: label=0, score=0.400
+Processed unlabelled_010.txt: label=1, score=1.000
+Processed unlabelled_011.txt: label=1, score=0.800
+Processed unlabelled_012.txt: label=0, score=0.500
+Processed unlabelled_013.txt: label=1, score=1.000
+Processed unlabelled_014.txt: label=1, score=1.000
+Processed unlabelled_015.txt: label=1, score=1.000
+Processed unlabelled_016.txt: label=1, score=0.700
+Processed unlabelled_017.txt: label=1, score=0.800
+Processed unlabelled_018.txt: label=1, score=0.900
+Processed unlabelled_019.txt: label=1, score=0.700
+Processed unlabelled_020.txt: label=1, score=1.000
+Processed unlabelled_021.txt: label=1, score=0.900
+Processed unlabelled_022.txt: label=1, score=0.700
+Processed unlabelled_023.txt: label=1, score=1.000
+Processed unlabelled_024.txt: label=0, score=0.400
+Processed unlabelled_025.txt: label=1, score=0.900
+Processed unlabelled_026.txt: label=0, score=0.000
+Processed unlabelled_027.txt: label=1, score=1.000
+Processed unlabelled_028.txt: label=0, score=0.400
+Processed unlabelled_029.txt: label=1, score=0.700
+Processed unlabelled_030.txt: label=1, score=1.000
+Processed unlabelled_031.txt: label=1, score=0.700
+Processed unlabelled_032.txt: label=1, score=0.900
+Processed unlabelled_033.txt: label=1, score=0.800
+Processed unlabelled_034.txt: label=0, score=0.300
+Processed unlabelled_035.txt: label=1, score=0.700
+Processed unlabelled_036.txt: label=1, score=1.000
+Processed unlabelled_037.txt: label=1, score=1.000
+Traceback (most recent call last):
+  File "/app/classify.py", line 145, in <module>
+    main()
+  File "/app/classify.py", line 128, in main
+    metrics = parse_performance_file(filepath)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/classify.py", line 8, in parse_performance_file
+    lines = f.readlines()
+            ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@42c328a05150:/app#

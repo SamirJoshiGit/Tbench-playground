@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@b98ec93030a9:/app# python3 -c "
+> import os
+> import csv
+>
+> # Get all test files
+> test_files = sorted([f for f in os.listdir('/app/test') if f.startswith('unlabelled_')])
+> print(f'Found {len(test_files)} files to classify')
+>
+> # Quick analysis of first few files
+> for i in range(min(5, len(test_files))):
+>     filepath = f'/app/test/{test_files[i]}'
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>     print(f'{test_files[i]}: {len(lines)} lines, size: {os.path.getsize(filepath)} bytes')
+> "
+Found 252 files to classify
+unlabelled_000.txt: 142 lines, size: 16920 bytes
+unlabelled_001.txt: 1540 lines, size: 173626 bytes
+unlabelled_002.txt: 167 lines, size: 16671 bytes
+unlabelled_003.txt: 3 lines, size: 565 bytes
+unlabelled_004.txt: 3 lines, size: 589 bytes
+root@b98ec93030a9:/app#

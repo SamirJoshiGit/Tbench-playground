@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | awk '{print $9}' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /tmp/blocked_ips.txt
+root@172cd2dbcb57:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

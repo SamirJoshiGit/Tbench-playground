@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@97978533895d:/app# ls -la /tmp/blocked_ips.txt && echo '--- File contents:' && cat /tmp/blocked_ips.txt && echo '--- End of file'
+-rw-r--r-- 1 root root 13 May  2 23:29 /tmp/blocked_ips.txt
+--- File contents:
+192.168.1.25
+--- End of file
+root@97978533895d:/app#
+
+
+
+
+
+
+

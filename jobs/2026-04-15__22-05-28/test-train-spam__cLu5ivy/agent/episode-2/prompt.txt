@@ -1,0 +1,37 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# ls -la data/
+total 229056
+drwxr-xr-x 1 root root      4096 Apr 16 03:06 .
+drwxr-xr-x 1 root root      4096 Apr 16 03:06 ..
+-rw-rw-r-- 1 root root 123130931 Apr 16 02:39 emails_labelled.csv
+-rw-r--r-- 1 root root 111402184 Apr 16 02:39 emails_unlabelled.csv
+root@f6e430bea919:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

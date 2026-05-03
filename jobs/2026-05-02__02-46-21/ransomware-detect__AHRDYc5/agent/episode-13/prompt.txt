@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# python3 analyze_traces_fixed.py
+unlabelled_000.txt: label=0, score=0.300
+  samples=588, avg_inst=80772896, avg_mem_stores=1117564
+unlabelled_001.txt: label=1, score=0.650
+  samples=2, avg_inst=19329108, avg_mem_stores=26925766
+unlabelled_002.txt: label=1, score=0.800
+  samples=2, avg_inst=60438600, avg_mem_stores=23724568
+unlabelled_003.txt: label=0, score=0.150
+  samples=1006, avg_inst=19006902, avg_mem_stores=2231576
+unlabelled_004.txt: label=0, score=0.150
+  samples=1002, avg_inst=18761955, avg_mem_stores=2660892
+unlabelled_005.txt: label=0, score=0.450
+  samples=166, avg_inst=64242751, avg_mem_stores=6350395
+unlabelled_006.txt: label=0, score=0.300
+  samples=134, avg_inst=90150492, avg_mem_stores=2865508
+unlabelled_007.txt: label=0, score=0.300
+  samples=110, avg_inst=88324682, avg_mem_stores=4357683
+unlabelled_008.txt: label=1, score=0.900
+  samples=1, avg_inst=343832818, avg_mem_stores=58080811
+unlabelled_009.txt: label=0, score=0.000
+  samples=295, avg_inst=457757, avg_mem_stores=311020
+
+Processed 249 files successfully, 3 errors
+Total files: 252
+Predicted ransomware: 106
+Predicted benignware: 146
+Results written to /app/predictions.csv
+root@7fa227e228dd:/app#

@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# python3 -c "
+> import os
+>
+> # Get all files and their line counts with error handling
+> files_info = []
+> for f in sorted(os.listdir('/app/test/')):
+>     if f.endswith('.txt'):
+>         try:
+>             with open(f'/app/test/{f}', 'r', encoding='utf-8', errors='ignore') as file:
+>                 lines = len(file.readlines())
+>         except:
+>             with open(f'/app/test/{f}', 'rb') as file:
+>                 lines = len(file.readlines())
+>         files_info.append((f, lines))
+>
+> # Show distribution of file sizes
+> size_dist = {}
+> for f, lines in files_info:
+>     if lines <= 3:
+>         key = 'very_short'
+>     elif lines <= 50:
+>         key = 'short'
+>     elif lines <= 200:
+>         key = 'medium'
+>     else:
+>         key = 'long'
+>     size_dist[key] = size_dist.get(key, 0) + 1
+>
+> print('File size distribution:')
+> for k, v in size_dist.items():
+>     print(f'{k}: {v} files')
+>
+> print(f'\\nTotal files: {len(files_info)}')
+> "
+File size distribution:
+long: 127 files
+very_short: 77 files
+medium: 45 files
+short: 2 files
+
+Total files: 251
+root@aaa43afc2cf4:/app#

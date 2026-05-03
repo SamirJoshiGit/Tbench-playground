@@ -1,0 +1,94 @@
+New Terminal Output:
+
+root@edf16d5aa623:/app# python3 << 'EOF'
+> import os
+> import csv
+> import glob
+> import statistics
+>
+> def analyze_file(filepath):
+>     """Analyze a single performance trace file and return features"""
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     if len(lines) < 2:
+>         return None
+>
+>     # Parse header and data
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_lines:
+>         return None
+>
+>     # Convert to numeric data
+>     try:
+>         data = []
+>         for line in data_lines:
+>             row = [float(x) if x else 0.0 for x in line]
+>             data.append(row)
+>     except ValueError:
+>         return None
+>
+>     # Calculate features
+>     duration = len(data) * 0.1
+>
+>     # Find column indices
+>     col_indices = {}
+>     for i, col in enumerate(header):
+>         col = col.strip()
+>         if 'instructions' in col:
+>             col_indices['instructions'] = i
+>         elif 'avx_insts' in col:
+>             col_indices['avx'] = i
+>         elif 'mem-stores' in col:
+>             col_indices['mem_stores'] = i
+>         elif 'mem-loads' in col:
+>             col_indices['mem_loads'] = i
+>         elif 'cache-references' in col:
+>             col_indices['cache_refs'] = i
+>
+>     features = {
+>         'duration': duration,
+>         'num_samples': len(data)
+>     }
+>
+>     # Calculate averages and patterns
+>     if 'instructions' in col_indices:
+>         instr_values = [row[col_indices['instructions']] for row in data]
+>         features['avg_instructions'] = statistics.mean(instr_values)
+>         features['max_instructions'] = max(instr_values)
+>         features['instruction_variance'] = statistics.variance(instr_values) if len(instr_values) > 1 else 0
+>
+>     if 'avx' in col_indices:
+>         avx_values = [row[col_indices['avx']] for row in data]
+>         features['avg_avx'] = statistics.mean(avx_values)
+>         features['total_avx'] = sum(avx_values)
+>
+>     if 'mem_stores' in col_indices:
+>         store_values = [row[col_indices['mem_stores']] for row in data]
+>         features['avg_mem_stores'] = statistics.mean(store_values)
+>         features['total_mem_stores'] = sum(store_values)
+>
+>     return features
+>
+> # Test on a few files
+> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))[:10]
+>
+> for filepath in test_files:
+>     features = analyze_file(filepath)
+>     if features:
+>         print(f"{os.path.basename(filepath)}: duration={features['duration']:.1f}s, avg_instr={features.get('avg_instructions', 0):.0f}, avg_avx={features.get
+('avg_avx', 0):.0f}")
+> EOF
+unlabelled_000.txt: duration=58.8s, avg_instr=80772896, avg_avx=448
+unlabelled_001.txt: duration=0.2s, avg_instr=19329108, avg_avx=6877
+unlabelled_002.txt: duration=0.2s, avg_instr=60438600, avg_avx=156704
+unlabelled_003.txt: duration=100.6s, avg_instr=19006902, avg_avx=44477
+unlabelled_004.txt: duration=100.2s, avg_instr=18761955, avg_avx=43833
+unlabelled_005.txt: duration=16.6s, avg_instr=64242751, avg_avx=583243
+unlabelled_006.txt: duration=13.4s, avg_instr=90150492, avg_avx=451692
+unlabelled_007.txt: duration=11.0s, avg_instr=88324682, avg_avx=558303
+unlabelled_008.txt: duration=0.1s, avg_instr=343832818, avg_avx=2323097
+unlabelled_009.txt: duration=29.5s, avg_instr=457757, avg_avx=530
+root@edf16d5aa623:/app#

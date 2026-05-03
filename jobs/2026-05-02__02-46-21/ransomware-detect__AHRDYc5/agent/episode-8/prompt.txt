@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# head -5 /app/test/unlabelled_010.txt
+time,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts
+.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-ref
+erences,LLC-load-misses,
+0.1,30371,32087,68336,26726,36999,7740,82,0,28745,32200,38511,83724,0,258782,46432,315,
+0.2,38887,40895,72926,29906,133925,26816,458,0,34084,38409,43311,94687,0,254147,56650,238,
+0.3,40373,42438,74110,30815,68167,13449,429,0,40100,44606,50974,110007,0,239254,48669,232,
+0.4,37656,39536,75329,30503,67986,13419,429,0,29913,34195,39900,86663,0,241846,40002,2,
+root@7fa227e228dd:/app#

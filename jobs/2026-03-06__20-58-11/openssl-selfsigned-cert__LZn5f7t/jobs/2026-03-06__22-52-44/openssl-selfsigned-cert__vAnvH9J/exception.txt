@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 480, in run
+    await self._setup_agent()
+  File "/Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 240, in _setup_agent
+    await asyncio.wait_for(
+  File "/usr/local/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 124, in setup
+    raise RuntimeError(
+RuntimeError: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__vAnvH9J/agent/setup

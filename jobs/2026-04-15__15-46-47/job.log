@@ -1,0 +1,22 @@
+Both tmux and asciinema are already installed
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['ls -la /var/log/auth.log\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ['head -10 /var/log/auth.log\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ["grep 'Failed password' /var/log/auth.log | awk '{print $9}' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /tmp/blocked_ips.txt\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ['cat /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ["grep 'Failed password' /var/log/auth.log | sed 's/.*from \\([0-9.]\\+\\) port.*/\\1/' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /tmp/blocked_ips.txt\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ['cat /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ["grep 'Failed password' /var/log/auth.log | sed 's/.*from \\([0-9.]\\+\\) port.*/\\1/' | sort | uniq -c | sort -nr\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Sending keys: ['wc -l /tmp/blocked_ips.txt && cat /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json
+Trajectory dumped to jobs/2026-04-15__15-46-47/ssh-login-analysis__L9PMsti/agent/trajectory.json

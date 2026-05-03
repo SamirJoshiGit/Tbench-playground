@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@639bc1dda133:/app# python3 -c "
+> import os
+> import csv
+> import glob
+>
+> files = glob.glob('/app/test/unlabelled_*.txt')
+> print(f'Total files: {len(files)}')
+>
+> # Quick analysis of a few files
+> for i, file in enumerate(files[:5]):
+>     with open(file, 'r') as f:
+>         lines = f.readlines()
+>         if len(lines) > 1:
+>             header = lines[0].strip().split(',')
+>             data = lines[1].strip().split(',')
+>             print(f'{os.path.basename(file)}: {len(lines)-1} data points')
+>             if 'avx_insts.all' in header and 'mem-stores' in header:
+>                 avx_idx = header.index('avx_insts.all')
+>                 mem_stores_idx = header.index('mem-stores')
+>                 if len(data) > max(avx_idx, mem_stores_idx):
+>                     print(f'  AVX: {data[avx_idx]}, mem-stores: {data[mem_stores_idx]}')
+> "
+Total files: 252
+unlabelled_189.txt: 2 data points
+  AVX: 0, mem-stores: 44534136
+unlabelled_183.txt: 693 data points
+  AVX: 13907, mem-stores: 5608763
+unlabelled_108.txt: 4115 data points
+  AVX: 82, mem-stores: 244273
+unlabelled_044.txt: 299 data points
+  AVX: 80, mem-stores: 1115389
+unlabelled_196.txt: 1 data points
+  AVX: 1353098, mem-stores: 22396763
+root@639bc1dda133:/app#

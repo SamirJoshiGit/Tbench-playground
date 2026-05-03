@@ -1,0 +1,16 @@
+descriptions:
+  - key: base
+    description: |
+      Add an iptables rule that drops incoming TCP traffic on port 8080.
+
+author_email: samir@example.com
+difficulty: medium
+tags:
+  - security
+  - firewall
+  - iptables
+max_agent_timeout_sec: 180
+max_test_timeout_sec: 30
+test_scripts:
+  - run-tests.sh
+run_tests_in_same_shell: true

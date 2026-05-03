@@ -1,0 +1,27 @@
+{
+    "id": "aab399fb-cefc-44be-a7e5-c99ec2679b40",
+    "started_at": "2026-04-05T19:44:03.477131",
+    "finished_at": "2026-04-05T19:44:04.326113",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 1,
+        "evals": {
+            "terminus-2__claude-sonnet-4-20250514__terminal-bench": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "break-filter-js-from-html__fzc8uez"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+name = "ransomware-syscall-classification"
+description = "Classify unlabeled syscall trace files as ransomware (1) or benignware (0) and output predictions.csv"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
+
+[verifier.env]
+PYTHONUNBUFFERED = "1"
+
+[solution.env]

@@ -1,0 +1,136 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# cat > classifier.py << 'EOF'
+> import os
+> import csv
+> import statistics
+>
+> def extract_features(filepath):
+>     """Extract features from a performance trace file"""
+>     with open(filepath, 'r') as f:
+ab>         lines = f.readlines()
+>
+>     if len(lines) < 2:
+>         return None
+>
+>     header = lines[0].strip().split(',')
+>     data_rows = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_rows:
+>         return None
+>
+>     # Find column indices
+>     indices = {}
+>     for col in ['instructions', 'avx_insts.all', 'mem-loads', 'mem-stores', 'cache-references', 'LLC-load-misses']:
+>         if col in header:
+>             indices[col] = header.index(col)
+>
+>     # Extract numeric data
+>     features = {}
+>     features['duration'] = len(data_rows)  # Number of time points
+>
+>     # Calculate statistics for key metrics
+>     for col, idx in indices.items():
+>         values = []
+>         for row in data_rows:
+>             try:
+>                 val = float(row[idx]) if idx < len(row) else 0.0
+>                 values.append(val)
+>             except (ValueError, IndexError):
+>                 values.append(0.0)
+>
+>         if values:
+>             features[f'{col}_total'] = sum(values)
+>             features[f'{col}_max'] = max(values)
+>             features[f'{col}_mean'] = statistics.mean(values)
+>             if len(values) > 1:
+>                 features[f'{col}_stdev'] = statistics.stdev(values)
+>             else:
+>                 features[f'{col}_stdev'] = 0.0
+>
+>     return features
+>
+> def classify_file(features):
+>     """Classify based on extracted features"""
+>     if not features:
+>         return 0, 0.1  # Default to benign with low confidence
+>
+>     score = 0.0
+>
+>     # Feature 1: High computational intensity (instructions)
+>     if 'instructions_total' in features:
+>         instr_total = features['instructions_total']
+>         if instr_total > 500000000:  # Very high instruction count
+>             score += 0.3
+>         elif instr_total > 100000000:
+>             score += 0.2
+>         elif instr_total > 50000000:
+>             score += 0.1
+>
+>     # Feature 2: AVX instructions (crypto operations)
+>     if 'avx_insts.all_total' in features:
+>         avx_total = features['avx_insts.all_total']
+>         if avx_total > 1000000:  # High AVX usage
+>             score += 0.25
+>         elif avx_total > 100000:
+>             score += 0.15
+>         elif avx_total > 10000:
+>             score += 0.1
+>
+>     # Feature 3: Memory access patterns
+>     if 'mem-stores_total' in features and 'mem-loads_total' in features:
+>         stores = features['mem-stores_total']
+>         loads = features['mem-loads_total']
+>         if stores > 100000000:  # High memory write activity
+>             score += 0.2
+>         if loads > 500000000:  # High memory read activity
+>             score += 0.15
+>
+>     # Feature 4: Execution duration and intensity
+>     duration = features.get('duration', 1)
+>     if duration > 500:  # Long-running process
+>         score += 0.1
+>     elif duration < 5:  # Very short process but high activity
+>         if 'instructions_total' in features and features['instructions_total'] > 100000000:
+>             score += 0.15
+>
+>     # Feature 5: Cache behavior (potential encryption patterns)
+>     if 'cache-references_total' in features:
+>         cache_refs = features['cache-references_total']
+>         if cache_refs > 50000000:
+>             score += 0.1
+>
+>     # Normalize score to 0-1 range
+>     score = min(1.0, max(0.0, score))
+>
+>     # Classification threshold
+>     label = 1 if score >= 0.5 else 0
+>
+>     return label, score
+>
+> # Main processing
+> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+> results = []
+>
+> print(f'Processing {len(test_files)} files...')
+>
+> for filename in test_files:
+>     filepath = f'/app/test/{filename}'
+>     features = extract_features(filepath)
+>     label, score = classify_file(features)
+>     results.append((filename, label, score))
+>
+>     if len(results) % 50 == 0:
+>         print(f'Processed {len(results)} files...')
+>
+> # Write results
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label', 'score'])
+>     writer.writerows(results)
+>
+> print(f'Classification complete! Results written to /app/predictions.csv')
+> print(f'Predicted {sum(1 for _, label, _ in results if label == 1)} ransomware files')
+> print(f'Predicted {sum(1 for _, label, _ in results if label == 0)} benignware files')
+> EOF
+root@03c186fc7da0:/app#

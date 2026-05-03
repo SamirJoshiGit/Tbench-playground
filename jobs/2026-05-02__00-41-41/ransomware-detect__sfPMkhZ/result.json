@@ -1,0 +1,122 @@
+{
+    "id": "ac7c0ec9-90d7-4c68-aa93-f91c53be3e1b",
+    "task_name": "ransomware-detect",
+    "trial_name": "ransomware-detect__sfPMkhZ",
+    "trial_uri": "file:///Users/samirjoshi/samir_user/compsec/lab2/jobs/2026-05-02__00-41-41/ransomware-detect__sfPMkhZ",
+    "task_id": {
+        "path": "ransomware-detect"
+    },
+    "source": null,
+    "task_checksum": "63d375e386271c5b391c3e19d24751a95e521cc86801b8f05f8de1c4dc940814",
+    "config": {
+        "task": {
+            "path": "ransomware-detect",
+            "git_url": null,
+            "git_commit_id": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ransomware-detect__sfPMkhZ",
+        "trials_dir": "jobs/2026-05-02__00-41-41",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "anthropic/claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "db7cfa40-8697-42fa-b5a3-ed4c07e09024"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "claude-sonnet-4-20250514",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 287547,
+        "n_cache_tokens": 263331,
+        "n_output_tokens": 7628,
+        "cost_usd": 0.28354005,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 20,
+            "api_request_times_msec": [
+                4325.620889663696,
+                6385.680198669434,
+                5023.531913757324,
+                3662.9791259765625,
+                5037.5847816467285,
+                3941.850185394287,
+                4538.04874420166,
+                4050.8110523223877,
+                8175.5030155181885,
+                13132.999897003174,
+                3020.2081203460693,
+                19566.83397293091,
+                2882.8978538513184,
+                16609.67183113098,
+                3356.189012527466,
+                2933.3388805389404,
+                2889.899969100952,
+                2865.060806274414,
+                4193.592071533203,
+                4415.183782577515
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-02T05:41:41.904399Z",
+    "finished_at": "2026-05-02T05:44:37.844305Z",
+    "environment_setup": {
+        "started_at": "2026-05-02T05:41:42.020948Z",
+        "finished_at": "2026-05-02T05:41:54.009016Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-02T05:41:54.009121Z",
+        "finished_at": "2026-05-02T05:42:12.797815Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-02T05:42:12.797959Z",
+        "finished_at": "2026-05-02T05:44:35.272295Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-02T05:44:35.272495Z",
+        "finished_at": "2026-05-02T05:44:35.853459Z"
+    }
+}

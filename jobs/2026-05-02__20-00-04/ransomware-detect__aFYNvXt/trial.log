@@ -1,0 +1,73 @@
+Trial ransomware-detect__aFYNvXt failed: Docker compose command failed for environment ransomware-detect. Command: docker compose -p ransomware-detect__afynvxt --project-directory /Users/samirjoshi/samir_user/compsec/lab2/ransomware-detect/environment -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image hb__ransomware-detect Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 489B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 ...
+
+#4 [auth] library/ubuntu:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 2.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/8] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 35B 0.0s done
+#7 DONE 0.0s
+
+#8 [4/8] WORKDIR /app
+#8 CACHED
+
+#9 [3/8] RUN pip3 install --break-system-packages scikit-learn numpy pandas
+#9 CACHED
+
+#10 [6/8] COPY instruction.md /app/instruction.md
+#10 ERROR: failed to calculate checksum of ref 4018c4d0-8afe-4e4e-bcd5-dd2723c051e5::nohlkcqv0alq23201iie9iwhi: "/instruction.md": not found
+
+#11 [5/8] COPY raw/ /app/raw/
+#11 ERROR: failed to calculate checksum of ref 4018c4d0-8afe-4e4e-bcd5-dd2723c051e5::nohlkcqv0alq23201iie9iwhi: "/raw": not found
+
+#12 [2/8] RUN apt-get update && apt-get install -y     python3     python3-pip     bash     coreutils     findutils     tmux     && rm -rf /var/lib/apt/lists/*
+#12 0.271 runc run failed: container process is already dead
+#12 CANCELED
+------
+ > [5/8] COPY raw/ /app/raw/:
+------
+------
+ > [6/8] COPY instruction.md /app/instruction.md:
+------
+Dockerfile:19
+
+--------------------
+
+  17 |     
+
+  18 |     COPY raw/ /app/raw/
+
+  19 | >>> COPY instruction.md /app/instruction.md
+
+  20 |     COPY setup_data.py /app/setup_data.py
+
+  21 |     
+
+--------------------
+
+failed to solve: failed to compute cache key: failed to calculate checksum of ref 4018c4d0-8afe-4e4e-bcd5-dd2723c051e5::nohlkcqv0alq23201iie9iwhi: "/instruction.md": not found
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/o2m18pb04cofprh8jixu63351
+
+. Stderr: None. 

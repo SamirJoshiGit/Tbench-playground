@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# python -c "from test_outputs import test_out_html_bypasses_filter; test_out_html_bypasses_filter()"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from test_outputs import test_out_html_bypasses_filter; test_out_html_bypasses_filter()
+                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/app/test_outputs.py", line 91, in test_out_html_bypasses_filter
+    assert alert_detected, (
+           ^^^^^^^^^^^^^^
+AssertionError: No alert detected after filtering. The XSS bypass failed. The filter successfully removed the JavaScript. The HTML needs to be crafted to bypass
+ the filter.
+root@bd9f6b5d4ed8:/app#

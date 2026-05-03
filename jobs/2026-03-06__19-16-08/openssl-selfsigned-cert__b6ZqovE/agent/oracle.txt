@@ -1,0 +1,3 @@
+Certificate Common Name: dev-internal.company.local
+Certificate Expiration Date: 2027-03-07
+Certificate verification successful

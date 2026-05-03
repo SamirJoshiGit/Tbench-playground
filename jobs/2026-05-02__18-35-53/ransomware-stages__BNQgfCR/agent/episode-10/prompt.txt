@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@00028073aceb:/app# wc -l train/benignware/benignware_000.txt train/recon/recon_000.txt train/exfil/exfil_000.txt train/exec/exec_000.txt
+  4189 train/benignware/benignware_000.txt
+   555 train/recon/recon_000.txt
+     3 train/exfil/exfil_000.txt
+   751 train/exec/exec_000.txt
+  5498 total
+root@00028073aceb:/app#

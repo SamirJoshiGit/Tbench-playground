@@ -1,0 +1,10 @@
+{
+  "analysis": "This file (unlabelled_025.txt) shows extremely high computational activity with massive instruction counts (453M instructions) and CPU port usage in the hundreds of millions. This intense, brief burst of activity could indeed indicate reconnaissance behavior - quickly scanning or analyzing something. Let me check one of my class 2 (exfiltration) files to see if the pattern differs.",
+  "plan": "I'll examine representative files from each class I assigned to validate my classification logic makes sense based on the actual performance patterns, not just duration.",
+  "commands": [
+    {
+      "keystrokes": "head -10 test/unlabelled_006.txt\n",
+      "duration": 0.1
+    }
+  ]
+}

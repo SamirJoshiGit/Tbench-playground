@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@00028073aceb:/app# python3 -c "
+> import os
+> import pandas as pd
+> import numpy as np
+> from collections import defaultdict
+>
+> # Analyze training data
+> classes = {'benignware': 0, 'recon': 1, 'exfil': 2, 'exec': 3}
+> features = defaultdict(list)
+> labels = []
+>
+> for class_name, class_label in classes.items():
+>     class_dir = f'/app/train/{class_name}'
+>     files = [f for f in os.listdir(class_dir) if f.endswith('.txt')]
+>     print(f'{class_name}: {len(files)} files')
+>
+>     for file in files[:3]:  # Sample first 3 files
+>         filepath = os.path.join(class_dir, file)
+>         try:
+>             df = pd.read_csv(filepath)
+>             print(f'  {file}: {len(df)} rows, {len(df.columns)} cols')
+>         except Exception as e:
+>             print(f'  {file}: Error - {e}')
+> "
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+ModuleNotFoundError: No module named 'pandas'
+root@00028073aceb:/app#

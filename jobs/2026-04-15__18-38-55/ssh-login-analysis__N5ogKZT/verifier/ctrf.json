@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1776296450.7550864,
+            "stop": 1776296450.789247
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007589960000018436,
+                "start": 1776296450.768576,
+                "stop": 1776296450.7887795,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py",
+                "trace": "def test_outputs():\n        \"\"\"Test that the outputs are correct.\"\"\"\n    \n        assert OUTPUT_FILE.exists(), f\"Missing output file: {OUTPUT_FILE}\"\n>       assert EXPECTED_FILE.exists(), f\"Missing expected file: {EXPECTED_FILE}\"\nE       AssertionError: Missing expected file: /tests/expected_blocked_ips.txt\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/tests/expected_blocked_ips.txt').exists\n\n/tests/test_outputs.py:24: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

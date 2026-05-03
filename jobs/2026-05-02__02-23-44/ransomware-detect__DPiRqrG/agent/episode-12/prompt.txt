@@ -1,0 +1,37 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# python3 -c "
+> import os
+> import csv
+>
+> # Get all test files
+> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+> print(f'Found {len(test_files)} files')
+>
+> # Sample a few files to understand patterns better
+> for i in [0, 50, 100, 150, 200]:
+>     if i < len(test_files):
+>         filename = test_files[i]
+>         filepath = f'/app/test/{filename}'
+>         with open(filepath, 'r') as f:
+>             lines = f.readlines()
+>         print(f'{filename}: {len(lines)} lines')
+>         if len(lines) > 1:
+>             header = lines[0].strip().split(',')
+>             data_row = lines[1].strip().split(',')
+>             if 'instructions' in header:
+>                 instr_idx = header.index('instructions')
+>                 print(f'  Instructions: {data_row[instr_idx]}')
+> "
+Found 252 files
+unlabelled_000.txt: 589 lines
+  Instructions: 81446970
+unlabelled_050.txt: 3 lines
+  Instructions: 0
+unlabelled_100.txt: 3 lines
+  Instructions: 221037900
+unlabelled_150.txt: 591 lines
+  Instructions: 81426533
+unlabelled_200.txt: 806 lines
+  Instructions: 9957463
+root@03c186fc7da0:/app#

@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# python3 robust_spam_classifier.py
+Loading datasets...
+Unlabelled data shape: (59015, 6)
+Attempting to load labelled data with robust parsing...
+Labelled data shape (method 1): (59015, 7)
+Cleaning data...
+After cleaning labels: (55210, 7)
+Label distribution:
+label
+0.0    32278
+1.0    22932
+Name: count, dtype: int64
+Using 55210 rows for training and prediction
+Creating features...
+Creating TF-IDF features...
+

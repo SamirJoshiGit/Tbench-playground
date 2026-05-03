@@ -1,0 +1,23 @@
+[?2004hroot@7301a5fc14a7:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@7301a5fc14a7:/app# clear
+[?2004l[H[J[3J[?2004hroot@7301a5fc14a7:/app# ls -la /var/log/auth.log
+[?2004lls: cannot access '/var/log/auth.log': No such file or directory
+[?2004hroot@7301a5fc14a7:/app# ls -la /var/log/
+[?2004ltotal 280
+drwxr-xr-x 1 root root   4096 Mar 24 07:15 [0m[01;34m.[0m
+drwxr-xr-x 1 root root   4096 Mar 24 07:24 [01;34m..[0m
+-rw-r--r-- 1 root root   4682 Mar 24 07:24 alternatives.log
+drwxr-xr-x 1 root root   4096 Apr 15 20:38 [01;34mapt[0m
+-rw-r--r-- 1 root root  61229 Mar 24 07:15 bootstrap.log
+-rw-rw---- 1 root utmp      0 Mar 24 07:15 btmp
+-rw-r--r-- 1 root root 191859 Apr 15 20:38 dpkg.log
+-rw-r--r-- 1 root root      0 Mar 24 07:15 faillog
+-rw-rw-r-- 1 root utmp      0 Mar 24 07:15 lastlog
+-rw-rw-r-- 1 root utmp      0 Mar 24 07:15 wtmp
+[?2004hroot@7301a5fc14a7:/app# find / -name "auth.log" 2>/dev/null
+[?2004l[?2004hroot@7301a5fc14a7:/app# touch /tmp/blocked_ips.txt
+[?2004l[?2004hroot@7301a5fc14a7:/app# ls -la /tmp/blocked_ips.txt
+[?2004l-rw-r--r-- 1 root root 0 Apr 15 20:39 /tmp/blocked_ips.txt
+[?2004hroot@7301a5fc14a7:/app# 

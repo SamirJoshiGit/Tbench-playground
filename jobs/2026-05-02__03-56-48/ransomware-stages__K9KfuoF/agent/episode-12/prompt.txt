@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# tail -20 /tmp/line_counts.txt
+    1540 test/unlabelled_155.txt
+    1541 test/unlabelled_120.txt
+    1541 test/unlabelled_231.txt
+    1542 test/unlabelled_195.txt
+    1683 test/unlabelled_226.txt
+    1693 test/unlabelled_177.txt
+    1731 test/unlabelled_078.txt
+    1737 test/unlabelled_080.txt
+    1755 test/unlabelled_058.txt
+    2046 test/unlabelled_141.txt
+    2082 test/unlabelled_137.txt
+    2087 test/unlabelled_108.txt
+    2090 test/unlabelled_124.txt
+    2130 test/unlabelled_206.txt
+    3178 test/unlabelled_037.txt
+    3993 test/unlabelled_069.txt
+    4116 test/unlabelled_221.txt
+    4177 test/unlabelled_187.txt
+    4189 test/unlabelled_050.txt
+  127647 total
+root@e71fc0a32a10:/app#

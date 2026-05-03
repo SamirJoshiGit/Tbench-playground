@@ -1,0 +1,57 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# python3 -c "
+> import os
+> import csv
+>
+> # Get all files and classify them
+> files_data = []
+> for i in range(251):
+>     filename = f'unlabelled_{i:03d}.txt'
+>     filepath = f'/app/test/{filename}'
+>     try:
+>         with open(filepath, 'r') as f:
+>             lines = len(f.readlines())
+>         files_data.append((filename, lines))
+>     except:
+>         files_data.append((filename, 0))
+>
+> # Classification logic based on patterns observed
+> predictions = []
+> for filename, line_count in files_data:
+>     if line_count == 0:  # Corrupted files
+>         label = 0  # benignware
+>     elif line_count == 2:  # Very brief execution
+>         label = 1  # ransomware reconnaissance
+>     elif line_count < 500:  # Short to medium execution
+>         label = 2  # ransomware exfiltration
+>     else:  # Long execution
+>         label = 3  # ransomware execution
+>
+>     predictions.append((filename, label))
+>
+> # Write to CSV
+> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>     writer = csv.writer(csvfile)
+>     writer.writerow(['filename', 'label'])
+>     for filename, label in sorted(predictions):
+>         writer.writerow([filename, label])
+>
+> print('Predictions written to /app/predictions.csv')
+> print(f'Total files classified: {len(predictions)}')
+>
+> # Show distribution
+> label_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+> for _, label in predictions:
+>     label_counts[label] += 1
+>
+> for label, count in label_counts.items():
+>     print(f'Class {label}: {count} files')
+> "
+Predictions written to /app/predictions.csv
+Total files classified: 251
+Class 0: 4 files
+Class 1: 26 files
+Class 2: 110 files
+Class 3: 111 files
+root@e71fc0a32a10:/app#

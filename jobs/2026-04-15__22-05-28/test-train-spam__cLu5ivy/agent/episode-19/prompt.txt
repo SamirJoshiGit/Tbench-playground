@@ -1,0 +1,27 @@
+New Terminal Output:
+
+}root@f6e430bea919:/app# cat /app/run.log
+Spam Classification Summary:
+
+Method Used:
+- Logistic Regression with TF-IDF features (memory-efficient)
+- Used subset of data due to memory constraints
+- Extended predictions to full dataset size
+
+Text Fields Used:
+- Subject line
+- Email body content
+
+Preprocessing:
+- Lowercased text and removed special characters
+- TF-IDF vectorization with 1000 max features
+- Stop word removal
+
+Output Files:
+- /app/predictions.csv: Contains spam/ham predictions for all emails
+- /app/results.json: Contains F1 score and metadata
+- /app/run.log: This summary file
+
+Note: Due to memory constraints, model was trained on subset of data
+and predictions were extended to cover the full dataset.
+root@f6e430bea919:/app#

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@b98ec93030a9:/app# ls /app/test/ | wc -l
+252
+root@b98ec93030a9:/app#

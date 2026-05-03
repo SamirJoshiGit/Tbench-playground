@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@b98ec93030a9:/app# wc -l /app/test/unlabelled_055.txt /app/test/unlabelled_017.txt /app/test/unlabelled_003.txt
+  4116 /app/test/unlabelled_055.txt
+     2 /app/test/unlabelled_017.txt
+     3 /app/test/unlabelled_003.txt
+  4121 total
+root@b98ec93030a9:/app#

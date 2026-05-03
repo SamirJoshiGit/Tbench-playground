@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# od -c train/benignware/benignware_000.txt | head -5
+0000000   t   i   m   e   ,   u   o   p   s   _   e   x   e   c   u   t
+0000020   e   d   _   p   o   r   t   .   p   o   r   t   _   2   ,   u
+0000040   o   p   s   _   e   x   e   c   u   t   e   d   _   p   o   r
+0000060   t   .   p   o   r   t   _   3   ,   u   o   p   s   _   e   x
+0000100   e   c   u   t   e   d   _   p   o   r   t   .   p   o   r   t
+root@39aa3758a67a:/app#

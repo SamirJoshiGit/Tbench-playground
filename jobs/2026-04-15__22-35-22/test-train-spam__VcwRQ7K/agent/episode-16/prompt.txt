@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@2049cb5f61d6:/app# python3 final_classify.py
+Reading unlabelled emails...
+Processing 500 emails...
+Saved 500 predictions to /app/predictions.csv
+Reading labelled emails...
+F1 Score: 0.2171
+Precision: 0.1250
+Recall: 0.8235
+Predicted 112 spam, 388 ham
+Actual 17 spam, 483 ham
+
+Completed! Generated final results:
+- /app/predictions.csv
+- /app/results.json
+- /app/run.log
+root@2049cb5f61d6:/app#

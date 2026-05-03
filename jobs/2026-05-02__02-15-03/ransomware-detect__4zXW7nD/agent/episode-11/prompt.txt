@@ -1,0 +1,81 @@
+New Terminal Output:
+
+root@639bc1dda133:/app# python3 -c "
+> import os
+> import csv
+> import glob
+> import statistics
+>
+> def analyze_file(filepath):
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     if len(lines) < 2:
+>         return {'filename': os.path.basename(filepath), 'data_points': 0}
+>
+>     header = lines[0].strip().split(',')
+>     data_rows = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     # Find column indices
+>     indices = {}
+>     for col in ['avx_insts.all', 'mem-stores', 'mem-loads', 'instructions', 'cache-references', 'LLC-load-misses']:
+>         if col in header:
+>             indices[col] = header.index(col)
+>
+>     # Extract metrics
+>     metrics = {'filename': os.path.basename(filepath), 'data_points': len(data_rows)}
+>
+>     for col, idx in indices.items():
+>         values = []
+>         for row in data_rows:
+>             if idx < len(row) and row[idx].isdigit():
+>                 values.append(int(row[idx]))
+>
+>         if values:
+>             metrics[f'{col}_total'] = sum(values)
+>             metrics[f'{col}_max'] = max(values)
+>             metrics[f'{col}_avg'] = sum(values) / len(values)
+>
+>     return metrics
+>
+> # Analyze first 10 files to understand patterns
+> files = sorted(glob.glob('/app/test/unlabelled_*.txt'))[:10]
+> for file in files:
+>     result = analyze_file(file)
+>     print(f\"{result['filename']}: points={result['data_points']}\")
+>     if 'avx_insts.all_total' in result:
+>         print(f\"  AVX total: {result['avx_insts.all_total']}, max: {result['avx_insts.all_max']}\")
+>     if 'mem-stores_total' in result:
+>         print(f\"  mem-stores total: {result['mem-stores_total']}, max: {result['mem-stores_max']}\")
+> "
+unlabelled_000.txt: points=588
+  AVX total: 263187, max: 6402
+  mem-stores total: 657127621, max: 8810922
+unlabelled_001.txt: points=2
+  AVX total: 13754, max: 13754
+  mem-stores total: 53851531, max: 43534237
+unlabelled_002.txt: points=2
+  AVX total: 313407, max: 302177
+  mem-stores total: 47449136, max: 42266211
+unlabelled_003.txt: points=1006
+  AVX total: 44743673, max: 1874097
+  mem-stores total: 2244965768, max: 56099953
+unlabelled_004.txt: points=1002
+  AVX total: 43920482, max: 1858565
+  mem-stores total: 2666213880, max: 45906361
+unlabelled_005.txt: points=166
+  AVX total: 96818336, max: 1015670
+  mem-stores total: 1054165571, max: 24683401
+unlabelled_006.txt: points=134
+  AVX total: 60526669, max: 781414
+  mem-stores total: 383978063, max: 9911140
+unlabelled_007.txt: points=110
+  AVX total: 61413368, max: 2536585
+  mem-stores total: 479345156, max: 18560881
+unlabelled_008.txt: points=1
+  AVX total: 2323097, max: 2323097
+  mem-stores total: 58080811, max: 58080811
+unlabelled_009.txt: points=295
+  AVX total: 156324, max: 1636
+  mem-stores total: 91750836, max: 452699
+root@639bc1dda133:/app#

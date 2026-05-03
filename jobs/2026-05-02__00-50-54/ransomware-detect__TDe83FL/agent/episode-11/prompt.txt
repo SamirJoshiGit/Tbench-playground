@@ -1,0 +1,153 @@
+New Terminal Output:
+
+root@b98ec93030a9:/app# cat > /app/classifier.py << 'EOF'
+}: {label} (mem_stores_avg: > import os
+es[> import csv
+st> import statistics
+}, instr>
+u> def analyze_file(filepath):
+>     """Analyze a performance trace file and extract features"""
+>     with open(filepath, 'r') as f:
+>         reader = csv.DictReader(f)
+>         rows = list(reader)
+ite results
+with open('/app>
+>     if len(rows) == 0:
+>         return None
+') as f:
+    wr>
+>     # Extract key metrics
+>     features = {
+>         'num_samples': len(rows),
+>         'duration': float(rows[-1]['time']) if rows else 0,
+>         'avg_mem_stores': 0,
+>         'max_mem_stores': 0,
+>         'avg_instructions': 0,
+>         'max_instructions': 0,
+B>         'total_avx_insts': 0,
+>         'avg_avx_insts': 0,
+>         'cache_references_avg': 0,
+>         'llc_misses_avg': 0,
+>         'high_activity_ratio': 0
+>     }
+>
+>     mem_stores = []
+>     instructions = []
+>     avx_insts = []
+>     cache_refs = []
+>     llc_misses = []
+>
+>     for row in rows:
+>         try:
+>             mem_store = int(row['mem-stores'])
+>             instruction = int(row['instructions'])
+>             avx = int(row['avx_insts.all'])
+>             cache_ref = int(row['cache-references'])
+>             llc_miss = int(row['LLC-load-misses'])
+>
+>             mem_stores.append(mem_store)
+>             instructions.append(instruction)
+>             avx_insts.append(avx)
+>             cache_refs.append(cache_ref)
+>             llc_misses.append(llc_miss)
+>         except (ValueError, KeyError):
+>             continue
+>
+>     if mem_stores:
+>         features['avg_mem_stores'] = statistics.mean(mem_stores)
+>         features['max_mem_stores'] = max(mem_stores)
+>
+>     if instructions:
+>         features['avg_instructions'] = statistics.mean(instructions)
+>         features['max_instructions'] = max(instructions)
+>
+>     if avx_insts:
+>         features['total_avx_insts'] = sum(avx_insts)
+>         features['avg_avx_insts'] = statistics.mean(avx_insts)
+>
+>     if cache_refs:
+>         features['cache_references_avg'] = statistics.mean(cache_refs)
+>
+>     if llc_misses:
+>         features['llc_misses_avg'] = statistics.mean(llc_misses)
+>
+>     # Calculate high activity ratio (samples with >1M instructions)
+>     high_activity_samples = sum(1 for i in instructions if i > 1000000)
+>     features['high_activity_ratio'] = high_activity_samples / len(instructions) if instructions else 0
+>
+>     return features
+>
+> def classify_sample(features):
+>     """Classify based on extracted features"""
+>     if features is None:
+>         return 0  # Default to benign if can't analyze
+>
+>     # Rule-based classification for ransomware detection
+>     score = 0
+>
+>     # High memory stores suggest file I/O (encryption)
+>     if features['avg_mem_stores'] > 10000000:  # 10M+
+>         score += 3
+>     elif features['avg_mem_stores'] > 1000000:  # 1M+
+>         score += 2
+>     elif features['avg_mem_stores'] > 100000:  # 100K+
+>         score += 1
+>
+>     # High instruction count suggests intensive computation
+>     if features['avg_instructions'] > 50000000:  # 50M+
+>         score += 2
+>     elif features['avg_instructions'] > 10000000:  # 10M+
+>         score += 1
+>
+>     # AVX instructions might indicate crypto operations
+>     if features['avg_avx_insts'] > 100000:
+>         score += 2
+>     elif features['avg_avx_insts'] > 10000:
+>         score += 1
+>
+>     # Short duration with high activity (burst encryption)
+>     if features['duration'] < 1.0 and features['avg_instructions'] > 1000000:
+>         score += 3
+>
+>     # High activity ratio
+>     if features['high_activity_ratio'] > 0.5:
+>         score += 2
+>     elif features['high_activity_ratio'] > 0.2:
+>         score += 1
+>
+>     # Cache behavior patterns
+>     if features['llc_misses_avg'] > 50000:
+>         score += 1
+>
+>     # Classification threshold
+>     return 1 if score >= 4 else 0
+>
+> # Main classification
+> test_files = sorted([f for f in os.listdir('/app/test') if f.startswith('unlabelled_')])
+> results = []
+>
+> print(f"Analyzing {len(test_files)} files...")
+>
+> for filename in test_files:
+>     filepath = f'/app/test/{filename}'
+>     features = analyze_file(filepath)
+>     label = classify_sample(features)
+>     results.append((filename, label))
+>
+>     if features:
+>         print(f"{filename}: {label} (mem_stores_avg: {features['avg_mem_stores']:.0f}, instructions_avg: {features['avg_instructions']:.0f}, avx_avg: {feature
+s['avg_avx_insts']:.0f})")
+>     else:
+>         print(f"{filename}: {label} (analysis failed)")
+>
+> # Write results
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label'])
+>     writer.writerows(results)
+>
+> print(f"\nClassification complete. Results written to /app/predictions.csv")
+> print(f"Ransomware predictions: {sum(1 for _, label in results if label == 1)}")
+> print(f"Benignware predictions: {sum(1 for _, label in results if label == 0)}")
+> EOF
+root@b98ec93030a9:/app#

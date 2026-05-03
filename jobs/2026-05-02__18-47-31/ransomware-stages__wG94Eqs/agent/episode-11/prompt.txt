@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# python3 classify.py
+Testing classification on training data...
+Traceback (most recent call last):
+  File "/app/classify.py", line 125, in <module>
+    stats = parse_file(filepath)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/app/classify.py", line 7, in parse_file
+    lines = f.readlines()
+            ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@39aa3758a67a:/app#

@@ -1,0 +1,267 @@
+New Terminal Output:
+
+root@6312a48aa8d7:/app# cat > classify.py << 'EOF'
+> import os
+> import csv
+> import glob
+> import math
+
+        if >
+> def calculate_variance(data):
+>     """Calculate variance without numpy"""
+>     if len(data) <= 1:
+>         return 0.0
+s = [row[loads_col]>     mean = sum(data) / len(data)
+>     return sum((x - mean) ** 2 for x in data) / len(data)
+>
+> def extract_features(filepath):
+>     """Extract features from a hardware performance counter file"""
+>     try:
+>         with open(filepath, 'r') as f:
+>             lines = f.readlines()
+>
+>         if len(lines) < 2:
+
+                features['max_mem_l>             return None
+>
+>         header = lines[0].strip().split(',')
+>         data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>         if not data_lines:
+>             return None
+>
+>         # Convert to numeric data
+>         numeric_data = []
+>         for line in data_lines:
+>             try:
+>                 numeric_line = [float(x) if x else 0.0 for x in line]
+>                 numeric_data.append(numeric_line)
+>             except ValueError:
+>                 continue
+>
+ache_refs)
+      >         if not numeric_data:
+>             return None
+>
+s'] = 0
+     >         # Find column indices
+>         col_indices = {}
+>         for i, col in enumerate(header):
+']>             col_indices[col.strip()] = i
+>
+>         features = {}
+>
+>         # Basic execution features
+>         features['duration'] = numeric_data[-1][0] if len(numeric_data) > 0 else 0
+[llc_col] for r>         features['num_intervals'] = len(numeric_data)
+>
+>         # Instruction-related features
+['total_l>         if 'instructions' in col_indices:
+>             inst_col = col_indices['instructions']
+] >             instructions = [row[inst_col] for row in numeric_data if len(row) > inst_col]
+   # Bran>             if instructions:
+>                 features['total_instructions'] = sum(instructions)
+>                 features['max_instructions_per_interval'] = max(instructions)
+branc>                 features['avg_instructions_per_interval'] = sum(instructions) / len(instructions)
+>                 features['instruction_variance'] = calculate_variance(instructions)
+>             else:
+hes'>                 features['total_instructions'] = 0
+>                 features['max_instructions_per_interval'] = 0
+>                 features['avg_instructions_per_interval'] = 0
+>                 features['instruction_variance'] = 0
+>         else:
+>             features['total_instructions'] = 0
+>             features['max_instructions_per_interval'] = 0
+>             features['avg_instructions_per_interval'] = 0
+>             features['instruction_variance'] = 0
+>
+>         # AVX instructions (crypto-related)
+>         if 'avx_insts.all' in col_indices:
+     >             avx_col = col_indices['avx_insts.all']
+_>             avx_insts = [row[avx_col] for row in numeric_data if len(row) > avx_col]
+>             if avx_insts:
+>                 features['total_avx'] = sum(avx_insts)
+>                 features['max_avx_per_interval'] = max(avx_insts)
+   >                 features['avg_avx_per_interval'] = sum(avx_insts) / len(avx_insts)
+>             else:
+>                 features['total_avx'] = 0
+>                 features['max_avx_per_interval'] = 0
+  >                 features['avg_avx_per_interval'] = 0
+>         else:
+ fe>             features['total_avx'] = 0
+Exception a>             features['max_avx_per_interval'] = 0
+>             features['avg_avx_per_interval'] = 0
+omwa>
+>         # Memory access patterns
+>         if 'mem-stores' in col_indices:
+>             stores_col = col_indices['mem-stores']
+>             mem_stores = [row[stores_col] for row in numeric_data if len(row) > stores_col]
+feat>             if mem_stores:
+>                 features['total_mem_stores'] = sum(mem_stores)
+>                 features['max_mem_stores_per_interval'] = max(mem_stores)
+>                 features['avg_mem_stores_per_interval'] = sum(mem_stores) / len(mem_stores)
+'>             else:
+      >                 features['total_mem_stores'] = 0
+>                 features['max_mem_stores_per_interval'] = 0
+>                 features['avg_mem_stores_per_interval'] = 0
+>         else:
+>             features['total_mem_stores'] = 0
+>             features['max_mem_stores_per_interval'] = 0
+>             features['avg_mem_stores_per_interval'] = 0
+>
+e +>         if 'mem-loads' in col_indices:
+ti>             loads_col = col_indices['mem-loads']
+>             mem_loads = [row[loads_col] for row in numeric_data if len(row) > loads_col]
+>             if mem_loads:
+>                 features['total_mem_loads'] = sum(mem_loads)
+ge variance (mi>                 features['max_mem_loads_per_interval'] = max(mem_loads)
+>             else:
+  >                 features['total_mem_loads'] = 0
+>                 features['max_mem_loads_per_interval'] = 0
+>         else:
+>             features['total_mem_lo
+[... output limited to 10000 bytes; 70 interior bytes omitted ...]
+
+>         if port_cols:
+>             port_usage = []
+result in results:
+         >             for port_col in port_cols:
+>                 port_idx = col_indices[port_col]
+>                 port_data = [row[port_idx] for row in numeric_data if len(row) > port_idx]
+>                 if port_data:
+>                     port_usage.append(sum(port_data))
+>             if port_usage:
+>                 features['total_port_usage'] = sum(port_usage)
+} r>                 features['max_port_usage'] = max(port_usage)
+>                 features['port_usage_variance'] = calculate_variance(port_usage)
+>             else:
+res)
+   >                 features['total_port_usage'] = 0
+>                 features['max_port_usage'] = 0
+or>                 features['port_usage_variance'] = 0
+>         else:
+>             features['total_port_usage'] = 0
+>             features['max_port_usage'] = 0
+>             features['port_usage_variance'] = 0
+>
+>         return features
+>
+>     except Exception as e:
+>         print(f"Error processing {filepath}: {e}")
+>         return None
+>
+> def classify_ransomware(features):
+>     """Rule-based classifier for ransomware detection"""
+>     if features is None:
+>         return 0, 0.1
+>
+>     score = 0.0
+>
+>     # Very short execution with high instruction density (suspicious)
+>     if features['duration'] < 1.0 and features['max_instructions_per_interval'] > 100000000:
+>         score += 0.3
+>
+>     # High AVX instruction usage (crypto operations)
+>     if features['total_avx'] > 1000000:
+>         score += 0.25
+>     elif features['total_avx'] > 100000:
+>         score += 0.15
+>
+>     # Intensive memory operations (file encryption)
+>     if features['total_mem_stores'] > 50000000:
+>         score += 0.2
+>     elif features['total_mem_stores'] > 10000000:
+>         score += 0.1
+>
+>     # High instruction variance (different phases of execution)
+>     if features['instruction_variance'] > 1e15:
+>         score += 0.15
+>
+>     # Very long execution (scanning/encrypting many files)
+>     if features['duration'] > 300:  # > 5 minutes
+>         score += 0.2
+>     elif features['duration'] > 100:  # > 1.6 minutes
+>         score += 0.1
+>
+>     # High port usage variance (mixed workload)
+>     if features['port_usage_variance'] > 1e15:
+>         score += 0.1
+>
+>     # High cache miss rate
+>     if features['total_cache_refs'] > 0:
+>         miss_rate = features['total_llc_misses'] / features['total_cache_refs']
+>         if miss_rate > 0.1:
+>             score += 0.1
+>
+>     # Additional heuristics based on execution patterns
+>     # Short bursts of very high activity
+>     if (features['duration'] < 5.0 and
+>         features['max_instructions_per_interval'] > 50000000 and
+>         features['total_avx'] > 10000):
+>         score += 0.2
+>
+>     # Long running with moderate but consistent activity
+>     if (features['duration'] > 200 and
+>         features['avg_instructions_per_interval'] > 1000000):
+>         score += 0.15
+>
+>     # High memory store to load ratio (more writing than reading)
+>     if (features['total_mem_loads'] > 0 and
+>         features['total_mem_stores'] / features['total_mem_loads'] > 2.0):
+>         score += 0.1
+>
+>     # Normalize score to 0-1 range
+>     score = min(1.0, score)
+>     score = max(0.0, score)
+>
+>     # Classification threshold
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> def main():
+>     # Get all files
+>     files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+>     print(f"Processing {len(files)} files...")
+>
+>     results = []
+>
+>     for i, filepath in enumerate(files):
+>         filename = os.path.basename(filepath)
+>         if i % 50 == 0:  # Progress indicator
+>             print(f"Processing {filename}... ({i+1}/{len(files)})")
+>
+>         features = extract_features(filepath)
+>         label, score = classify_ransomware(features)
+>
+>         results.append({
+>             'filename': filename,
+>             'label': label,
+>             'score': score
+>         })
+>
+>     # Write results
+>     with open('/app/predictions.csv', 'w', newline='') as f:
+>         writer = csv.writer(f)
+>         writer.writerow(['filename', 'label', 'score'])
+>         for result in results:
+>             writer.writerow([result['filename'], result['label'], f"{result['score']:.3f}"])
+>
+>     print(f"Classification complete. Results written to /app/predictions.csv")
+>
+>     # Print summary
+>     ransomware_count = sum(1 for r in results if r['label'] == 1)
+>     benign_count = len(results) - ransomware_count
+>     print(f"Predicted: {ransomware_count} ransomware, {benign_count} benignware")
+>
+>     # Print some statistics
+>     scores = [r['score'] for r in results]
+>     avg_score = sum(scores) / len(scores)
+>     max_score = max(scores)
+>     min_score = min(scores)
+>     print(f"Score statistics: avg={avg_score:.3f}, min={min_score:.3f}, max={max_score:.3f}")
+>
+> if __name__ == '__main__':
+>     main()
+> EOF
+root@6312a48aa8d7:/app#

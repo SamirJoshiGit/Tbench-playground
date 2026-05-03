@@ -1,0 +1,131 @@
+{
+    "id": "a4e496ca-9456-4ae9-b3c7-b08eeb373098",
+    "task_name": "ransomware-stages",
+    "trial_name": "ransomware-stages__K9KfuoF",
+    "trial_uri": "file:///Users/samirjoshi/samir_user/compsec/lab2/jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF",
+    "task_id": {
+        "path": "ransomware-stages"
+    },
+    "source": null,
+    "task_checksum": "7ebba6899266698381365eb3c60310cf53cc59ef32aecbc7995479168e0fd3f7",
+    "config": {
+        "task": {
+            "path": "ransomware-stages",
+            "git_url": null,
+            "git_commit_id": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ransomware-stages__K9KfuoF",
+        "trials_dir": "jobs/2026-05-02__03-56-48",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "anthropic/claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "b51f9071-61c4-4b20-bf31-7ac8188ec6e9"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "claude-sonnet-4-20250514",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 390215,
+        "n_cache_tokens": 367818,
+        "n_output_tokens": 6077,
+        "cost_usd": 0.28474515000000006,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 29,
+            "api_request_times_msec": [
+                4659.100770950317,
+                2981.112241744995,
+                6940.64998626709,
+                3763.3719444274902,
+                4960.558176040649,
+                3963.402032852173,
+                5059.130907058716,
+                5444.1587924957275,
+                3718.488931655884,
+                5052.772045135498,
+                5134.896755218506,
+                4032.763957977295,
+                4501.684904098511,
+                3846.3380336761475,
+                4159.034967422485,
+                4656.3451290130615,
+                4204.91099357605,
+                2788.5560989379883,
+                3826.4172077178955,
+                6964.302062988281,
+                9461.452722549438,
+                3097.299814224243,
+                3273.2248306274414,
+                3990.4348850250244,
+                5140.983104705811,
+                6305.931091308594,
+                4976.198196411133,
+                5597.784042358398,
+                4974.186897277832
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-02T08:56:48.851984Z",
+    "finished_at": "2026-05-02T09:00:47.873194Z",
+    "environment_setup": {
+        "started_at": "2026-05-02T08:56:49.025374Z",
+        "finished_at": "2026-05-02T08:57:28.748584Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-02T08:57:28.748682Z",
+        "finished_at": "2026-05-02T08:57:46.803070Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-02T08:57:46.803218Z",
+        "finished_at": "2026-05-02T09:00:31.453924Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-02T09:00:31.455324Z",
+        "finished_at": "2026-05-02T09:00:45.673464Z"
+    }
+}

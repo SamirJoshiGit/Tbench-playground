@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1777765295.3025646,
+            "stop": 1777765295.3408895
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.003714575999765657,
+                "start": 1777765295.3199162,
+                "stop": 1777765295.3407722,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n        \"\"\"Test that the outputs are correct.\"\"\"\n    \n        pred_path = \"/app/predictions.csv\"\n        label_path = \"/tests/expected_labels.csv\"\n    \n        assert os.path.exists(pred_path), \"predictions.csv not found\"\n    \n        def load_csv(path):\n            with open(path, \"r\") as f:\n                reader = csv.DictReader(f)\n    \n                assert reader.fieldnames is not None, f\"{path} is empty\"\n                assert \"filename\" in reader.fieldnames, f\"{path} missing filename column\"\n                assert \"label\" in reader.fieldnames, f\"{path} missing label column\"\n    \n                output = {}\n                for row in reader:\n                    filename = row[\"filename\"]\n                    label = int(row[\"label\"])\n    \n                    assert label in (0, 1, 2, 3), (\n                        f\"Invalid label for {filename}: {label}. \"\n                        \"Labels must be 0, 1, 2, or 3.\"\n                    )\n    \n                    output[filename] = label\n    \n                return output\n    \n        preds = load_csv(pred_path)\n        labels = load_csv(label_path)\n    \n        assert set(preds.keys()) == set(labels.keys()), (\n            \"Mismatch between predicted files and expected files\"\n        )\n    \n        total = len(labels)\n        correct = sum(preds[name] == labels[name] for name in labels)\n        accuracy = correct / total if total else 0.0\n    \n        print(f\"\\nTotal samples: {total}\")\n        print(f\"Correct predictions: {correct}\")\n        print(f\"Accuracy: {accuracy:.4f}\")\n    \n        class_names = {\n            0: \"benignware\",\n            1: \"recon\",\n            2: \"exfil\",\n            3: \"exec\",\n        }\n    \n        print(\"\\nPer-class accuracy:\")\n        for label_id, class_name in class_names.items():\n            class_files = [name for name in labels if labels[name] == label_id]\n            class_total = len(class_files)\n    \n            if class_total == 0:\n                print(f\"{class_name}: no samples\")\n                continue\n    \n            class_correct = sum(preds[name] == labels[name] for name in class_files)\n            class_accuracy = class_correct / class_total\n    \n            print(\n                f\"{class_name}: {class_accuracy:.4f} \"\n                f\"({class_correct}/{class_total})\"\n            )\n    \n>       assert accuracy >= 0.60, f\"Accuracy too low: {accuracy:.4f}\"\nE       AssertionError: Accuracy too low: 0.4675\nE       assert 0.4675324675324675 >= 0.6\n\n/tests/test_outputs.py:81: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

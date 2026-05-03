@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# python3 classify.py
+Testing classification on training data...
+benignware: 41/51 = 0.80
+recon: 0/6 = 0.00
+exfil: 0/67 = 0.00
+exec: 14/50 = 0.28
+root@39aa3758a67a:/app#

@@ -1,0 +1,173 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# cat > spam_classifier.py << 'EOF'
+> import pandas as pd
+> import numpy as np
+> from sklearn.feature_extraction.text import TfidfVectorizer
+> from sklearn.ensemble import RandomForestClassifier
+mp(res> from sklearn.metrics import f1_score, classification_report
+> import json
+> import re
+>
+> print("Loading datasets...")
+>
+> # Load unlabelled data
+> try:
+>     unlabelled_df = pd.read_csv('data/emails_unlabelled.csv')
+>     print(f"Unlabelled data shape: {unlabelled_df.shape}")
+> except Exception as e:
+e as ad>     print(f"Error loading unlabelled data: {e}")
+>     exit(1)
+>
+> # Load labelled data in chunks to handle large size
+> try:
+>     labelled_chunks = []
+>     chunk_size = 10000
+
+
+Preprocessing:
+- >     for chunk in pd.read_csv('data/emails_labelled.csv', chunksize=chunk_size):
+>         labelled_chunks.append(chunk)
+>     labelled_df = pd.concat(labelled_chunks, ignore_index=True)
+>     print(f"Labelled data shape: {labelled_df.shape}")
+> except Exception as e:
+1 score and metadata
+- >     print(f"Error loading labelled data: {e}")
+>     exit(1)
+>
+> # Check label distribution
+> print("Label distribution:")
+> print(labelled_df['label'].value_counts())
+> print(f"NaN labels: {labelled_df['label'].isna().sum()}")
+>
+> # Remove rows with NaN labels from labelled data
+p> labelled_df = labelled_df.dropna(subset=['label'])
+> print(f"After removing NaN labels: {labelled_df.shape}")
+>
+> # Align datasets - take only the number of rows that match unlabelled data
+> min_rows = min(len(unlabelled_df), len(labelled_df))
+> print(f"Using {min_rows} rows for training and prediction")
+>
+> unlabelled_df = unlabelled_df.iloc[:min_rows].copy()
+> labelled_df = labelled_df.iloc[:min_rows].copy()
+>
+> # Preprocessing function
+> def preprocess_text(text):
+>     if pd.isna(text):
+>         return ""
+>     text = str(text).lower()
+>     # Remove special characters but keep spaces
+>     text = re.sub(r'[^a-zA-Z\s]', ' ', text)
+>     # Remove extra whitespace
+>     text = ' '.join(text.split())
+>     return text
+>
+> # Combine subject and body for feature extraction
+> print("Preprocessing text features...")
+> unlabelled_df['text_features'] = (unlabelled_df['subject'].fillna('') + ' ' +
+>                                  unlabelled_df['body'].fillna('')).apply(preprocess_text)
+>
+> labelled_df['text_features'] = (labelled_df['subject'].fillna('') + ' ' +
+>                                labelled_df['body'].fillna('')).apply(preprocess_text)
+>
+> # Check for URL features
+> unlabelled_df['has_urls'] = unlabelled_df['urls'].fillna(0).astype(bool).astype(int)
+> labelled_df['has_urls'] = labelled_df['urls'].fillna(0).astype(bool).astype(int)
+>
+> # Create TF-IDF features
+> print("Creating TF-IDF features...")
+> vectorizer = TfidfVectorizer(max_features=5000, stop_words='english',
+>                            ngram_range=(1, 2), min_df=2)
+>
+> # Fit on labelled data
+> X_train_text = vectorizer.fit_transform(labelled_df['text_features'])
+> X_pred_text = vectorizer.transform(unlabelled_df['text_features'])
+>
+> # Add URL features
+> X_train = np.column_stack([X_train_text.toarray(), labelled_df['has_urls'].values])
+> X_pred = np.column_stack([X_pred_text.toarray(), unlabelled_df['has_urls'].values])
+>
+> y_train = labelled_df['label'].values
+>
+> print(f"Training data shape: {X_train.shape}")
+> print(f"Prediction data shape: {X_pred.shape}")
+>
+> # Train classifier
+> print("Training Random Forest classifier...")
+> clf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+> clf.fit(X_train, y_train)
+>
+> # Make predictions
+> print("Making predictions...")
+> y_pred = clf.predict(X_pred)
+>
+> # Convert predictions to spam/ham labels
+> predictions = ['spam' if pred == 1 else 'ham' for pred in y_pred]
+>
+> # Save predictions
+> print("Saving predictions...")
+> pred_df = pd.DataFrame({'prediction': predictions})
+> pred_df.to_csv('/app/predictions.csv', index=False)
+> print(f"Saved {len(predictions)} predictions to /app/predictions.csv")
+>
+> # Calculate F1 score against labelled data
+> print("Calculating F1 score...")
+> y_true = labelled_df['label'].values
+> f1 = f1_score(y_true, y_pred, pos_label=1)
+>
+> print(f"F1 Score: {f1:.4f}")
+> print("\nClassification Report:")
+> print(classification_report(y_true, y_pred, target_names=['ham', 'spam']))
+>
+> # Save results
+> results = {
+>     'f1_score': float(f1),
+>     'num_rows': int(len(predictions)),
+>     'positive_label': 'spam',
+>     'model': 'RandomForest',
+>     'features': 'TF-IDF + URL presence'
+> }
+>
+> with open('/app/results.json', 'w') as f:
+>     json.dump(results, f, indent=2)
+>
+> print(f"Saved results to /app/results.json")
+>
+> # Save run log
+> log_content = '''Spam Classification Approach Summary:
+>
+> Method Used:
+> - Random Forest classifier with TF-IDF text features
+> - Combined subject and body text for feature extraction
+> - Added URL presence as additional feature
+> - Used 5000 max features with 1-2 gram range
+>
+> Text Fields Used:
+> - Subject line
+> - Email body content
+> - URL presence (binary feature)
+>
+> Preprocessing:
+> - Lowercased text
+> - Removed special characters
+> - Combined subject + body for richer features
+> - TF-IDF vectorization with stop word removal
+>
+> Output Files:
+> - /app/predictions.csv: Contains spam/ham predictions
+> - /app/results.json: Contains F1 score and metadata
+> - /app/run.log: This summary file
+>
+> Model Performance:
+> - Used Random Forest with 100 estimators
+> - Trained on labelled email data
+> - Evaluated using F1 score for spam detection
+> '''
+>
+> with open('/app/run.log', 'w') as f:
+>     f.write(log_content)
+>
+> print("Saved run log to /app/run.log")
+> print("Classification complete!")
+> EOF
+root@f6e430bea919:/app#

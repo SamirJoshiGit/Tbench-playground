@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# tail data/emails_labelled.csv | cut -d',' -f6 | sort | uniq -c
+      1
+      4
+      1 DIESEL SHOES
+      1 Product No.: FT70
+      1 Stock: 200Pcs; Delivery date: 1 day; Price: $17;
+      1 Stock: 200Pcs; Delivery date: 1 day; Price: $18;
+      1 TIMBERLAND SHOES
+root@f6e430bea919:/app#

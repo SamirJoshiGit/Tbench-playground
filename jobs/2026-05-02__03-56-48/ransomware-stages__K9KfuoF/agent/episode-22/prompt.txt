@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# head -10 /app/predictions.csv
+filename,label
+unlabelled_000.txt,3
+unlabelled_001.txt,3
+unlabelled_002.txt,2
+unlabelled_003.txt,3
+unlabelled_004.txt,3
+unlabelled_005.txt,3
+unlabelled_006.txt,2
+unlabelled_007.txt,3
+unlabelled_008.txt,3
+root@e71fc0a32a10:/app#

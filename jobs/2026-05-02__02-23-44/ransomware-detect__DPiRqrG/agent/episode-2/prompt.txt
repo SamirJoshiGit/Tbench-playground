@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# ls -la test/ | head -20
+total 14296
+drwxr-xr-x 1 root root  12288 May  2 07:15 .
+drwxr-xr-x 1 root root   4096 May  2 07:15 ..
+-rw-r--r-- 1 root root  66150 May  2 07:15 unlabelled_000.txt
+-rw-r--r-- 1 root root    523 May  2 07:15 unlabelled_001.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_002.txt
+-rw-r--r-- 1 root root 112380 May  2 07:15 unlabelled_003.txt
+-rw-r--r-- 1 root root 114926 May  2 07:15 unlabelled_004.txt
+-rw-r--r-- 1 root root  16671 May  2 07:15 unlabelled_005.txt
+-rw-r--r-- 1 root root  16116 May  2 07:15 unlabelled_006.txt
+-rw-r--r-- 1 root root  12551 May  2 07:15 unlabelled_007.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_008.txt
+-rw-r--r-- 1 root root  27678 May  2 07:15 unlabelled_009.txt
+-rw-r--r-- 1 root root 424529 May  2 07:15 unlabelled_010.txt
+-rw-r--r-- 1 root root  90822 May  2 07:15 unlabelled_011.txt
+-rw-r--r-- 1 root root    476 May  2 07:15 unlabelled_012.txt
+-rw-r--r-- 1 root root 115167 May  2 07:15 unlabelled_013.txt
+-rw-r--r-- 1 root root  91675 May  2 07:15 unlabelled_014.txt
+-rw-r--r-- 1 root root 205441 May  2 07:15 unlabelled_015.txt
+-rw-r--r-- 1 root root  66073 May  2 07:15 unlabelled_016.txt
+root@03c186fc7da0:/app#
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,152 @@
+New Terminal Output:
+
+root@42c328a05150:/app# cat > classify.py << 'EOF'
+> import os
+> import csv
+> import re
+>
+> def parse_performance_file(filepath):
+a>     """Parse a performance counter file and extract key metrics"""
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     if len(lines) < 2:
+arts>         return None
+>
+and f>     header = lines[0].strip().split(',')
+>
+>     # Find column indices for key metrics
+>     mem_stores_idx = None
+>     instructions_idx = None
+>     mem_loads_idx = None
+abe>     cache_refs_idx = None
+>
+>     for i, col in enumerate(header):
+>         if 'mem-stores' in col:
+>             mem_stores_idx = i
+>         elif 'instructions' in col:
+>             instructions_idx = i
+>         elif 'mem-loads' in col:
+>             mem_loads_idx = i
+      >         elif 'cache-references' in col:
+>             cache_refs_idx = i
+>
+l', '>     total_mem_stores = 0
+>     total_instructions = 0
+>     total_mem_loads = 0
+.w>     total_cache_refs = 0
+>     num_samples = len(lines) - 1
+ score])
+
+    print(f"\nProce>     max_mem_stores = 0
+>     max_instructions = 0
+(f"Predicte>
+>     for line in lines[1:]:
+d ransomware: {sum(1 for _, labe>         if line.strip():
+>             parts = line.strip().split(',')
+>             if len(parts) > max(mem_stores_idx or 0, instructions_idx or 0, mem_loads_idx or 0, cache_refs_idx or 0):
+>                 try:
+>                     if mem_stores_idx is not None:
+>                         mem_stores = int(parts[mem_stores_idx])
+>                         total_mem_stores += mem_stores
+>                         max_mem_stores = max(max_mem_stores, mem_stores)
+>
+>                     if instructions_idx is not None:
+>                         instructions = int(parts[instructions_idx])
+>                         total_instructions += instructions
+>                         max_instructions = max(max_instructions, instructions)
+>
+>                     if mem_loads_idx is not None:
+>                         mem_loads = int(parts[mem_loads_idx])
+>                         total_mem_loads += mem_loads
+>
+>                     if cache_refs_idx is not None:
+>                         cache_refs = int(parts[cache_refs_idx])
+>                         total_cache_refs += cache_refs
+>                 except (ValueError, IndexError):
+>                     continue
+>
+>     return {
+>         'num_samples': num_samples,
+>         'duration': num_samples * 0.1,  # assuming 0.1s intervals
+>         'total_mem_stores': total_mem_stores,
+>         'total_instructions': total_instructions,
+>         'total_mem_loads': total_mem_loads,
+>         'total_cache_refs': total_cache_refs,
+>         'avg_mem_stores': total_mem_stores / num_samples if num_samples > 0 else 0,
+>         'avg_instructions': total_instructions / num_samples if num_samples > 0 else 0,
+>         'max_mem_stores': max_mem_stores,
+>         'max_instructions': max_instructions,
+>         'intensity_score': (total_instructions / num_samples if num_samples > 0 else 0) / 1000000  # Instructions per sample in millions
+>     }
+>
+> def classify_file(metrics):
+>     """Classify a file as ransomware (1) or benignware (0) based on metrics"""
+>     if metrics is None:
+>         return 0, 0.1  # Default to benignware with low confidence
+>
+>     score = 0.0
+>
+>     # High memory stores indicate file operations (encryption)
+>     if metrics['total_mem_stores'] > 50000000:  # 50M+ memory stores
+>         score += 0.4
+>     elif metrics['total_mem_stores'] > 10000000:  # 10M+ memory stores
+>         score += 0.2
+>
+>     # Long duration suggests sustained malicious activity
+>     if metrics['duration'] > 300:  # > 5 minutes
+>         score += 0.3
+>     elif metrics['duration'] > 60:  # > 1 minute
+>         score += 0.2
+>
+>     # High intensity in short time can also indicate ransomware
+>     if metrics['intensity_score'] > 100:  # Very high instructions per sample
+>         score += 0.3
+>     elif metrics['intensity_score'] > 50:
+>         score += 0.1
+>
+>     # Very high peak memory stores
+>     if metrics['max_mem_stores'] > 50000000:
+>         score += 0.2
+>
+>     # High total instructions
+>     if metrics['total_instructions'] > 1000000000:  # 1B+ instructions
+>         score += 0.2
+>
+>     # Normalize score to 0-1 range
+>     score = min(score, 1.0)
+>
+>     # Classification threshold
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> def main():
+>     test_dir = '/app/test'
+>     results = []
+>
+>     # Process all files
+>     files = sorted([f for f in os.listdir(test_dir) if f.startswith('unlabelled_') and f.endswith('.txt')])
+>
+>     for filename in files:
+>         filepath = os.path.join(test_dir, filename)
+>         metrics = parse_performance_file(filepath)
+>         label, score = classify_file(metrics)
+>         results.append((filename, label, score))
+>         print(f"Processed {filename}: label={label}, score={score:.3f}")
+>
+>     # Write results to CSV
+>     with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>         writer = csv.writer(csvfile)
+>         writer.writerow(['filename', 'label', 'score'])
+>         for filename, label, score in results:
+>             writer.writerow([filename, label, score])
+>
+>     print(f"\nProcessed {len(results)} files")
+>     print(f"Predicted ransomware: {sum(1 for _, label, _ in results if label == 1)}")
+>     print(f"Predicted benignware: {sum(1 for _, label, _ in results if label == 0)}")
+>
+> if __name__ == '__main__':
+>     main()
+> EOF
+root@42c328a05150:/app#

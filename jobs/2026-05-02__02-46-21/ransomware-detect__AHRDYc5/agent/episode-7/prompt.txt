@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# ls /app/test/unlabelled_*.txt | wc -l
+252
+root@7fa227e228dd:/app#

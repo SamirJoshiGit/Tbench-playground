@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | sed -n 's/.*from \([0-9.]\+\).*/\1/p' | sort | uniq -c
+      5 10.0.0.8
+      3 172.16.0.3
+      6 192.168.1.25
+root@172cd2dbcb57:/app#
+
+
+
+
+
+
+
+
+
+
+

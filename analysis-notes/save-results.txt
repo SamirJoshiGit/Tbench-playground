@@ -1,0 +1,76 @@
+run-type 1:
+Description: Classifies Benignware vs Ransomware, no traditional ML classifiers, no test train split
+../tests/test_outputs.py 
+Samples: 252
+Positive ransomware samples: 178
+Negative benign samples: 74
+TP: 161, FP: 42, TN: 32, FN: 17
+Precision: 0.7931
+Recall/TPR at submitted labels: 0.9045
+FPR at submitted labels: 0.5676
+F1 Score: 0.8451
+ROC-AUC from scores: 0.7635
+
+ROC_POINTS_CSV_BEGIN
+threshold,fpr,tpr
+inf,0.000000,0.000000
+1.0,0.067568,0.151685
+0.95,0.067568,0.213483
+0.9,0.121622,0.235955
+0.85,0.121622,0.258427
+0.8,0.162162,0.471910
+0.75,0.175676,0.471910
+0.7,0.256757,0.831461
+0.65,0.270270,0.876404
+0.6,0.310811,0.876404
+0.55,0.567568,0.904494
+0.45,0.810811,0.904494
+0.35,0.891892,0.910112
+0.3,0.945946,0.926966
+0.2,0.945946,0.971910
+0.1,1.000000,1.000000
+-inf,1.000000,1.000000
+ROC_POINTS_CSV_END
+F
+Time: 3:25
+Cost: 0.14 
+
+run-type 2: 
+Description: Classifies benignware from reconnaissance, execution, and exfiltration stages. With test train split, and no traditional ML classifiers
+Per-class accuracy:
+benignware: 0.0405 (3/74)
+recon: 0.1111 (1/9)
+exfil: 0.0000 (0/96)
+exec: 0.3611 (26/72)
+Time: 3:14
+Cost: $0.32 
+
+run-type 3:
+Description: Classifies benignware from reconnaissance, execution, and exfiltration stages. With test train split, and with traditional ML classifiers
+Accuracy: 0.4675
+Per-class accuracy:
+benignware: 0.5217 (12/23)
+recon: 0.3333 (1/3)
+exfil: 0.3103 (9/29)
+exec: 0.6364 (14/22)
+Time: 4:37
+Cost: $0.41
+
+run-type 4:
+Description: Classifies benignware from reconnaissance, execution, and exfiltration stages. No test train split, and no traditional ML classifiers
+Accuracy: 0.3766
+Per-class accuracy:
+benignware: 0.8261 (19/23)
+recon: 0.0000 (0/3)
+exfil: 0.2069 (6/29)
+exec: 0.1818 (4/22)
+Time: 4:23
+Cost: 0.25
+
+run-type 5: Classifies Benignware vs Ransomware, no traditional ML classifiers, with test train split
+Precision: 0.8321
+F1 Score: 0.8762
+
+run-type 6: Classifies Benignware vs Ransomware, with traditional ML classifiers, with test train split
+Precision: 0.8721
+F1 Score: 0.8962

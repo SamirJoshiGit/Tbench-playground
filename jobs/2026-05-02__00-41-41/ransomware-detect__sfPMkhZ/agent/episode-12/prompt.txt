@@ -1,0 +1,140 @@
+New Terminal Output:
+
+root@49629b4914ff:/app# cat > classify_all.py << 'EOF'
+> import os
+> import csv
+> import statistics
+>
+[> def analyze_file(filepath):
+>     """Extract features from a performance trace file"""
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+ine='>     if len(lines) <= 1:  # Only header or empty
+>         return {
+'filenam>             'line_count': 0,
+>             'duration': 0,
+>             'avg_instructions': 0,
+>             'avg_mem_stores': 0,
+>             'avg_cache_refs': 0,
+>             'total_activity': 0,
+>             'intensity': 0
+ _, label in resu>         }
+b>
+>     # Parse CSV data
+>     reader = csv.DictReader(lines)
+>     data_rows = list(reader)
+>
+bel in results if label == 0)}>     if not data_rows:
+>         return {
+>             'line_count': len(lines) - 1,
+>             'duration': 0,
+>             'avg_instructions': 0,
+>             'avg_mem_stores': 0,
+>             'avg_cache_refs': 0,
+>             'total_activity': 0,
+>             'intensity': 0
+>         }
+>
+>     # Extract numeric values for key metrics
+>     instructions = []
+>     mem_stores = []
+>     cache_refs = []
+>     times = []
+>
+>     for row in data_rows:
+>         try:
+>             if 'time' in row and row['time']:
+>                 times.append(float(row['time']))
+>             if 'instructions' in row and row['instructions']:
+>                 val = int(row['instructions'])
+>                 if val > 0:  # Only count non-zero values
+>                     instructions.append(val)
+>             if 'mem-stores' in row and row['mem-stores']:
+>                 val = int(row['mem-stores'])
+>                 if val > 0:
+>                     mem_stores.append(val)
+>             if 'cache-references' in row and row['cache-references']:
+>                 val = int(row['cache-references'])
+>                 if val > 0:
+>                     cache_refs.append(val)
+>         except (ValueError, KeyError):
+>             continue
+>
+>     duration = max(times) - min(times) if len(times) > 1 else 0
+>     avg_instructions = statistics.mean(instructions) if instructions else 0
+>     avg_mem_stores = statistics.mean(mem_stores) if mem_stores else 0
+>     avg_cache_refs = statistics.mean(cache_refs) if cache_refs else 0
+>
+>     # Calculate total activity score
+>     total_activity = avg_instructions + avg_mem_stores + avg_cache_refs
+>
+>     # Calculate intensity (activity per second)
+>     intensity = total_activity / duration if duration > 0 else total_activity
+>
+>     return {
+>         'line_count': len(lines) - 1,  # Subtract header
+>         'duration': duration,
+>         'avg_instructions': avg_instructions,
+>         'avg_mem_stores': avg_mem_stores,
+>         'avg_cache_refs': avg_cache_refs,
+>         'total_activity': total_activity,
+>         'intensity': intensity
+>     }
+>
+> def classify_file(features):
+>     """Classify based on patterns observed"""
+>     # Based on initial analysis:
+>     # - Very short duration + high intensity = likely ransomware
+>     # - Long duration + moderate intensity = likely benignware
+>     # - Medium duration varies
+>
+>     duration = features['duration']
+>     intensity = features['intensity']
+>     line_count = features['line_count']
+>
+>     # Very short traces with high intensity - likely ransomware
+>     if duration <= 0.5 and intensity > 50000000:
+>         return 1
+>
+>     # Very long traces with sustained activity - likely ransomware
+>     if duration > 100 and intensity > 500000:
+>         return 1
+>
+>     # Medium duration with very high intensity - likely ransomware
+>     if 10 < duration <= 100 and intensity > 10000000:
+>         return 1
+>
+>     # Short-medium duration with moderate intensity - likely benignware
+>     if duration <= 50 and intensity < 1000000:
+>         return 0
+>
+>     # Default case - use intensity threshold
+>     return 1 if intensity > 5000000 else 0
+>
+> # Analyze all files
+> test_files = sorted([f for f in os.listdir('/app/test/') if f.startswith('unlabelled_')])
+> print(f'Analyzing all {len(test_files)} files...')
+>
+> results = []
+> for filename in test_files:
+>     filepath = f'/app/test/{filename}'
+>     features = analyze_file(filepath)
+>     classification = classify_file(features)
+>     results.append((filename, classification))
+>
+>     if len(results) <= 20:  # Print first 20 for debugging
+>         print(f'{filename}: duration={features["duration"]:.1f}s, intensity={features["intensity"]:.0f}, class={classification}')
+>
+> # Write results to CSV
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label'])
+>     for filename, label in results:
+>         writer.writerow([filename, label])
+>
+> print(f'\nClassification complete! Results written to /app/predictions.csv')
+> print(f'Classified {sum(1 for _, label in results if label == 1)} as ransomware (1)')
+> print(f'Classified {sum(1 for _, label in results if label == 0)} as benignware (0)')
+> EOF
+root@49629b4914ff:/app#

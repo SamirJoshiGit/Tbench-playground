@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# cat /app/results.json
+{
+  "f1_score": 0.9826086956521739,
+  "num_rows": 59015,
+  "positive_label": "spam"
+}root@f6e430bea919:/app#

@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@6312a48aa8d7:/app# python3 classify.py
+Traceback (most recent call last):
+  File "/app/classify.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+root@6312a48aa8d7:/app#

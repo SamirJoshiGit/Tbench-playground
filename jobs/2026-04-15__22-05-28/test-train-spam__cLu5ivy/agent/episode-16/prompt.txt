@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# ls -la /app/*.csv /app/*.json /app/*.log
+-rw-r--r-- 1 root root 241948 Apr 16 03:12 /app/predictions.csv
+-rw-r--r-- 1 root root     85 Apr 16 03:12 /app/results.json
+-rw-r--r-- 1 root root    680 Apr 16 03:12 /app/run.log
+root@f6e430bea919:/app#

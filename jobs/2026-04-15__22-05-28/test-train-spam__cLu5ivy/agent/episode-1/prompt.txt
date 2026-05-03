@@ -1,0 +1,41 @@
+New Terminal Output:
+root@f6e430bea919:/app# ls -la
+total 16
+drwxr-xr-x 1 root root 4096 Apr 16 03:06 .
+drwxr-xr-x 1 root root 4096 Apr 16 03:06 ..
+drwxr-xr-x 1 root root 4096 Apr 16 03:06 data
+root@f6e430bea919:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

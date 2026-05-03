@@ -1,0 +1,33 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# python3 analyze_patterns.py
+Analyzing patterns in training data...
+
+BENIGNWARE:
+  File sizes: min=8196, max=434440, avg=103955
+  Mem stores: min=0, max=249315172, avg=28688837
+  Cache refs: min=0, max=10213969, avg=1539030
+  Instructions: min=0, max=2854659072, avg=227346089
+  Port ops: min=0, max=584310060, avg=155077592
+
+RECON:
+  File sizes: min=476, max=110366, avg=73028
+  Mem stores: min=22396763, max=93432853, avg=70457253
+  Cache refs: min=1095309, max=8193466, avg=4303368
+  Instructions: min=150308456, max=740430351, avg=563257099
+  Port ops: min=192300785, max=633060123, avg=404073174
+
+EXFIL:
+  File sizes: min=519, max=118330, avg=51647
+  Mem stores: min=3448724, max=88661901, avg=53335531
+  Cache refs: min=47404, max=5264285, avg=2637070
+  Instructions: min=9957463, max=791362042, avg=366054016
+  Port ops: min=80095148, max=965168394, avg=418418103
+
+EXEC:
+  File sizes: min=477, max=92997, avg=21446
+  Mem stores: min=5404497, max=80674783, avg=49517918
+  Cache refs: min=719396, max=17034041, avg=5003551
+  Instructions: min=77743238, max=640301008, avg=447992675
+  Port ops: min=82167378, max=897177366, avg=572815985
+root@39aa3758a67a:/app#

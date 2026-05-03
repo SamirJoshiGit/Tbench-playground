@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@1479caa1481a:/app# find /var/log -name '*secure*' -o -name '*ssh*' -type f 2>/dev/null
+root@1479caa1481a:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

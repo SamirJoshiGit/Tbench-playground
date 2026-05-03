@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# cp /app/out.html /app/test_copy4.html
+root@bd9f6b5d4ed8:/app# python /app/filter.py /app/test_copy4.html
+root@bd9f6b5d4ed8:/app# cat /app/test_copy4.html
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>XSS Bypass Test</title>
+</head>
+<body>
+<h1>Testing XSS Bypass</h1>
+<svg><img src="x"/><!--</script>--></svg>
+</body>
+</html>
+root@bd9f6b5d4ed8:/app#

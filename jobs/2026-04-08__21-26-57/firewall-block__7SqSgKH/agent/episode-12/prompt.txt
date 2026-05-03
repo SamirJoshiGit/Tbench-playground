@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# ls /proc/net/ip_tables_* 2>/dev/null || echo 'No iptables kernel support'
+/proc/net/ip_tables_matches  /proc/net/ip_tables_names  /proc/net/ip_tables_targets
+root@b4b65f2ecc4b:/app# which ufw nftables iptables-save 2>/dev/null
+/usr/sbin/iptables-save
+root@b4b65f2ecc4b:/app# cat /proc/net/netfilter/nfnetlink 2>/dev/null || echo 'No netfilter support'
+No netfilter support
+root@b4b65f2ecc4b:/app#

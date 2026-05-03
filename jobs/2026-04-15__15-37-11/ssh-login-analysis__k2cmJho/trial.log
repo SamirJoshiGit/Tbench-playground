@@ -1,0 +1,93 @@
+Trial ssh-login-analysis__k2cmJho failed: Docker compose command failed for environment ssh-login-analysis. Command: docker compose -p ssh-login-analysis__k2cmjho --project-directory /Users/samirjoshi/samir_user/compsec/lab2/ssh-login-analysis/environment -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image hb__ssh-login-analysis Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 618B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.97kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:eb29ed27b0821dca09c2e28b39135e185fc1302036427d5f4d70a41ce8fd7659
+#5 CACHED
+
+#6 [2/5] RUN apt-get update && apt-get install -y     bash     coreutils     grep     gawk     sed     sort     findutils     tmux     asciinema  && rm -rf /var/lib/apt/lists/*
+#6 0.304 Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#6 0.309 Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#6 0.635 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#6 0.706 Get:4 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3898 kB]
+#6 0.936 Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#6 1.359 Get:6 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+#6 1.424 Get:7 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [62.6 kB]
+#6 1.665 Get:8 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1311 kB]
+#6 1.860 Get:9 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#6 2.155 Get:10 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#6 2.194 Get:11 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6935 kB]
+#6 4.433 Get:12 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#6 4.754 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1623 kB]
+#6 5.214 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4233 kB]
+#6 5.850 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [70.9 kB]
+#6 6.096 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7151 kB]
+#6 7.218 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.9 kB]
+#6 7.400 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [84.0 kB]
+#6 7.572 Fetched 45.8 MB in 7s (6206 kB/s)
+#6 7.572 Reading package lists...
+#6 8.960 Reading package lists...
+#6 10.18 Building dependency tree...
+#6 10.43 Reading state information...
+#6 10.46 E: Unable to locate package sort
+#6 ERROR: process "/bin/sh -c apt-get update && apt-get install -y     bash     coreutils     grep     gawk     sed     sort     findutils     tmux     asciinema  && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+------
+ > [2/5] RUN apt-get update && apt-get install -y     bash     coreutils     grep     gawk     sed     sort     findutils     tmux     asciinema  && rm -rf /var/lib/apt/lists/*:
+5.214 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4233 kB]
+5.850 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [70.9 kB]
+6.096 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7151 kB]
+7.218 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.9 kB]
+7.400 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [84.0 kB]
+
+
+
+10.43 Reading state information...
+10.46 E: Unable to locate package sort
+------
+Dockerfile:3
+
+--------------------
+
+   2 |     
+
+   3 | >>> RUN apt-get update && apt-get install -y \
+
+   4 | >>>     bash \
+
+   5 | >>>     coreutils \
+
+   6 | >>>     grep \
+
+   7 | >>>     gawk \
+
+   8 | >>>     sed \
+
+   9 | >>>     sort \
+
+  10 | >>>     findutils \
+
+  11 | >>>     tmux \
+
+  12 | >>>     asciinema \
+
+  13 | >>>  && rm -rf /var/lib/apt/lists/*
+
+  14 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c apt-get update && apt-get install -y     bash     coreutils     grep     gawk     sed     sort     findutils     tmux     asciinema  && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+. Stderr: None. 

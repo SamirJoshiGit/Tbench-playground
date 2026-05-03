@@ -1,0 +1,41 @@
+New Terminal Output:
+root@39aa3758a67a:/app# ls -la
+total 24
+drwxr-xr-x 1 root root 4096 May  2 23:36 .
+drwxr-xr-x 1 root root 4096 May  2 23:47 ..
+-rw-r--r-- 1 root root 2257 May  2 23:09 setup_data.py
+drwxr-xr-x 1 root root 4096 May  2 23:36 test
+drwxr-xr-x 1 root root 4096 May  2 23:36 train
+root@39aa3758a67a:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

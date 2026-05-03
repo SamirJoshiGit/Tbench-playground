@@ -1,0 +1,31 @@
+New Terminal Output:
+
+    writer.writerows(labels)root@03c186fc7da0:/app# python3 -c "
+> import os
+> import csv
+> import statistics
+>
+> # Get all test files
+> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+> print(f'Found {len(test_files)} files')
+>
+> # Sample a few files to understand patterns better
+> for i in [0, 50, 100, 150, 200]:
+>     if i < len(test_files):
+>         filename = test_files[i]
+>         filepath = f'/app/test/{filename}'
+>         with open(filepath, 'r') as f:
+>             lines = f.readlines()
+>         print(f'{filename}: {len(lines)} lines')
+>         if len(lines) > 1:
+>             # Parse first data row
+>             data_row = lines[1].strip().split(',')
+>             if len(data_row) > 5:
+>                 print(f'  Instructions: {data_row[5] if "instructions" in lines[0] else "N/A"}')
+> "
+Found 252 files
+unlabelled_000.txt: 589 lines
+Traceback (most recent call last):
+  File "<string>", line 22, in <module>
+NameError: name 'instructions' is not defined
+root@03c186fc7da0:/app#

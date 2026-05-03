@@ -1,0 +1,111 @@
+Trial ransomware-stages__7V8p2Sq failed: Docker compose command failed for environment ransomware-stages. Command: docker compose -p ransomware-stages__7v8p2sq --project-directory /Users/samirjoshi/samir_user/compsec/lab2/ransomware-stages/environment -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image hb__ransomware-stages Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 405B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 ...
+
+#4 [auth] library/ubuntu:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/8] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 13.99MB 0.5s done
+#7 DONE 0.5s
+
+#8 [2/8] RUN apt-get update && apt-get install -y     python3     tmux     bash     coreutils     findutils     grep     sed     awk     && rm -rf /var/lib/apt/lists/*
+#8 0.865 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#8 0.906 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#8 1.202 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#8 2.110 Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#8 2.422 Get:5 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#8 2.730 Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#8 31.70 Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1986 kB]
+#8 32.52 Get:8 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [34.2 kB]
+#8 34.29 Get:9 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#8 34.80 Get:10 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#8 35.17 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [3788 kB]
+#8 35.82 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [54.1 kB]
+#8 36.07 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2142 kB]
+#8 36.77 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [2386 kB]
+#8 37.40 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [671 B]
+#8 37.63 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [39.9 kB]
+#8 37.87 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [77.8 kB]
+#8 63.14 Get:18 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [3491 kB]
+#8 63.97 Get:19 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1498 kB]
+#8 64.45 Fetched 37.7 MB in 1min 4s (588 kB/s)
+#8 64.45 Reading package lists...
+#8 65.61 Reading package lists...
+#8 66.77 Building dependency tree...
+#8 67.02 Reading state information...
+#8 67.05 Package awk is a virtual package provided by:
+#8 67.05   original-awk 2023-11-27-1
+#8 67.05   mawk 1.3.4.20240123-1build1
+#8 67.05   gawk 1:5.2.1-2build3
+#8 67.05 
+#8 67.05 E: Package 'awk' has no installation candidate
+#8 ERROR: process "/bin/sh -c apt-get update && apt-get install -y     python3     tmux     bash     coreutils     findutils     grep     sed     awk     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+------
+ > [2/8] RUN apt-get update && apt-get install -y     python3     tmux     bash     coreutils     findutils     grep     sed     awk     && rm -rf /var/lib/apt/lists/*:
+63.97 Get:19 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1498 kB]
+
+
+
+67.05 Package awk is a virtual package provided by:
+67.05   original-awk 2023-11-27-1
+67.05   mawk 1.3.4.20240123-1build1
+67.05   gawk 1:5.2.1-2build3
+67.05 
+67.05 E: Package 'awk' has no installation candidate
+------
+Dockerfile:3
+
+--------------------
+
+   2 |     
+
+   3 | >>> RUN apt-get update && apt-get install -y \
+
+   4 | >>>     python3 \
+
+   5 | >>>     tmux \
+
+   6 | >>>     bash \
+
+   7 | >>>     coreutils \
+
+   8 | >>>     findutils \
+
+   9 | >>>     grep \
+
+  10 | >>>     sed \
+
+  11 | >>>     awk \
+
+  12 | >>>     && rm -rf /var/lib/apt/lists/*
+
+  13 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c apt-get update && apt-get install -y     python3     tmux     bash     coreutils     findutils     grep     sed     awk     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/qjvqjnsty0i6fz6g6aa1hys7c
+
+. Stderr: None. 

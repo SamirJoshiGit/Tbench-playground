@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# python3 classify_v3.py
+Testing refined classification on training data...
+benignware: 38/51 = 0.75
+recon: 3/6 = 0.50
+exfil: 12/67 = 0.18
+exec: 17/50 = 0.34
+
+Overall accuracy: 70/174 = 0.40
+root@39aa3758a67a:/app#

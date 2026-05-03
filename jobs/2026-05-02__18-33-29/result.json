@@ -1,0 +1,27 @@
+{
+    "id": "5b1d9ab3-efc7-4917-968a-d46946c2d8cc",
+    "started_at": "2026-05-02T18:33:29.549227",
+    "finished_at": "2026-05-02T18:34:38.065903",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 1,
+        "evals": {
+            "terminus-2__claude-sonnet-4-20250514__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "ransomware-stages__7V8p2Sq"
+                    ]
+                }
+            }
+        }
+    }
+}

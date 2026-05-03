@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# python3 -c "import pandas as pd; df = pd.read_csv('data/emails_labelled.csv', nrows=1000); print('Labels:', df['label'].unique()); print
+('Label counts:', df['label'].value_counts()); print('Columns:', df.columns.tolist())"
+Labels: [ 0.  1. nan]
+Label counts: label
+0.0    72
+1.0    17
+Name: count, dtype: int64
+Columns: ['sender', 'receiver', 'date', 'subject', 'body', 'label', 'urls']
+root@f6e430bea919:/app#

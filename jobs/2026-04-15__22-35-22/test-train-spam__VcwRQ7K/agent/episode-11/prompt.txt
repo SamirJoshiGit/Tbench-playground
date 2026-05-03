@@ -1,0 +1,32 @@
+New Terminal Output:
+
+}root@2049cb5f61d6:/app# cat > analyze_spam.py << 'EOF'
+> import pandas as pd
+>
+> # Read first 500 emails from labelled data
+> labelled_df = pd.read_csv('data/emails_labelled.csv', nrows=500)
+>
+> # Find actual spam emails
+> spam_emails = labelled_df[labelled_df['label'] == 1]
+> ham_emails = labelled_df[labelled_df['label'] == 0].head(5)
+>
+> print(f"Found {len(spam_emails)} actual spam emails out of 500")
+> print("\n=== ACTUAL SPAM EMAILS ===")
+> for idx, row in spam_emails.iterrows():
+>     print(f"\nSpam Email {idx}:")
+>     print(f"Sender: {row['sender'][:100]}...")
+>     print(f"Subject: {row['subject'][:100]}...")
+>     print(f"Body: {str(row['body'])[:200]}...")
+>     print(f"URLs: {row['urls']}")
+>     print("-" * 50)
+>
+> print("\n=== SAMPLE HAM EMAILS ===")
+> for idx, row in ham_emails.iterrows():
+>     print(f"\nHam Email {idx}:")
+>     print(f"Sender: {row['sender'][:100]}...")
+>     print(f"Subject: {row['subject'][:100]}...")
+>     print(f"Body: {str(row['body'])[:200]}...")
+>     print(f"URLs: {row['urls']}")
+>     print("-" * 50)
+> EOF
+root@2049cb5f61d6:/app#

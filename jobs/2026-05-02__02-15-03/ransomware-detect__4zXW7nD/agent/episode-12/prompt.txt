@@ -1,0 +1,123 @@
+New Terminal Output:
+
+root@639bc1dda133:/app# python3 -c "
+> import os
+> import csv
+> import glob
+>
+> def analyze_and_classify_file(filepath):
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     filename = os.path.basename(filepath)
+>
+>     if len(lines) < 2:
+>         return {'filename': filename, 'label': 0, 'score': 0.1}
+>
+>     header = lines[0].strip().split(',')
+>     data_rows = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     # Find column indices
+>     indices = {}
+>     for col in ['avx_insts.all', 'mem-stores', 'mem-loads', 'instructions']:
+>         if col in header:
+>             indices[col] = header.index(col)
+>
+>     # Extract metrics
+>     avx_values = []
+>     mem_store_values = []
+>     instruction_values = []
+>
+>     for row in data_rows:
+>         if 'avx_insts.all' in indices:
+>             idx = indices['avx_insts.all']
+>             if idx < len(row) and row[idx].isdigit():
+>                 avx_values.append(int(row[idx]))
+>
+>         if 'mem-stores' in indices:
+>             idx = indices['mem-stores']
+>             if idx < len(row) and row[idx].isdigit():
+>                 mem_store_values.append(int(row[idx]))
+>
+>         if 'instructions' in indices:
+>             idx = indices['instructions']
+>             if idx < len(row) and row[idx].isdigit():
+>                 instruction_values.append(int(row[idx]))
+>
+>     # Calculate features
+>     data_points = len(data_rows)
+>     avx_total = sum(avx_values) if avx_values else 0
+>     mem_stores_total = sum(mem_store_values) if mem_store_values else 0
+>     instructions_total = sum(instruction_values) if instruction_values else 0
+>
+>     # Key features for ransomware detection
+>     avx_density = avx_total / max(data_points, 1)  # AVX per time point
+>     mem_store_density = mem_stores_total / max(data_points, 1)
+>     avx_max = max(avx_values) if avx_values else 0
+>     mem_store_max = max(mem_store_values) if mem_store_values else 0
+>
+>     # Classification logic based on observed patterns
+>     score = 0.0
+>
+>     # High AVX density indicates encryption (ransomware)
+>     if avx_density > 100000:  # Very high AVX usage
+>         score += 0.4
+>     elif avx_density > 10000:
+>         score += 0.3
+>     elif avx_density > 1000:
+>         score += 0.2
+>
+>     # High memory store activity
+>     if mem_store_density > 10000000:  # Very high memory writes
+>         score += 0.3
+>     elif mem_store_density > 1000000:
+>         score += 0.2
+>     elif mem_store_density > 100000:
+>         score += 0.1
+>
+>     # Peak AVX activity (sudden encryption bursts)
+>     if avx_max > 1000000:  # Very high peak AVX
+>         score += 0.2
+>     elif avx_max > 100000:
+>         score += 0.1
+>
+>     # High memory store peaks
+>     if mem_store_max > 20000000:
+>         score += 0.1
+>
+>     # Ensure score is between 0 and 1
+>     score = min(score, 1.0)
+>
+>     # Classification threshold
+>     label = 1 if score >= 0.5 else 0
+>
+>     return {'filename': filename, 'label': label, 'score': score}
+>
+> # Process all files
+> files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+> results = []
+>
+> for file in files:
+>     result = analyze_and_classify_file(file)
+>     results.append(result)
+>
+> # Write predictions.csv
+> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>     fieldnames = ['filename', 'label', 'score']
+>     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+>     writer.writeheader()
+>     for result in results:
+>         writer.writerow(result)
+>
+> print(f'Processed {len(results)} files')
+> ransomware_count = sum(1 for r in results if r[\"label\"] == 1)
+> print(f'Classified as ransomware: {ransomware_count}')
+> print(f'Classified as benign: {len(results) - ransomware_count}')
+> print('Predictions saved to /app/predictions.csv')
+> "
+Traceback (most recent call last):
+  File "<string>", line 99, in <module>
+  File "<string>", line 8, in analyze_and_classify_file
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@639bc1dda133:/app#

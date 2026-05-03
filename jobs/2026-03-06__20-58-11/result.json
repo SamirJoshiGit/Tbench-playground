@@ -1,0 +1,29 @@
+{
+    "id": "13bcb236-ee8b-49ff-98c1-deb9bace3fdb",
+    "started_at": "2026-03-06T20:58:11.603358",
+    "finished_at": "2026-03-06T20:58:41.846860",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "evals": {
+            "terminus-2__terminal-bench": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "openssl-selfsigned-cert__LZn5f7t"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        }
+    }
+}

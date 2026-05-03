@@ -1,0 +1,146 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# cat > analyze_traces.py << 'EOF'
+.csv', 'w', newli> import os
+> import csv
+s f:
+    writ> import statistics
+er = csv.writer(f)>
+> def analyze_file(filepath):
+>     """Analyze a single trace file and extract features"""
+>     with open(filepath, 'r') as f:
+ow([fi>         reader = csv.DictReader(f)
+>         rows = list(reader)
+>
+>     if not rows:
+edicted >         return None
+>
+>     # Extract key metrics
+>     features = {
+>         'num_samples': len(rows),
+gnware: {sum(1 f>         'duration': float(rows[-1]['time']) if rows else 0,
+bel, _ in results if label == 0)}')
+print('Results w>         'avg_instructions': 0,
+>         'avg_mem_stores': 0,
+>         'avg_cache_refs': 0,
+>         'avg_llc_misses': 0,
+>         'total_instructions': 0,
+>         'total_mem_stores': 0,
+>         'max_instructions': 0,
+>         'max_mem_stores': 0
+>     }
+>
+>     instructions = []
+>     mem_stores = []
+>     cache_refs = []
+>     llc_misses = []
+>
+>     for row in rows:
+>         # Handle different column names/orders
+>         inst = int(row.get('instructions', 0))
+>         mem_st = int(row.get('mem-stores', 0))
+>         cache_ref = int(row.get('cache-references', 0))
+>         llc_miss = int(row.get('LLC-load-misses', 0))
+>
+>         instructions.append(inst)
+>         mem_stores.append(mem_st)
+>         cache_refs.append(cache_ref)
+>         llc_misses.append(llc_miss)
+>
+>     if instructions:
+>         features['avg_instructions'] = statistics.mean(instructions)
+>         features['total_instructions'] = sum(instructions)
+>         features['max_instructions'] = max(instructions)
+>
+>     if mem_stores:
+>         features['avg_mem_stores'] = statistics.mean(mem_stores)
+>         features['total_mem_stores'] = sum(mem_stores)
+>         features['max_mem_stores'] = max(mem_stores)
+>
+>     if cache_refs:
+>         features['avg_cache_refs'] = statistics.mean(cache_refs)
+>
+>     if llc_misses:
+>         features['avg_llc_misses'] = statistics.mean(llc_misses)
+>
+>     return features
+>
+> def classify_sample(features):
+>     """Classify based on performance patterns"""
+>     if not features:
+>         return 0, 0.1  # benign, low confidence
+>
+>     # Ransomware indicators:
+>     # 1. High memory store activity (file encryption)
+>     # 2. High instruction count (intensive computation)
+>     # 3. Short duration with high intensity (burst activity)
+>     # 4. High cache references (intensive data processing)
+>
+>     score = 0.0
+>
+>     # High memory store activity
+>     if features['avg_mem_stores'] > 10000000:  # 10M+
+>         score += 0.3
+>     elif features['avg_mem_stores'] > 1000000:  # 1M+
+>         score += 0.15
+>
+>     # High instruction rate
+>     if features['avg_instructions'] > 100000000:  # 100M+
+>         score += 0.25
+>     elif features['avg_instructions'] > 50000000:  # 50M+
+>         score += 0.15
+>
+>     # Short duration with high intensity (burst pattern)
+>     if features['num_samples'] <= 5 and features['avg_instructions'] > 10000000:
+>         score += 0.2
+>
+>     # High cache activity
+>     if features['avg_cache_refs'] > 1000000:
+>         score += 0.15
+>
+>     # Very low activity suggests benign
+>     if (features['avg_instructions'] < 100000 and
+>         features['avg_mem_stores'] < 100000):
+>         score = max(0, score - 0.3)
+>
+>     # Long running with moderate activity suggests benign
+>     if features['num_samples'] > 100 and features['avg_instructions'] < 10000000:
+>         score = max(0, score - 0.2)
+>
+>     # Ensure score is between 0 and 1
+>     score = max(0.0, min(1.0, score))
+>
+>     # Classification threshold
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> # Main analysis
+> files = [f for f in os.listdir('/app/test/') if f.startswith('unlabelled_') and f.endswith('.txt')]
+> files.sort()
+>
+> results = []
+> for filename in files:
+>     filepath = f'/app/test/{filename}'
+>     features = analyze_file(filepath)
+>     label, score = classify_sample(features)
+>     results.append((filename, label, score))
+>
+>     if len(results) <= 5:  # Show first few for debugging
+>         print(f'{filename}: label={label}, score={score:.3f}')
+>         if features:
+>             print(f'  samples={features["num_samples"]}, avg_inst={features["avg_instructions"]:.0f}, avg_mem_stores={features["avg_mem_stores"]:.0f}')
+>
+> # Write results
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label', 'score'])
+>     for filename, label, score in results:
+>         writer.writerow([filename, label, score])
+>
+> print(f'\nProcessed {len(results)} files')
+> print(f'Predicted ransomware: {sum(1 for _, label, _ in results if label == 1)}')
+> print(f'Predicted benignware: {sum(1 for _, label, _ in results if label == 0)}')
+> print('Results written to /app/predictions.csv')
+> EOF
+root@7fa227e228dd:/app#

@@ -1,0 +1,34 @@
+New Terminal Output:
+
+root@49629b4914ff:/app# python3 classify_all.py
+Analyzing all 252 files...
+unlabelled_000.txt: duration=14.0s, intensity=6638523, class=1
+unlabelled_001.txt: duration=153.8s, intensity=537833, class=1
+unlabelled_002.txt: duration=16.5s, intensity=6729421, class=1
+unlabelled_003.txt: duration=0.1s, intensity=1842956565, class=1
+unlabelled_004.txt: duration=0.1s, intensity=1839904370, class=1
+unlabelled_005.txt: duration=11.5s, intensity=213608, class=0
+unlabelled_006.txt: duration=0.1s, intensity=1549224250, class=1
+unlabelled_007.txt: duration=6.3s, intensity=84224066, class=1
+unlabelled_008.txt: duration=67.3s, intensity=468723, class=0
+unlabelled_009.txt: duration=0.1s, intensity=684343090, class=1
+unlabelled_010.txt: duration=11.6s, intensity=342916, class=0
+unlabelled_011.txt: duration=0.1s, intensity=1210847140, class=1
+unlabelled_012.txt: duration=38.8s, intensity=3371966, class=0
+unlabelled_013.txt: duration=95.1s, intensity=427919, class=0
+unlabelled_014.txt: duration=0.1s, intensity=633780555, class=1
+unlabelled_015.txt: duration=65.0s, intensity=58582, class=0
+unlabelled_016.txt: duration=58.7s, intensity=1411829, class=0
+unlabelled_017.txt: duration=0.0s, intensity=394056060, class=1
+unlabelled_018.txt: duration=208.8s, intensity=2703, class=0
+unlabelled_019.txt: duration=29.8s, intensity=3027638, class=0
+Traceback (most recent call last):
+  File "/app/classify_all.py", line 119, in <module>
+    features = analyze_file(filepath)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/classify_all.py", line 8, in analyze_file
+    lines = f.readlines()
+            ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@49629b4914ff:/app#

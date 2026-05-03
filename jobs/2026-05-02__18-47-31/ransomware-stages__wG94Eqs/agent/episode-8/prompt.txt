@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# head -10 train/exfil/$(ls train/exfil/ | head -1)
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.1,0,43129555,5041446,59531,0,0,0,0,131956793,25901860,349164,0,71747699,74334099,59673073,36148227,
+0.2,0,7263553,458611,5132,10801427,12351218,12435199,19818141,24300918,3326968,14008,0,14497924,14671282,12510460,6584305,
+root@39aa3758a67a:/app#

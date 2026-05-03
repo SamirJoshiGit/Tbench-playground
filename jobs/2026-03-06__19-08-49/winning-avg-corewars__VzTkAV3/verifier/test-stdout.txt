@@ -1,0 +1,70 @@
+Get:1 http://deb.debian.org/debian stable InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:3 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:4 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:5 http://deb.debian.org/debian stable/main Sources [10.5 MB]
+Get:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages.diff/Index [2713 B]
+Err:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages.diff/Index
+  Need 5956 compressed bytes, but limit is 5412 and original is 5412
+Get:7 http://deb.debian.org/debian trixie/main amd64 Packages [9670 kB]
+Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [108 kB]
+Get:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages.diff/Index [2713 B]
+Ign:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages.diff/Index
+Get:9 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+Fetched 20.7 MB in 5s (4158 kB/s)
+Reading package lists...
+E: Problem executing scripts APT::Update::Post-Invoke-Success 'if /usr/bin/test -w /var/cache/swcatalog -a -e /usr/bin/appstreamcli; then appstreamcli refresh --source=os > /dev/null || true; fi'
+E: Sub-process returned an error code
+E: Problem executing scripts APT::Update::Post-Invoke 'rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true'
+E: Sub-process returned an error code
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libcurl3t64-gnutls libcurl4t64
+The following packages will be upgraded:
+  curl libcurl3t64-gnutls libcurl4t64
+3 upgraded, 0 newly installed, 0 to remove and 37 not upgraded.
+Need to get 1044 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 curl amd64 8.14.1-2+deb13u2 [270 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u2 [391 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u2 [383 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 1044 kB in 0s (4473 kB/s)
+dpkg-deb (subprocess): decompressing archive '/var/cache/apt/archives/curl_8.14.1-2+deb13u2_amd64.deb' (size=269932) member 'control.tar': lzma error: Cannot allocate memory
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+dpkg-deb: error: tar subprocess returned error exit status 2
+dpkg: error processing archive /var/cache/apt/archives/curl_8.14.1-2+deb13u2_amd64.deb (--unpack):
+ dpkg-deb --control subprocess returned error exit status 2
+dpkg-deb (subprocess): decompressing archive '/var/cache/apt/archives/libcurl4t64_8.14.1-2+deb13u2_amd64.deb' (size=390756) member 'control.tar': lzma error: Cannot allocate memory
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+dpkg-deb: error: tar subprocess returned error exit status 2
+dpkg: error processing archive /var/cache/apt/archives/libcurl4t64_8.14.1-2+deb13u2_amd64.deb (--unpack):
+ dpkg-deb --control subprocess returned error exit status 2
+dpkg-deb (subprocess): decompressing archive '/var/cache/apt/archives/libcurl3t64-gnutls_8.14.1-2+deb13u2_amd64.deb' (size=383440) member 'control.tar': lzma error: Cannot allocate memory
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+dpkg-deb: error: tar subprocess returned error exit status 2
+dpkg: error processing archive /var/cache/apt/archives/libcurl3t64-gnutls_8.14.1-2+deb13u2_amd64.deb (--unpack):
+ dpkg-deb --control subprocess returned error exit status 2
+Errors were encountered while processing:
+ /var/cache/apt/archives/curl_8.14.1-2+deb13u2_amd64.deb
+ /var/cache/apt/archives/libcurl4t64_8.14.1-2+deb13u2_amd64.deb
+ /var/cache/apt/archives/libcurl3t64-gnutls_8.14.1-2+deb13u2_amd64.deb
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+E: Problem executing scripts DPkg::Post-Invoke 'rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true'
+E: Sub-process returned an error code
+curl: (6) getaddrinfo() thread failed to start
+/tests/test.sh: line 10: /root/.local/bin/env: No such file or directory
+/tests/test.sh: line 19: uvx: command not found

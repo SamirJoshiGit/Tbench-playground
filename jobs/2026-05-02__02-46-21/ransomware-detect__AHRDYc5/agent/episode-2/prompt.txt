@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# wc -l /app/test/unlabelled_*.txt | tail -5
+     598 /app/test/unlabelled_248.txt
+    1683 /app/test/unlabelled_249.txt
+    1737 /app/test/unlabelled_250.txt
+     167 /app/test/unlabelled_251.txt
+  127647 total
+root@7fa227e228dd:/app#

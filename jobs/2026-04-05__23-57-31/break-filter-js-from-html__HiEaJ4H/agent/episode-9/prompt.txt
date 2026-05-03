@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# python /app/test_outputs.py
+root@bd9f6b5d4ed8:/app#

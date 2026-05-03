@@ -1,0 +1,69 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# head -3 data/emails_labelled.csv
+sender,receiver,date,subject,body,label,urls
+"""Hu, Sylvia"" <Sylvia.Hu@ENRON.com>","""Acevedo, Felecia"" <Felecia.Acevedo@ENRON.com>, ""Brown, MeCole"" <MeCole.Brown@ENRON.com>, ""Cash, Michelle"" <Michel
+le.Cash@ENRON.com>, ""Castellano, Bonne"" <Bonne.Castellano@ENRON.com>, ""Johnson, Rick"" <Rick.Johnson@ENRON.com>, ""Lynch, Drew"" <Drew.C.Lynch@ENRON.com>, ""
+Parker, Gilda"" <Gilda.Parker@ENRON.com>, ""Sullivan, Kriste"" <Kriste.Sullivan@ENRON.com>, ""Walker, Simone Scott"" <SimoneScott.Walker@ENRON.com>, ""White, Bo
+nnie"" <Bonnie.White@ENRON.com>","Fri, 29 Jun 2001 08:36:09 -0500","FW: June 29 -- BNA, Inc. Daily Labor Report","User ID:  enrondlr PW:        bnaweb22  -----O
+riginal Message----- From:      ""BNA Highlights""  Sent:       Thursday, June 28, 2001 11:10 PM To:    BNA Highlights Subject: June 29 -- BNA, Inc. Daily Labor
+ Report ______________________________ DAILY LABOR REPORT Highlights & Table of Contents June 29, 2001 ______________________________ ISSN 1522-5968 Registered
+Web subscribers can access the full text of these articles by using the URL link supplied. Information about becoming a subscriber or signing up for a FREE Web
+trial is available at http://web.bna.com or call BNA Customer Relations at 1-800-372-1033, Mon. - Fri. 8:30 am - 7:00 pm (ET). __________ HIGHLIGHTS __________
+D.C. CIRCUIT OVERTURNS NLRB DECISION ON WORKPLACE CONDUCT POLICIES A California firm's two workplace policies barring abusive and threatening language and restr
+icting solicitation and distribution did not constitute unfair labor practices, the District of Columbia Circuit rules, overturning a National Labor Relations B
+oard decision (""Adtranz ABB Daimler-Benz Transp. N.A. Inc. v. NLRB, ""D.C. Cir., No. 00-1282, 6/26/01). The board held the workplace conduct policies of Adtran
+z ABB Daimler-Benz Transportation N.A. Inc. interfered with employees' exercise of their rights under the National Labor Relations Act. The board ordered that a
+ second election be held to determine whether Adtranz employees in Pittsburg, Calif., wanted to be represented by the Machinists Automotive Trade District Lodge
+ 190 of Northern California. The appeals court finds it lacks jurisdiction to consider Adtranz's appeal of the order for a new election, because it is not a fin
+al order. The court rejects the board's view that the ban on abusive and threatening language was an unfair labor practice regardless of whether it actually chi
+lled employees' exercise of their rights. Judge Sentelle finds the solicitation-distribution rule is legal because it ""only applies to conduct during working t
+ime and in the work place"" and ""applies across the board, so it cannot be said to discriminate against unionization efforts or other protected activity."" . .
+ . Page AA-1,  Text E-1 http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5k3h4_ http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5e3e4_ WORKPLACE PANIC ATTACKS RENDER EMPLO
+YEE UNQUALIFIED UNDER ADA A former customer service worker for a Wisconsin power company fired after having panic attacks at work that likely stemmed from a hea
+d injury was unable to establish that her discharge was illegal under the Americans with Disabilities Act, the Seventh Circuit rules (""Emerson v. Northern Stat
+es Power Co.,  ""7th Cir.,  No. 00-3746,  6/26/01). Loretta M. Emerson failed to show she was a ""qualified individual"" under the act, given that her anxiety a
+ttacks could interfere with her ability to answer customer phone calls about gas or electricity emergencies, Judge Bauer finds, affirming summary judgment to No
+rthern States Power Co. Bauer also finds Emerson posed a direct threat to her employer, because her job ""required prompt, accurate handling of emergencies such
+ as gas leaks and downed power lines that could pose significant danger to the public."" . . . Page A-8 http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5q2p6_ UAN DE
+LEGATES VOTE UNANIMOUSLY TO AFFILIATE WITH AFL-CIO Delegates to the National Labor Assembly of the United American Nurses, the labor arm of the American Nurses
+Association, unanimously vote to affiliate with the AFL-CIO. If all goes as planned, the affiliation of the 100,000-member union will become effective July 1. H
+owever, it appears one more hurdle may need to be cleared before the affiliation, which has been in the works for more than a year, becomes a reality. The ANA H
+ouse of Delegates is scheduled to vote June 30 on a bylaw change that would require any state nurses' association that engages in collective bargaining to be a
+member of UAN within four years. This was a condition of the AFL-CIO granting a charter. It is unclear whether the bylaw change will pass, and if it does not wh
+at happens to the affiliation agreement. . . . Page B-1 http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5j7f6_ NEW YORK CITY PARTLY IMMUNE FROM BIAS LAW, COURT FINDS
+ In a case of first impression, a federal trial cou
+[... output limited to 10000 bytes; 70 interior bytes omitted ...]
+dlr.nsf/id/a0a4j5j9t7_ SAFETY &
+ HEALTH    Official says Labor Department will go forward with    Clinton administration rule changing the way some 1.3    million worksites are required to rec
+ord employee    injuries and illnesses . . . Page A-9    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5r0g7_    OSHA announces July 2 launch of annual mandatory s
+urvey    gathering injury and illness data from more than 80,000    employers to better target high-hazard employers . . .    Page A-1    http://pubs.bna.com/ip
+/BNA/dlr.nsf/id/a0a4j5h0x6_    Study finds consequences of feeling overworked can affect    employees' job performance and lead to poorer health . .    . Page A
+-6    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5n9r1_ SEX DISCRIMINATION    Seventh Circuit affirms grant of summary judgment to    employer of female manager
+ passed over for promotion and    transferred to another facility, finding that she failed    to establish similarly situated male was treated more    favorably
+ . . . Page A-4    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j4g0q8_ SEXUAL HARASSMENT    Federal judge overturns jury's award of $1 million in    punitive dama
+ges against New York City because city did    not explicitly waive sovereign immunity under human    rights ordinance . . . Page A-1    http://pubs.bna.com/ip/B
+NA/dlr.nsf/id/a0a4j4v7g9_ STEEL    Geneva Steel and United Steelworkers reach tentative,    one-year contract covering 1,500 workers at company's    Vineyard, U
+tah, mill . . . Page A-13    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5g8h7_ TRADE    In letter to President Bush, twenty-five House Democrats    denounce dir
+ection House GOP leadership and    administration are taking on trade . . . Page A-7    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5q2j2_ WORKFORCE REDUCTIONS
+  John Deere & Co. announces plans to cut salaried    workforce in United States by 8 percent, or 1,250 jobs .    . . Page A-13    http://pubs.bna.com/ip/BNA/dl
+r.nsf/id/a0a4j5d1v8_ ______________ SPECIAL REPORT ______________ HEALTH CARE EMPLOYEES    Delegates to second annual National Labor Assembly of    United Ameri
+can Nurses, labor arm of American Nurses    Association, vote unanimously to affiliate with AFL-CIO .    . . Page B-1    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a
+0a4j5j7f6_ _________________ CONVENTION REPORT _________________ TEAMSTERS    IBT delegates nominate incumbent President James P. Hoffa    and challenger Tom Le
+edham for union's top office in    noisy but orderly session . . . Page C-1    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5g8z1_ _____________ ECONOMIC NEWS ___
+__________ LAYOFFS    Labor Department's Bureau of Labor Statistics reports    both number of mass layoff events and number of workers    involved were signific
+antly higher during first five    months of this year than during same period last year,    reflecting weakened labor market . . . Page D-1    http://pubs.bna.c
+om/ip/BNA/dlr.nsf/id/a0a4j5j8p4_ UNEMPLOYMENT INSURANCE    Labor Department's Employment and Training Administration    reports new unemployment insurance claim
+s filed with    state agencies fell for third consecutive week, down    16,000 to seasonally adjusted total of 388,000 for week    ended June 23 . . . Page D-6
+   http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5h5h2_ ____ TEXT ____ UNFAIR LABOR PRACTICES    District of Columbia Circuit decision in ""Adtranz ABB    Daimler-
+Benz Transportation N.A. Inc. v. NLRB"" . . . Page    E-1    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5e3e4_ ______________ TABLE OF CASES ______________ Adtr
+anz ABB Daimler-Benz Transp. N.A. Inc. v. NLRB (D.C. Cir.) . . . Page AA-1,  text E-1    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5k3h4_    http://pubs.bna.co
+m/ip/BNA/dlr.nsf/id/a0a4j5e3e4_ Emerson v. Northern States Power Co. (7th Cir.) . . . Page A-8    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j5q2p6_ Hoffman-Domb
+rowski v. Arlington Int'l Racecourse Inc. (7th Cir.) . . . Page A-4    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j4g0q8_ Katt v. New York City (S.D.N.Y.) . . .
+Page A-1    http://pubs.bna.com/ip/BNA/dlr.nsf/id/a0a4j4v7g9_    __________    Daily Labor Report (ISSN 1522-5968) Highlights are    published daily by The Bure
+au of National Affairs, Inc.,    1231 25th St., NW, Washington, DC 20037.    For account information and changes, contact    1-800-372-1033 (M-F, 8:30 am-7:00 p
+m ET)    To request retransmission or to order a copy of the    summarized article, contact 1-800-452-7773 or e-mail    bnaplus@bna.com.    For copyright guidel
+ines, go to    http://www.bna.com/corp/copyright.    Copyright (c) 2001 by The Bureau of National Affairs,    Inc.  Washington, D.C.  20037.  Use of this servic
+e is    subject to the terms and conditions of the license    agreement with BNA.  Unauthorized access or distribution    is prohibited.",0,1
+"""Webb, Jay"" <Jay.Webb@ENRON.com>","""Lambie, Chris"" <Chris.Lambie@ENRON.com>","Fri, 29 Jun 2001 09:37:04 -0500",NGX failover plan.,"
+root@f6e430bea919:/app#

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@6077485e2d24:/app# head -1 /app/test/unlabelled_010.txt
+time,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts
+.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-ref
+erences,LLC-load-misses,
+root@6077485e2d24:/app#

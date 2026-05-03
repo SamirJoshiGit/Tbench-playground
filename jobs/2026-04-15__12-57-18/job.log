@@ -1,0 +1,24 @@
+Installing: tmux, asciinema
+Detected system: {'os': 'debian-based', 'package_manager': 'apt-get', 'update_command': None}
+Installing tools using apt-get: DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['ls -la /var/log/auth.log\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ['ls -la /var/log/\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ['touch /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ['ls -la /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ["find /var/log -name '*auth*' -type f 2>/dev/null\n"] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ["find /var/log -name '*secure*' -o -name '*ssh*' -type f 2>/dev/null\n"] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ['journalctl --no-pager -u ssh 2>/dev/null | head -5\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Sending keys: ['cat /tmp/blocked_ips.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json
+Trajectory dumped to jobs/2026-04-15__12-57-18/ssh-login-analysis__LRVTGmb/agent/trajectory.json

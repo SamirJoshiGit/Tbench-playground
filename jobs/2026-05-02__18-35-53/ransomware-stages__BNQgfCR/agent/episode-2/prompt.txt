@@ -1,0 +1,35 @@
+New Terminal Output:
+
+root@00028073aceb:/app# ls -la train/
+total 28
+drwxr-xr-x 1 root root 4096 May  2 23:36 .
+drwxr-xr-x 1 root root 4096 May  2 23:36 ..
+drwxr-xr-x 2 root root 4096 May  2 23:36 benignware
+drwxr-xr-x 2 root root 4096 May  2 23:36 exec
+drwxr-xr-x 2 root root 4096 May  2 23:36 exfil
+drwxr-xr-x 2 root root 4096 May  2 23:36 recon
+root@00028073aceb:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

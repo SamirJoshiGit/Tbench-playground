@@ -1,0 +1,10 @@
+{
+  "analysis": "Interesting! The recon file shows very different patterns - much higher values for memory operations (46M+ mem-stores vs ~240k in benignware), cache references, and various port operations. The column order is also different. This suggests reconnaissance activities involve much more intensive memory and I/O operations. Let me examine the other classes to see their patterns.",
+  "plan": "I'll examine sample files from exfil and exec classes to understand their performance patterns, then look at file sizes and basic statistics to identify distinguishing features for each class.",
+  "commands": [
+    {
+      "keystrokes": "head -10 train/exfil/$(ls train/exfil/ | head -1)\n",
+      "duration": 0.1
+    }
+  ]
+}

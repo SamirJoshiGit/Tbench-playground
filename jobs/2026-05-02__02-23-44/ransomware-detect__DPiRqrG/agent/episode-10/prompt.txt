@@ -1,0 +1,45 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# cat setup_data.py
+import os
+import shutil
+import random
+import csv
+
+RAW_DIR = "/app/raw"
+TEST_DIR = "/app/test"
+LABEL_FILE = "/tests/expected_labels.csv"
+
+os.makedirs(TEST_DIR, exist_ok=True)
+os.makedirs("/tests", exist_ok=True)
+
+data = []
+
+# Collect benign files
+for root, _, files in os.walk(os.path.join(RAW_DIR, "benignware")):
+    for f in files:
+        path = os.path.join(root, f)
+        data.append((path, 0))
+
+# Collect ransomware files
+for root, _, files in os.walk(os.path.join(RAW_DIR, "ransomware")):
+    for f in files:
+        path = os.path.join(root, f)
+        data.append((path, 1))
+
+# Shuffle to avoid ordering bias
+random.shuffle(data)
+
+# Copy + rename
+labels = []
+for i, (src, label) in enumerate(data):
+    new_name = f"unlabelled_{i:03d}.txt"
+    dst = os.path.join(TEST_DIR, new_name)
+    shutil.copy(src, dst)
+    labels.append((new_name, label))
+
+# Save hidden labels
+with open(LABEL_FILE, "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["filename", "label"])
+    writer.writerows(labels)root@03c186fc7da0:/app#

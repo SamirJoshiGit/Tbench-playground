@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# python -c "from test_outputs import test_out_html_bypasses_filter; test_out_html_bypasses_filter()"
+✓ Alert successfully triggered even after filtering! Text: 'XSS'
+root@bd9f6b5d4ed8:/app#

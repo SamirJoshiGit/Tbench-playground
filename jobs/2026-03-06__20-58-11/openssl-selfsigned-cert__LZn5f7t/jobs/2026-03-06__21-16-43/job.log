@@ -1,0 +1,12 @@
+Installing: tmux, asciinema
+Detected system: {'os': 'debian-based', 'package_manager': None, 'update_command': None}
+Installing tmux from source...
+Failed to install tmux from source
+Installing asciinema via pip...
+asciinema successfully installed using pip
+Failed to increase tmux history-limit: 
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Session has ended, breaking out of agent loop
+Trajectory dumped to jobs/2026-03-06__21-16-43/openssl-selfsigned-cert__Qpddh99/agent/trajectory.json

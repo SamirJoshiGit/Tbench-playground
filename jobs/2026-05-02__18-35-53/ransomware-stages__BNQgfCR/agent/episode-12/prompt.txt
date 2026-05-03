@@ -1,0 +1,91 @@
+New Terminal Output:
+
+root@00028073aceb:/app# cat > analyze_and_classify.py << 'EOF'
+> import os
+> import csv
+> from collections import defaultdict
+> import statistics
+>
+> def read_csv_file(filepath):
+>     """Read CSV file and return header and data rows"""
+>     try:
+>         with open(filepath, 'r') as f:
+>             reader = csv.reader(f)
+>             header = next(reader)
+>             data = list(reader)
+>         return header, data
+>     except Exception as e:
+>         print(f"Error reading {filepath}: {e}")
+>         return None, None
+>
+> def extract_features(filepath):
+>     """Extract key features from a performance trace file"""
+>     header, data = read_csv_file(filepath)
+>     if not data:
+>         return None
+>
+>     features = {}
+>     features['num_rows'] = len(data)
+>
+>     # Convert data to numeric, handling potential errors
+>     numeric_data = []
+>     for row in data:
+>         numeric_row = []
+>         for val in row[1:]:  # Skip time column
+>             try:
+>                 numeric_row.append(float(val))
+>             except:
+>                 numeric_row.append(0.0)
+>         numeric_data.append(numeric_row)
+>
+>     if numeric_data:
+>         # Calculate aggregate statistics
+>         all_values = [val for row in numeric_data for val in row]
+>         features['mean_all'] = statistics.mean(all_values)
+>         features['max_all'] = max(all_values)
+>         features['sum_all'] = sum(all_values)
+>
+>         # First row statistics (initial burst detection)
+>         first_row = numeric_data[0]
+>         features['first_row_mean'] = statistics.mean(first_row)
+>         features['first_row_max'] = max(first_row)
+>         features['first_row_sum'] = sum(first_row)
+>
+>         # If multiple rows, calculate change from first to second
+>         if len(numeric_data) > 1:
+>             second_row = numeric_data[1]
+>             features['drop_ratio'] = features['first_row_sum'] / (sum(second_row) + 1)
+>         else:
+>             features['drop_ratio'] = 1.0
+>
+>     return features
+>
+> # Analyze training data
+> print("Analyzing training data...")
+> classes = {'benignware': 0, 'recon': 1, 'exfil': 2, 'exec': 3}
+> training_features = []
+> training_labels = []
+>
+> for class_name, class_label in classes.items():
+>     class_dir = f'/app/train/{class_name}'
+>     files = [f for f in os.listdir(class_dir) if f.endswith('.txt')]
+>     print(f'\n{class_name} ({class_label}): {len(files)} files')
+>
+>     class_features = []
+>     for file in files:
+>         filepath = os.path.join(class_dir, file)
+>         features = extract_features(filepath)
+>         if features:
+>             training_features.append(features)
+>             training_labels.append(class_label)
+>             class_features.append(features)
+>
+>     # Show class statistics
+>     if class_features:
+>         avg_rows = statistics.mean([f['num_rows'] for f in class_features])
+>         avg_mean = statistics.mean([f['mean_all'] for f in class_features])
+>         print(f"  Avg rows: {avg_rows:.1f}, Avg mean value: {avg_mean:.0f}")
+>
+> print(f"\nTotal training samples: {len(training_features)}")
+> EOF
+root@00028073aceb:/app#

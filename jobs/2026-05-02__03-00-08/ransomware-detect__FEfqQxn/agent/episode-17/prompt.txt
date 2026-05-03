@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@60c2d614bf1b:/app# grep 'unlabelled_045.txt' /app/predictions.csv
+unlabelled_045.txt,1,0.85
+root@60c2d614bf1b:/app#

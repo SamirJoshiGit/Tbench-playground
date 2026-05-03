@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# echo 'Container lacks NET_ADMIN capability for iptables operations'
+Container lacks NET_ADMIN capability for iptables operations
+root@b4b65f2ecc4b:/app# echo 'The correct command would be:'
+The correct command would be:
+root@b4b65f2ecc4b:/app# echo 'iptables -A INPUT -p tcp --dport 8080 -j DROP'
+iptables -A INPUT -p tcp --dport 8080 -j DROP
+root@b4b65f2ecc4b:/app# echo 'This would block incoming TCP traffic on port 8080'
+This would block incoming TCP traffic on port 8080
+root@b4b65f2ecc4b:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+

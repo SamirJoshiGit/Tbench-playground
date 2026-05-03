@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# python3 analyze_traces.py
+unlabelled_000.txt: label=0, score=0.300
+  samples=588, avg_inst=80772896, avg_mem_stores=1117564
+unlabelled_001.txt: label=1, score=0.650
+  samples=2, avg_inst=19329108, avg_mem_stores=26925766
+unlabelled_002.txt: label=1, score=0.800
+  samples=2, avg_inst=60438600, avg_mem_stores=23724568
+unlabelled_003.txt: label=0, score=0.150
+  samples=1006, avg_inst=19006902, avg_mem_stores=2231576
+unlabelled_004.txt: label=0, score=0.150
+  samples=1002, avg_inst=18761955, avg_mem_stores=2660892
+Traceback (most recent call last):
+  File "/app/analyze_traces.py", line 120, in <module>
+    features = analyze_file(filepath)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/analyze_traces.py", line 9, in analyze_file
+    rows = list(reader)
+           ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/csv.py", line 115, in __next__
+    self.fieldnames
+  File "/usr/lib/python3.12/csv.py", line 102, in fieldnames
+    self._fieldnames = next(self.reader)
+                       ^^^^^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@7fa227e228dd:/app#

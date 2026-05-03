@@ -1,0 +1,112 @@
+New Terminal Output:
+
+root@00028073aceb:/app# python3 analyze_and_classify.py
+Analyzing training data...
+
+benignware (0): 51 files
+Error reading /app/train/benignware/benignware_024.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+Error reading /app/train/benignware/benignware_025.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+  Avg rows: 1059.7, Avg mean value: 6814732
+
+recon (1): 6 files
+  Avg rows: 674.2, Avg mean value: 10227458
+
+exfil (2): 67 files
+  Avg rows: 450.9, Avg mean value: 10615310
+
+exec (3): 50 files
+  Avg rows: 170.6, Avg mean value: 44675430
+
+Total training samples: 172
+
+Processing test files...
+Found 77 test files
+unlabelled_000.txt: 750 rows, mean=59305889 -> class 1
+unlabelled_001.txt: 115 rows, mean=7708986 -> class 2
+unlabelled_002.txt: 788 rows, mean=3714777 -> class 0
+unlabelled_003.txt: 1 rows, mean=56126205 -> class 3
+unlabelled_004.txt: 1736 rows, mean=10820046 -> class 0
+unlabelled_005.txt: 709 rows, mean=62984436 -> class 1
+unlabelled_006.txt: 1692 rows, mean=10449111 -> class 0
+unlabelled_007.txt: 1022 rows, mean=4472795 -> class 0
+unlabelled_008.txt: 295 rows, mean=654680 -> class 0
+unlabelled_009.txt: 299 rows, mean=13989860 -> class 2
+unlabelled_010.txt: 2 rows, mean=21136007 -> class 3
+unlabelled_011.txt: 674 rows, mean=4318821 -> class 0
+unlabelled_012.txt: 1029 rows, mean=4313468 -> class 0
+unlabelled_013.txt: 2 rows, mean=25405297 -> class 3
+unlabelled_014.txt: 1027 rows, mean=4319499 -> class 0
+Error reading /app/test/unlabelled_015.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+unlabelled_015.txt: Error reading -> class 0
+unlabelled_016.txt: 2 rows, mean=21004229 -> class 3
+unlabelled_017.txt: 389 rows, mean=11168358 -> class 2
+unlabelled_018.txt: 1 rows, mean=83087311 -> class 3
+unlabelled_019.txt: 54 rows, mean=60844560 -> class 3
+unlabelled_020.txt: 1 rows, mean=53422414 -> class 3
+unlabelled_021.txt: 1682 rows, mean=9603111 -> class 0
+unlabelled_022.txt: 1002 rows, mean=3014631 -> class 0
+unlabelled_023.txt: 2 rows, mean=16633630 -> class 2
+unlabelled_024.txt: 718 rows, mean=62293659 -> class 1
+unlabelled_025.txt: 2 rows, mean=19199849 -> class 2
+unlabelled_026.txt: 691 rows, mean=6358849 -> class 1
+unlabelled_027.txt: 2 rows, mean=10200545 -> class 2
+unlabelled_028.txt: 210 rows, mean=7654582 -> class 2
+unlabelled_029.txt: 558 rows, mean=15932736 -> class 2
+unlabelled_030.txt: 2 rows, mean=3289961 -> class 0
+unlabelled_031.txt: 641 rows, mean=1609704 -> class 0
+unlabelled_032.txt: 64 rows, mean=69469246 -> class 3
+unlabelled_033.txt: 109 rows, mean=14733622 -> class 2
+unlabelled_034.txt: 597 rows, mean=12706898 -> class 2
+unlabelled_035.txt: 670 rows, mean=4186482 -> class 0
+unlabelled_036.txt: 2 rows, mean=14893666 -> class 2
+unlabelled_037.txt: 1730 rows, mean=9452199 -> class 0
+unlabelled_038.txt: 588 rows, mean=12749900 -> class 2
+unlabelled_039.txt: 2 rows, mean=22569856 -> class 3
+unlabelled_040.txt: 1011 rows, mean=2868707 -> class 0
+unlabelled_041.txt: 1 rows, mean=86417866 -> class 3
+unlabelled_042.txt: 952 rows, mean=5935236 -> class 1
+unlabelled_043.txt: 63 rows, mean=71775329 -> class 3
+unlabelled_044.txt: 54 rows, mean=63234402 -> class 3
+unlabelled_045.txt: 2 rows, mean=6998461 -> class 2
+unlabelled_046.txt: 2 rows, mean=16342279 -> class 2
+unlabelled_047.txt: 299 rows, mean=14021965 -> class 2
+unlabelled_048.txt: 166 rows, mean=12825594 -> class 2
+unlabelled_049.txt: 806 rows, mean=5481606 -> class 1
+unlabelled_050.txt: 556 rows, mean=15323295 -> class 2
+unlabelled_051.txt: 166 rows, mean=12832657 -> class 2
+unlabelled_052.txt: 64 rows, mean=71079441 -> class 3
+unlabelled_053.txt: 2 rows, mean=11956687 -> class 2
+unlabelled_054.txt: 299 rows, mean=13994088 -> class 2
+unlabelled_055.txt: 10 rows, mean=3989139 -> class 0
+unlabelled_056.txt: 118 rows, mean=1114834 -> class 0
+unlabelled_057.txt: 166 rows, mean=9056574 -> class 2
+unlabelled_058.txt: 1004 rows, mean=3008351 -> class 0
+unlabelled_059.txt: 2 rows, mean=4442929 -> class 0
+unlabelled_060.txt: 1 rows, mean=77077255 -> class 3
+unlabelled_061.txt: 54 rows, mean=62153686 -> class 3
+unlabelled_062.txt: 1540 rows, mean=12771623 -> class 0
+unlabelled_063.txt: 1 rows, mean=23465224 -> class 3
+unlabelled_064.txt: 1 rows, mean=87474866 -> class 3
+unlabelled_065.txt: 709 rows, mean=62959876 -> class 1
+unlabelled_066.txt: 2 rows, mean=15995805 -> class 2
+unlabelled_067.txt: 688 rows, mean=6337915 -> class 1
+unlabelled_068.txt: 2 rows, mean=16148496 -> class 2
+unlabelled_069.txt: 1 rows, mean=53310203 -> class 3
+Error reading /app/test/unlabelled_070.txt: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+unlabelled_070.txt: Error reading -> class 0
+unlabelled_071.txt: 805 rows, mean=5474786 -> class 1
+unlabelled_072.txt: 792 rows, mean=3634034 -> class 0
+unlabelled_073.txt: 1 rows, mean=52569864 -> class 3
+unlabelled_074.txt: 651 rows, mean=780369 -> class 0
+unlabelled_075.txt: 1540 rows, mean=12780562 -> class 0
+unlabelled_076.txt: 299 rows, mean=14002459 -> class 2
+
+Writing predictions to /app/predictions.csv...
+Done! Wrote 77 predictions.
+
+Prediction summary:
+  Class 0 (benignware): 25 files
+  Class 1 (recon): 9 files
+  Class 2 (exfil): 24 files
+  Class 3 (exec): 19 files
+root@00028073aceb:/app#

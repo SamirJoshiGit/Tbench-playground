@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@97978533895d:/app# cat /tmp/blocked_ips.txt
+192.168.1.25
+root@97978533895d:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

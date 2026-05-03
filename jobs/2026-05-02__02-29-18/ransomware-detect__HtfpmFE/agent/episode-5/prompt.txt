@@ -1,0 +1,60 @@
+New Terminal Output:
+
+root@edf16d5aa623:/app# python3 << 'EOF'
+> import os
+> import csv
+> import glob
+>
+> # Get all test files
+> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+> print(f"Found {len(test_files)} files to analyze")
+>
+> # Analyze first few files to understand patterns
+> for i, filepath in enumerate(test_files[:5]):
+>     print(f"\nAnalyzing {os.path.basename(filepath)}:")
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>         print(f"  Lines: {len(lines)}")
+>         if len(lines) > 1:
+>             # Parse header
+>             header = lines[0].strip().split(',')
+>             print(f"  Columns: {len(header)}")
+>
+>             # Look at data range
+>             data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>             if data_lines:
+>                 print(f"  Time range: {data_lines[0][0]} to {data_lines[-1][0]}")
+>                 print(f"  Duration: {len(data_lines) * 0.1} seconds")
+> EOF
+Found 252 files to analyze
+
+Analyzing unlabelled_000.txt:
+  Lines: 589
+  Columns: 18
+  Time range: 0.1 to 58.8
+  Duration: 58.800000000000004 seconds
+
+Analyzing unlabelled_001.txt:
+  Lines: 3
+  Columns: 18
+  Time range: 0.1 to 0.2
+  Duration: 0.2 seconds
+
+Analyzing unlabelled_002.txt:
+  Lines: 3
+  Columns: 18
+  Time range: 0.1 to 0.2
+  Duration: 0.2 seconds
+
+Analyzing unlabelled_003.txt:
+  Lines: 1007
+  Columns: 18
+  Time range: 0.2 to 100.7
+  Duration: 100.60000000000001 seconds
+
+Analyzing unlabelled_004.txt:
+  Lines: 1003
+  Columns: 18
+  Time range: 0.2 to 100.3
+  Duration: 100.2 seconds
+root@edf16d5aa623:/app#

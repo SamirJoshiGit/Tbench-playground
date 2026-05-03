@@ -1,0 +1,43 @@
+New Terminal Output:
+
+       E%DSDB   @root@e71fc0a32a10:/app# python3 -c "
+> import os
+>
+> # Get all files and their line counts
+> files = []
+> for i in range(251):
+>     filename = f'unlabelled_{i:03d}.txt'
+>     filepath = f'/app/test/{filename}'
+>     try:
+>         with open(filepath, 'r') as f:
+>             lines = len(f.readlines())
+>         files.append((filename, lines))
+>     except:
+>         files.append((filename, 0))
+>
+> # Sort by line count to see distribution
+> files.sort(key=lambda x: x[1])
+> for f in files[:20]:
+>     print(f[0], f[1])
+> "
+unlabelled_012.txt 0
+unlabelled_027.txt 0
+unlabelled_064.txt 0
+unlabelled_101.txt 0
+unlabelled_025.txt 2
+unlabelled_035.txt 2
+unlabelled_039.txt 2
+unlabelled_041.txt 2
+unlabelled_068.txt 2
+unlabelled_095.txt 2
+unlabelled_112.txt 2
+unlabelled_130.txt 2
+unlabelled_143.txt 2
+unlabelled_145.txt 2
+unlabelled_152.txt 2
+unlabelled_156.txt 2
+unlabelled_169.txt 2
+unlabelled_175.txt 2
+unlabelled_178.txt 2
+unlabelled_184.txt 2
+root@e71fc0a32a10:/app#

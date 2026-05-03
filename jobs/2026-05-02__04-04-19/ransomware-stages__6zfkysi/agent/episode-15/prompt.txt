@@ -1,0 +1,44 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# # Complete final verification
+root@aaa43afc2cf4:/app# echo "=== FINAL VERIFICATION ==="
+=== FINAL VERIFICATION ===
+root@aaa43afc2cf4:/app# echo "1. File location and existence:"
+1. File location and existence:
+root@aaa43afc2cf4:/app# ls -la /app/predictions.csv
+-rw-r--r-- 1 root root 5538 May  2 09:06 /app/predictions.csv
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# echo "\n2. File format check:"
+\n2. File format check:
+root@aaa43afc2cf4:/app# head -3 /app/predictions.csv
+filename,label
+unlabelled_000.txt,3
+unlabelled_001.txt,3
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# echo "\n3. Total lines (should be 252: 1 header + 251 predictions):"
+\n3. Total lines (should be 252: 1 header + 251 predictions):
+root@aaa43afc2cf4:/app# wc -l /app/predictions.csv
+252 /app/predictions.csv
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# echo "\n4. Label validation (should only see 0,1,2,3):"
+\n4. Label validation (should only see 0,1,2,3):
+root@aaa43afc2cf4:/app# cut -d',' -f2 /app/predictions.csv | tail -n +2 | sort | uniq -c
+     64 0
+     30 1
+     17 2
+    140 3
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# echo "\n5. File count verification:"
+\n5. File count verification:
+root@aaa43afc2cf4:/app# echo "Test files: $(ls test/*.txt | wc -l)"
+Test files: 251
+root@aaa43afc2cf4:/app# echo "Predictions: $(tail -n +2 /app/predictions.csv | wc -l)"
+Predictions: 251
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# echo "\n6. Check for any formatting issues:"
+\n6. Check for any formatting issues:
+root@aaa43afc2cf4:/app# tail -3 /app/predictions.csv
+unlabelled_248.txt,0
+unlabelled_249.txt,3
+unlabelled_250.txt,3
+root@aaa43afc2cf4:/app#

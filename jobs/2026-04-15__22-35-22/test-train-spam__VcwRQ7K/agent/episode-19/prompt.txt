@@ -1,0 +1,24 @@
+New Terminal Output:
+
+}root@2049cb5f61d6:/app# head -20 /app/run.log
+Email Classification Run Log - Final Version
+
+Method: Highly conservative rule-based spam detection
+Approach: Focus only on strongest spam indicators to maximize precision
+
+Features used:
+- Text fields: subject line and email body content
+- Sender patterns: suspicious domains combined with promotional content
+- Content patterns: foreign characters, very specific spam terms
+
+Strongest spam indicators (high confidence only):
+- Foreign/corrupted character encoding (15 points)
+- Specific pharmaceutical terms with obfuscation (12 points)
+- Explicit adult content phrases (12 points)
+- Specific spam subject patterns (10-12 points)
+- Body wrap weight loss spam (10 points)
+- Suspicious domain + promotional content (8 points)
+- Very long gibberish strings (5 points)
+- Numbers in sender (3 points)
+
+root@2049cb5f61d6:/app#

@@ -1,0 +1,34 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# wc -l test/unlabelled_*.txt | sort -n > /tmp/line_counts.txt && head -30 /tmp/line_counts.txt
+       0 test/unlabelled_012.txt
+       0 test/unlabelled_027.txt
+       0 test/unlabelled_064.txt
+       0 test/unlabelled_101.txt
+       2 test/unlabelled_025.txt
+       2 test/unlabelled_035.txt
+       2 test/unlabelled_039.txt
+       2 test/unlabelled_041.txt
+       2 test/unlabelled_068.txt
+       2 test/unlabelled_095.txt
+       2 test/unlabelled_112.txt
+       2 test/unlabelled_130.txt
+       2 test/unlabelled_143.txt
+       2 test/unlabelled_145.txt
+       2 test/unlabelled_152.txt
+       2 test/unlabelled_156.txt
+       2 test/unlabelled_169.txt
+       2 test/unlabelled_175.txt
+       2 test/unlabelled_178.txt
+       2 test/unlabelled_184.txt
+       2 test/unlabelled_198.txt
+       2 test/unlabelled_211.txt
+       2 test/unlabelled_212.txt
+       2 test/unlabelled_214.txt
+       2 test/unlabelled_215.txt
+       2 test/unlabelled_227.txt
+       2 test/unlabelled_228.txt
+       2 test/unlabelled_240.txt
+       2 test/unlabelled_241.txt
+       2 test/unlabelled_249.txt
+root@e71fc0a32a10:/app#

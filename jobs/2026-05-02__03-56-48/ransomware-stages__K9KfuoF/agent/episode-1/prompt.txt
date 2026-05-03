@@ -1,0 +1,41 @@
+New Terminal Output:
+root@e71fc0a32a10:/app# ls -la
+total 28
+drwxr-xr-x 1 root root  4096 May  2 08:57 .
+drwxr-xr-x 1 root root  4096 May  2 08:57 ..
+-rw-r--r-- 1 root root  1522 May  2 08:55 setup_data.py
+drwxr-xr-x 1 root root 12288 May  2 08:57 test
+root@e71fc0a32a10:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

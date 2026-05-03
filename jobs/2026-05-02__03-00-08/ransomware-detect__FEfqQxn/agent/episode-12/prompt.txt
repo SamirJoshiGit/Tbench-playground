@@ -1,0 +1,54 @@
+New Terminal Output:
+
+root@60c2d614bf1b:/app# for file in /app/test/unlabelled_*.txt; do
+>   filename=$(basename "$file")
+>   lines=$(wc -l < "$file")
+>
+>   # Get peak instruction count (skip header, find max in instructions column)
+>   if [ $lines -eq 2 ]; then
+>     # Single data point file
+>     peak_instructions=$(tail -1 "$file" | cut -d',' -f6 | head -1)
+>   elif [ $lines -eq 3 ]; then
+>     # Two data point file
+>     peak_instructions=$(tail -2 "$file" | cut -d',' -f6 | sort -nr | head -1)
+>   else
+>     # Multi data point file - find max instructions
+>     peak_instructions=$(tail -n +2 "$file" | cut -d',' -f6 | sort -nr | head -1)
+>   fi
+>
+>   # Handle empty or non-numeric values
+>   if [ -z "$peak_instructions" ] || ! [[ "$peak_instructions" =~ ^[0-9]+$ ]]; then
+>     peak_instructions=0
+>   fi
+>
+>   # Classification logic
+>   if [ $lines -le 5 ] && [ $peak_instructions -gt 50000000 ]; then
+>     # Short duration with high intensity - likely ransomware
+>     label=1
+>     score=0.85
+>   elif [ $lines -le 5 ] && [ $peak_instructions -gt 10000000 ]; then
+>     # Short duration with moderate-high intensity - likely ransomware
+>     label=1
+>     score=0.75
+>   elif [ $lines -gt 100 ] && [ $peak_instructions -lt 200000 ]; then
+>     # Long duration with low intensity - likely benignware
+>     label=0
+>     score=0.15
+>   elif [ $lines -gt 50 ] && [ $peak_instructions -lt 500000 ]; then
+>     # Medium-long duration with moderate intensity - likely benignware
+>     label=0
+>     score=0.25
+>   else
+>     # Default case - use duration as primary indicator
+>     if [ $lines -le 10 ]; then
+>       label=1
+>       score=0.65
+>     else
+>       label=0
+>       score=0.35
+>     fi
+>   fi
+>
+>   echo "$filename,$label,$score" >> /app/predictions.csv
+> done
+root@60c2d614bf1b:/app#

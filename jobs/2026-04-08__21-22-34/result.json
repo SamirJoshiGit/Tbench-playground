@@ -1,0 +1,27 @@
+{
+    "id": "e602b4e3-82d1-48e4-80f1-12097896b169",
+    "started_at": "2026-04-08T21:22:34.708845",
+    "finished_at": "2026-04-08T21:23:09.992964",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 1,
+        "evals": {
+            "terminus-2__claude-sonnet-4-20250514__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "AuthenticationError": [
+                        "firewall-block__ejX6DbH"
+                    ]
+                }
+            }
+        }
+    }
+}

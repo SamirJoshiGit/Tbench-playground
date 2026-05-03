@@ -1,0 +1,169 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# cat > final_classify.py << 'EOF'
+> import os
+> import csv
+>
+i> def parse_file(filepath):
+>     """Parse a performance counter file and extract key statistics"""
+>     try:
+>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+>             lines = f.readlines()
+>     except Exception as e:
+ons to CSV
+with open('/app/predictions.csv',>         return None
+>
+>     if len(lines) < 2:
+>         return None
+r(csvfile)
+    w>
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_lines:
+>         return None
+/app/predictions.csv")
+p>
+>     # Extract key metrics
+>     stats = {
+>         'file_size': os.path.getsize(filepath),
+>         'num_samples': len(data_lines),
+>         'max_mem_stores': 0,
+>         'max_cache_refs': 0,
+>         'max_instructions': 0,
+>         'max_port_ops': 0
+u>     }
+ts[0]>
+>     mem_stores_idx = -1
+>     cache_refs_idx = -1
+>     instructions_idx = -1
+>
+>     # Find column indices
+>     for i, col in enumerate(header):
+>         if 'mem-stores' in col:
+>             mem_stores_idx = i
+>         elif 'cache-references' in col:
+>             cache_refs_idx = i
+>         elif 'instructions' in col:
+>             instructions_idx = i
+>
+>     for row in data_lines:
+>         try:
+>             if mem_stores_idx >= 0 and mem_stores_idx < len(row):
+>                 val = int(row[mem_stores_idx])
+>                 stats['max_mem_stores'] = max(stats['max_mem_stores'], val)
+>
+>             if cache_refs_idx >= 0 and cache_refs_idx < len(row):
+>                 val = int(row[cache_refs_idx])
+>                 stats['max_cache_refs'] = max(stats['max_cache_refs'], val)
+>
+>             if instructions_idx >= 0 and instructions_idx < len(row):
+>                 val = int(row[instructions_idx])
+>                 stats['max_instructions'] = max(stats['max_instructions'], val)
+>
+>             # Sum port operations
+>             port_sum = 0
+>             for i, col in enumerate(header):
+>                 if 'uops_executed_port.port_' in col and i < len(row):
+>                     try:
+>                         port_sum += int(row[i])
+>                     except:
+>                         pass
+>             stats['max_port_ops'] = max(stats['max_port_ops'], port_sum)
+>
+>         except:
+>             continue
+>
+>     return stats
+>
+> def classify_file(stats):
+>     """Simple classification focusing on most reliable features"""
+>     if stats is None:
+>         return 0
+>
+>     mem_stores = stats['max_mem_stores']
+>     cache_refs = stats['max_cache_refs']
+>     instructions = stats['max_instructions']
+>     port_ops = stats['max_port_ops']
+>     file_size = stats['file_size']
+>
+>     # Very small files are benignware
+>     if file_size < 1000:
+>         return 0
+>
+>     # Simple decision tree based on most reliable patterns
+>
+>     # 1. Check for RECON (highest mem_stores)
+>     if mem_stores > 70000000:  # Above recon average
+>         return 1
+>
+>     # 2. Check for EXEC (highest port_ops)
+>     if port_ops > 550000000:  # Above exec average
+>         return 3
+>
+>     # 3. Check for high cache_refs (could be exec)
+>     if cache_refs > 6000000:  # Well above exec average
+>         return 3
+>
+>     # 4. Medium-high mem_stores could be recon or exfil
+>     if mem_stores > 55000000:
+>         if instructions > 550000000:  # High instructions = recon
+>             return 1
+>         else:
+>             return 2  # exfil
+>
+>     # 5. Medium mem_stores range
+>     if mem_stores > 45000000:
+>         if port_ops > 400000000:  # Higher port ops = exec
+>             return 3
+>         else:
+>             return 2  # exfil
+>
+>     # 6. Lower mem_stores but still significant activity
+>     if mem_stores > 30000000:
+>         if cache_refs > 3000000:  # Higher cache = exec
+>             return 3
+>         elif instructions > 400000000:  # High instructions = exec or exfil
+>             return 2
+>         else:
+>             return 2  # exfil
+>
+>     # 7. Low activity = benignware
+>     return 0
+>
+> # Generate predictions for test data
+> print("Generating predictions for test data...")
+> predictions = []
+>
+> test_dir = '/app/test'
+> test_files = sorted([f for f in os.listdir(test_dir) if f.endswith('.txt')])
+>
+> for filename in test_files:
+>     filepath = os.path.join(test_dir, filename)
+>     stats = parse_file(filepath)
+>     prediction = classify_file(stats)
+>     predictions.append((filename, prediction))
+>     print(f"{filename}: {prediction}")
+>
+> # Write predictions to CSV
+> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>     writer = csv.writer(csvfile)
+>     writer.writerow(['filename', 'label'])
+>     for filename, label in predictions:
+>         writer.writerow([filename, label])
+>
+> print(f"\nPredictions written to /app/predictions.csv")
+> print(f"Total predictions: {len(predictions)}")
+>
+> # Show distribution of predictions
+> label_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+> for _, label in predictions:
+>     label_counts[label] += 1
+>
+> print("\nPrediction distribution:")
+> print(f"Benignware (0): {label_counts[0]}")
+> print(f"Recon (1): {label_counts[1]}")
+> print(f"Exfil (2): {label_counts[2]}")
+> print(f"Exec (3): {label_counts[3]}")
+> EOF
+root@39aa3758a67a:/app#

@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# python3 memory_efficient_classifier.py
+Loading datasets with memory efficiency...
+Unlabelled data shape: (10000, 6)
+Labelled data shape: (9972, 7)
+After cleaning: (9814, 7)
+Label distribution: {1.0: 5700, 0.0: 4114}
+Using 9814 rows
+Creating features...
+Feature matrix shape: (9814, 1000)
+Training model...
+Extended predictions to 59015 rows
+Saved predictions.csv
+Training F1 Score: 0.9826
+Saved results.json
+Saved run.log
+Classification complete!
+root@f6e430bea919:/app#

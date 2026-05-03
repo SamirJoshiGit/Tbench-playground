@@ -1,0 +1,156 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# cat > classify_v3.py << 'EOF'
+> import os
+>
+> def parse_file(filepath):
+>     """Parse a performance counter file and extract key statistics"""
+>     try:
+>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+exfi>             lines = f.readlines()
+2), ('exec', 3)]:
+    correct >     except Exception as e:
+>         return None
+>
+{clas>     if len(lines) < 2:
+>         return None
+>
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_lines:
+>         return None
+>
+>     # Extract key metrics
+>     stats = {
+on == class_la>         'file_size': os.path.getsize(filepath),
+>         'num_samples': len(data_lines),
+            total +>         'max_mem_stores': 0,
+= 1
+            total_files +>         'max_cache_refs': 0,
+y = corre>         'max_instructions': 0,
+>         'max_port_ops': 0
+{class_name}: >     }
+>
+t}/{>     mem_stores_idx = -1
+total} = {accuracy:.2f}">     cache_refs_idx = -1
+>     instructions_idx = -1
+>
+>     # Find column indices
+>     for i, col in enumerate(header):
+>         if 'mem-stores' in col:
+>             mem_stores_idx = i
+>         elif 'cache-references' in col:
+>             cache_refs_idx = i
+>         elif 'instructions' in col:
+>             instructions_idx = i
+>
+>     for row in data_lines:
+>         try:
+>             if mem_stores_idx >= 0 and mem_stores_idx < len(row):
+>                 val = int(row[mem_stores_idx])
+>                 stats['max_mem_stores'] = max(stats['max_mem_stores'], val)
+>
+>             if cache_refs_idx >= 0 and cache_refs_idx < len(row):
+>                 val = int(row[cache_refs_idx])
+>                 stats['max_cache_refs'] = max(stats['max_cache_refs'], val)
+>
+>             if instructions_idx >= 0 and instructions_idx < len(row):
+>                 val = int(row[instructions_idx])
+>                 stats['max_instructions'] = max(stats['max_instructions'], val)
+>
+>             # Sum port operations
+>             port_sum = 0
+>             for i, col in enumerate(header):
+>                 if 'uops_executed_port.port_' in col and i < len(row):
+>                     try:
+>                         port_sum += int(row[i])
+>                     except:
+>                         pass
+>             stats['max_port_ops'] = max(stats['max_port_ops'], port_sum)
+>
+>         except:
+>             continue
+>
+>     return stats
+>
+> def classify_file(stats):
+>     """Classify using refined logic based on training data patterns"""
+>     if stats is None:
+>         return 0
+>
+>     mem_stores = stats['max_mem_stores']
+>     cache_refs = stats['max_cache_refs']
+>     instructions = stats['max_instructions']
+>     port_ops = stats['max_port_ops']
+>     file_size = stats['file_size']
+>
+>     # Very small files are likely benignware
+>     if file_size < 1000:
+>         return 0
+>
+>     # Primary classification based on mem_stores ranges
+>     # RECON: 22M-93M (avg 70M) - highest mem_stores
+>     if mem_stores >= 65000000:  # Clear recon territory
+>         return 1
+>
+>     # BENIGNWARE: 0-249M (avg 28M) - but most are much lower
+>     # Use a combination of low mem_stores AND other low metrics
+>     if mem_stores < 40000000 and cache_refs < 3000000 and port_ops < 300000000:
+>         return 0
+>
+>     # For the overlapping middle range (40M-65M mem_stores), use secondary features
+>     # EXEC: Higher port_ops (avg 572M) and higher cache_refs (avg 5M)
+>     if port_ops > 450000000:  # Very high port ops = exec
+>         return 3
+>
+>     # EXEC also has highest cache_refs on average
+>     if cache_refs > 4500000:  # High cache refs = exec
+>         return 3
+>
+>     # EXFIL: Moderate mem_stores (45-60M range) with moderate other metrics
+>     if mem_stores >= 40000000 and mem_stores < 65000000:
+>         if cache_refs < 4000000 and port_ops < 450000000:
+>             return 2  # exfil
+>
+>     # Additional logic for edge cases
+>     if instructions > 600000000:  # Very high instructions suggest recon
+>         return 1
+>     elif instructions > 400000000 and port_ops > 350000000:  # High both = exec
+>         return 3
+>     elif instructions > 300000000:  # Moderate-high = exfil
+>         return 2
+>
+>     # Final fallback
+>     if mem_stores > 50000000:
+>         return 2  # Likely exfil
+>     else:
+>         return 0  # Likely benignware
+>
+> # Test on training data
+> print("Testing refined classification on training data...")
+> total_correct = 0
+> total_files = 0
+>
+> for class_name, class_label in [('benignware', 0), ('recon', 1), ('exfil', 2), ('exec', 3)]:
+>     correct = 0
+>     total = 0
+>     class_dir = f'/app/train/{class_name}'
+>     for filename in os.listdir(class_dir):
+>         if filename.endswith('.txt'):
+>             filepath = os.path.join(class_dir, filename)
+>             stats = parse_file(filepath)
+>             prediction = classify_file(stats)
+>             if prediction == class_label:
+>                 correct += 1
+>                 total_correct += 1
+>             total += 1
+>             total_files += 1
+>
+>     accuracy = correct / total if total > 0 else 0
+>     print(f"{class_name}: {correct}/{total} = {accuracy:.2f}")
+>
+> overall_accuracy = total_correct / total_files if total_files > 0 else 0
+> print(f"\nOverall accuracy: {total_correct}/{total_files} = {overall_accuracy:.2f}")
+> EOF
+root@39aa3758a67a:/app#

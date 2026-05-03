@@ -1,0 +1,45 @@
+Installing: tmux, asciinema
+Detected system: {'os': 'debian-based', 'package_manager': 'apt-get', 'update_command': None}
+Installing tools using apt-get: DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Parser warnings: - Extra text detected before JSON object
+Sending keys: ['ls -la /app/test/\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['head -20 /app/test/unlabelled_001.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['wc -l /app/test/unlabelled_001.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['head -10 /app/test/unlabelled_010.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['wc -l /app/test/unlabelled_010.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['tail -5 /app/test/unlabelled_010.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['wc -l /app/test/unlabelled_020.txt && head -5 /app/test/unlabelled_020.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['cat /app/test/unlabelled_008.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['cat /app/test/unlabelled_045.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['head -5 /app/test/unlabelled_100.txt && wc -l /app/test/unlabelled_100.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ["echo 'filename,label,score' > /app/predictions.csv\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['for file in /app/test/unlabelled_*.txt; do\n  filename=$(basename "$file")\n  lines=$(wc -l < "$file")\n  \n  # Get peak instruction count (skip header, find max in instructions column)\n  if [ $lines -eq 2 ]; then\n    # Single data point file\n    peak_instructions=$(tail -1 "$file" | cut -d\',\' -f6 | head -1)\n  elif [ $lines -eq 3 ]; then\n    # Two data point file\n    peak_instructions=$(tail -2 "$file" | cut -d\',\' -f6 | sort -nr | head -1)\n  else\n    # Multi data point file - find max instructions\n    peak_instructions=$(tail -n +2 "$file" | cut -d\',\' -f6 | sort -nr | head -1)\n  fi\n  \n  # Handle empty or non-numeric values\n  if [ -z "$peak_instructions" ] || ! [[ "$peak_instructions" =~ ^[0-9]+$ ]]; then\n    peak_instructions=0\n  fi\n  \n  # Classification logic\n  if [ $lines -le 5 ] && [ $peak_instructions -gt 50000000 ]; then\n    # Short duration with high intensity - likely ransomware\n    label=1\n    score=0.85\n  elif [ $lines -le 5 ] && [ $peak_instructions -gt 10000000 ]; then\n    # Short duration with moderate-high intensity - likely ransomware\n    label=1\n    score=0.75\n  elif [ $lines -gt 100 ] && [ $peak_instructions -lt 200000 ]; then\n    # Long duration with low intensity - likely benignware\n    label=0\n    score=0.15\n  elif [ $lines -gt 50 ] && [ $peak_instructions -lt 500000 ]; then\n    # Medium-long duration with moderate intensity - likely benignware\n    label=0\n    score=0.25\n  else\n    # Default case - use duration as primary indicator\n    if [ $lines -le 10 ]; then\n      label=1\n      score=0.65\n    else\n      label=0\n      score=0.35\n    fi\n  fi\n  \n  echo "$filename,$label,$score" >> /app/predictions.csv\ndone\n'] min_timeout_sec: 5.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['wc -l /app/predictions.csv\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['head -10 /app/predictions.csv\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ['tail -10 /app/predictions.csv\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ["grep ',1,' /app/predictions.csv | wc -l\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ["grep 'unlabelled_045.txt' /app/predictions.csv\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Sending keys: ["echo 'Classification complete. Final verification:' && wc -l /app/predictions.csv && echo 'Sample predictions:' && head -5 /app/predictions.csv && echo 'Ransomware classifications:' && grep ',1,' /app/predictions.csv | wc -l && echo 'Benignware classifications:' && grep ',0,' /app/predictions.csv | wc -l\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-00-08/ransomware-detect__FEfqQxn/agent/trajectory.json

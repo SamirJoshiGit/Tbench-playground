@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# echo 'Task cannot be completed: Container environment lacks NET_ADMIN capability for iptables modifications'
+Task cannot be completed: Container environment lacks NET_ADMIN capability for iptables modifications
+root@b4b65f2ecc4b:/app#

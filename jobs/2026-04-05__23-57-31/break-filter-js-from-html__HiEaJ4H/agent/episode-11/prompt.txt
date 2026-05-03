@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# ls -la /tests/
+ls: cannot access '/tests/': No such file or directory
+root@bd9f6b5d4ed8:/app#

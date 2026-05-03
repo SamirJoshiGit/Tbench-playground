@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# grep ',0,' /app/predictions.csv | head -10
+unlabelled_001.txt,0,0.1
+unlabelled_009.txt,0,0.35
+unlabelled_018.txt,0,0.45000000000000007
+unlabelled_024.txt,0,0.1
+unlabelled_026.txt,0,0.25
+unlabelled_028.txt,0,0.25
+unlabelled_038.txt,0,0.1
+unlabelled_046.txt,0,0.1
+unlabelled_048.txt,0,0.15
+unlabelled_050.txt,0,0.1
+root@03c186fc7da0:/app#

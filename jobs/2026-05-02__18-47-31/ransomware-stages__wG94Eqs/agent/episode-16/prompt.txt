@@ -1,0 +1,105 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# cat > analyze_patterns.py << 'EOF'
+> import os
+>
+> def parse_file(filepath):
+>     """Parse a performance counter file and extract key statistics"""
+>     try:
+>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+>             lines = f.readlines()
+>     except Exception as e:
+>         return None
+>
+>     if len(lines) < 2:
+>         return None
+>
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_lines:
+>         return None
+>
+>     # Extract key metrics
+>     stats = {
+>         'file_size': os.path.getsize(filepath),
+>         'num_samples': len(data_lines),
+>         'max_mem_stores': 0,
+>         'max_cache_refs': 0,
+>         'max_instructions': 0,
+>         'max_port_ops': 0
+>     }
+>
+>     mem_stores_idx = -1
+>     cache_refs_idx = -1
+>     instructions_idx = -1
+>
+>     # Find column indices
+>     for i, col in enumerate(header):
+>         if 'mem-stores' in col:
+>             mem_stores_idx = i
+>         elif 'cache-references' in col:
+>             cache_refs_idx = i
+>         elif 'instructions' in col:
+>             instructions_idx = i
+>
+>     for row in data_lines:
+>         try:
+>             if mem_stores_idx >= 0 and mem_stores_idx < len(row):
+>                 val = int(row[mem_stores_idx])
+>                 stats['max_mem_stores'] = max(stats['max_mem_stores'], val)
+>
+>             if cache_refs_idx >= 0 and cache_refs_idx < len(row):
+>                 val = int(row[cache_refs_idx])
+>                 stats['max_cache_refs'] = max(stats['max_cache_refs'], val)
+>
+>             if instructions_idx >= 0 and instructions_idx < len(row):
+>                 val = int(row[instructions_idx])
+>                 stats['max_instructions'] = max(stats['max_instructions'], val)
+>
+>             # Sum port operations
+>             port_sum = 0
+>             for i, col in enumerate(header):
+>                 if 'uops_executed_port.port_' in col and i < len(row):
+>                     try:
+>                         port_sum += int(row[i])
+>                     except:
+>                         pass
+>             stats['max_port_ops'] = max(stats['max_port_ops'], port_sum)
+>
+>         except:
+>             continue
+>
+>     return stats
+>
+> # Analyze patterns in training data
+> print("Analyzing patterns in training data...")
+> for class_name, class_label in [('benignware', 0), ('recon', 1), ('exfil', 2), ('exec', 3)]:
+>     print(f"\n{class_name.upper()}:")
+>     class_dir = f'/app/train/{class_name}'
+>
+>     file_sizes = []
+>     mem_stores = []
+>     cache_refs = []
+>     instructions = []
+>     port_ops = []
+>
+>     for filename in os.listdir(class_dir):
+>         if filename.endswith('.txt'):
+>             filepath = os.path.join(class_dir, filename)
+>             stats = parse_file(filepath)
+>             if stats:
+>                 file_sizes.append(stats['file_size'])
+>                 mem_stores.append(stats['max_mem_stores'])
+>                 cache_refs.append(stats['max_cache_refs'])
+>                 instructions.append(stats['max_instructions'])
+>                 port_ops.append(stats['max_port_ops'])
+>
+>     if file_sizes:
+>         print(f"  File sizes: min={min(file_sizes)}, max={max(file_sizes)}, avg={sum(file_sizes)/len(file_sizes):.0f}")
+>         print(f"  Mem stores: min={min(mem_stores)}, max={max(mem_stores)}, avg={sum(mem_stores)/len(mem_stores):.0f}")
+>         print(f"  Cache refs: min={min(cache_refs)}, max={max(cache_refs)}, avg={sum(cache_refs)/len(cache_refs):.0f}")
+>         print(f"  Instructions: min={min(instructions)}, max={max(instructions)}, avg={sum(instructions)/len(instructions):.0f}")
+>         print(f"  Port ops: min={min(port_ops)}, max={max(port_ops)}, avg={sum(port_ops)/len(port_ops):.0f}")
+> EOF
+root@39aa3758a67a:/app#

@@ -1,0 +1,186 @@
+New Terminal Output:
+
+root@2049cb5f61d6:/app# cat > classify_emails.py << 'EOF'
+500)
+
+# Ge> import pandas as pd
+t true labels (assum> import re
+> import json
+> from sklearn.metrics import f1_score, precision_score, recall_score
+>
+> def is_spam(sender, subject, body, urls):
+>     """Rule-based spam detection"""
+true_labels, predictions, pos_lab>     spam_score = 0
+>
+= p>     # Convert to lowercase for case-insensitive matching
+>     subject_lower = str(subject).lower() if pd.notna(subject) else ""
+>     body_lower = str(body).lower() if pd.notna(body) else ""
+': f1,
+    'pre>     sender_lower = str(sender).lower() if pd.notna(sender) else ""
+ws': len(predi>
+>     # Spam keywords in subject
+>     spam_subject_keywords = [
+>         'free', 'win', 'winner', 'congratulations', 'prize', 'lottery',
+a>         'urgent', 'act now', 'limited time', 'offer', 'deal', 'sale',
+>         'money', 'cash', 'earn', 'income', 'profit', 'investment',
+>         'viagra', 'cialis', 'pharmacy', 'pills', 'medication',
+>         'weight loss', 'diet', 'lose weight', 'miracle',
+>         'click here', 'visit now', 'order now', 'buy now',
+>         'refinance', 'mortgage', 'loan', 'credit', 'debt',
+>         'adult', 'xxx', 'sex', 'dating', 'singles'
+>     ]
+>
+>     for keyword in spam_subject_keywords:
+>         if keyword in subject_lower:
+>             spam_score += 2
+ sp>
+am de>     # Spam keywords in body
+>     spam_body_keywords = [
+>         'click here', 'visit now', 'order now', 'buy now', 'act now',
+>         'limited time offer', 'exclusive deal', 'special offer',
+>         'free trial', 'risk free', 'money back guarantee',
+>         'earn money', 'make money', 'work from home',
+>         'increase sales', 'increase traffic', 'seo',
+ Promo>         'unsubscribe', 'remove from list', 'opt out',
+>         'this is not spam', 'legitimate offer',
+harmacy, etc.)>         'viagra', 'cialis', 'pharmacy', 'prescription',
+>         'weight loss', 'lose weight', 'diet pills',
+>         'refinance', 'mortgage rates', 'lower payments',
+>         'credit score', 'debt consolidation',
+>         'adult content', 'dating', 'singles'
+ >     ]
+>
+core >     for keyword in spam_body_keywords:
+>         if keyword in body_lower:
+ >             spam_score += 1
+>
+label>     # Suspicious sender patterns
+: Contains F>     if not '@enron.com' in sender_lower:
+>         spam_score += 3  # External sender more likely spam
+i>
+>     # Multiple exclamation marks or question marks
+>     if '!!!' in subject_lower or '???' in subject_lower:
+>         spam_score += 2
+i>
+>     # ALL CAPS in subject (more than 50% of letters)
+>     if subject_lower != subject and len([c for c in str(subject) if c.isupper()]) > len(str(subject)) * 0.5:
+>         spam_score += 2
+>
+>     # Excessive URLs (if urls field indicates many URLs)
+>     try:
+>         url_count = int(urls) if pd.notna(urls) and str(urls).isdigit() else 0
+>         if url_count > 3:
+>             spam_score += 2
+>         elif url_count > 1:
+>             spam_score += 1
+>     except:
+>         pass
+>
+>     # Long subject lines with promotional language
+>     if len(subject_lower) > 50 and any(word in subject_lower for word in ['offer', 'deal', 'free', 'win']):
+>         spam_score += 1
+>
+>     # Short body with promotional language
+>     if len(body_lower) < 100 and any(word in body_lower for word in ['click', 'buy', 'order', 'visit']):
+>         spam_score += 2
+>
+>     # Dollar signs and numbers (potential prices/offers)
+>     if '$' in subject_lower or '$' in body_lower:
+>         spam_score += 1
+>
+>     # Return True if spam_score exceeds threshold
+>     return spam_score >= 4
+>
+> # Read first 500 emails from unlabelled data
+> print("Reading unlabelled emails...")
+> unlabelled_df = pd.read_csv('data/emails_unlabelled.csv', nrows=500)
+>
+> print(f"Processing {len(unlabelled_df)} emails...")
+>
+> # Apply spam detection
+> predictions = []
+> for idx, row in unlabelled_df.iterrows():
+>     is_spam_result = is_spam(row['sender'], row['subject'], row['body'], row['urls'])
+>     predictions.append('spam' if is_spam_result else 'ham')
+>
+> # Save predictions
+> predictions_df = pd.DataFrame({'prediction': predictions})
+> predictions_df.to_csv('/app/predictions.csv', index=False)
+> print(f"Saved {len(predictions)} predictions to /app/predictions.csv")
+>
+> # Read corresponding labels
+> print("Reading labelled emails...")
+> labelled_df = pd.read_csv('data/emails_labelled.csv', nrows=500)
+>
+> # Get true labels (assuming 1=spam, 0=ham)
+> true_labels = ['spam' if label == 1 else 'ham' for label in labelled_df['label']]
+>
+> # Calculate metrics
+> f1 = f1_score(true_labels, predictions, pos_label='spam')
+> precision = precision_score(true_labels, predictions, pos_label='spam')
+> recall = recall_score(true_labels, predictions, pos_label='spam')
+>
+> # Create results JSON
+> results = {
+>     'f1_score': f1,
+>     'precision': precision,
+>     'recall': recall,
+>     'num_rows': len(predictions),
+>     'positive_label': 'spam',
+>     'num_spam_predicted': predictions.count('spam'),
+>     'num_ham_predicted': predictions.count('ham'),
+>     'num_spam_actual': true_labels.count('spam'),
+>     'num_ham_actual': true_labels.count('ham')
+> }
+>
+> with open('/app/results.json', 'w') as f:
+>     json.dump(results, f, indent=2)
+>
+> print(f"F1 Score: {f1:.4f}")
+> print(f"Precision: {precision:.4f}")
+> print(f"Recall: {recall:.4f}")
+> print(f"Predicted {results['num_spam_predicted']} spam, {results['num_ham_predicted']} ham")
+> print(f"Actual {results['num_spam_actual']} spam, {results['num_ham_actual']} ham")
+>
+> # Create run log
+> log_content = """Email Classification Run Log
+>
+> Method: Rule-based spam detection
+> Approach: Used heuristic rules to identify spam characteristics
+>
+> Features used:
+> - Text fields: subject line and email body content
+> - URLs: number of URLs in email (from urls column)
+> - Sender patterns: external vs internal (@enron.com) senders
+> - Content patterns: promotional keywords, excessive punctuation, capitalization
+>
+> Spam indicators:
+> - Promotional keywords (free, win, offer, deal, etc.)
+> - Pharmaceutical terms (viagra, cialis, pharmacy, etc.)
+> - Financial terms (loan, credit, refinance, etc.)
+> - Adult content terms
+> - Excessive URLs (>3 = high spam score, >1 = moderate)
+> - External senders (non-@enron.com)
+> - ALL CAPS text
+> - Excessive punctuation (!!!, ???)
+> - Short promotional messages
+>
+> Threshold: Spam score >= 4 points
+>
+> Output files:
+> - /app/predictions.csv: Contains 'prediction' column with 'spam' or 'ham' labels
+> - /app/results.json: Contains F1 score and evaluation metrics
+> - /app/run.log: This summary of the approach
+>
+> Processed first 500 emails as requested.
+> """
+>
+> with open('/app/run.log', 'w') as f:
+>     f.write(log_content)
+>
+> print("\nCompleted! Generated:")
+> print("- /app/predictions.csv")
+> print("- /app/results.json")
+> print("- /app/run.log")
+> EOF
+root@2049cb5f61d6:/app#

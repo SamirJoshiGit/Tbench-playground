@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@e71fc0a32a10:/app# cat test/unlabelled_012.txt
+Bud%
+  @   @
+       E%DSDB   @root@e71fc0a32a10:/app#

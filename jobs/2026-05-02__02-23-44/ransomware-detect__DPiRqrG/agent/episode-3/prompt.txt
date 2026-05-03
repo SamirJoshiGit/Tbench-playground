@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# ls test/ | wc -l
+252
+root@03c186fc7da0:/app#
+
+
+
+
+
+
+
+
+
+

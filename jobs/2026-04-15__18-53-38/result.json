@@ -1,0 +1,29 @@
+{
+    "id": "8e4a161b-1e64-494a-8006-a960bd84a115",
+    "started_at": "2026-04-15T18:53:38.738852",
+    "finished_at": "2026-04-15T18:55:23.445950",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "evals": {
+            "terminus-2__claude-sonnet-4-20250514__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "ssh-login-analysis__CfCroKm"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        }
+    }
+}

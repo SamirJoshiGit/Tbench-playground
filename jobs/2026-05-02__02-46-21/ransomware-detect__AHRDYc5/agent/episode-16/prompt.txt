@@ -1,0 +1,13 @@
+Current terminal state:
+New Terminal Output:
+
+root@7fa227e228dd:/app# tail -5 /app/predictions.csv
+unlabelled_247.txt,0,0.15
+unlabelled_248.txt,0,0.3
+unlabelled_249.txt,0,0.44999999999999996
+unlabelled_250.txt,0,0.3
+unlabelled_251.txt,0,0.3
+root@7fa227e228dd:/app#
+
+
+Are you sure you want to mark the task as complete? This will trigger your solution to be graded and you won't be able to make any further corrections. If so, include "task_complete": true in your JSON response again.

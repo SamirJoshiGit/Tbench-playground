@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# echo 'ERROR: Cannot complete task - container lacks required privileges to modify iptables'
+ERROR: Cannot complete task - container lacks required privileges to modify iptables
+root@b4b65f2ecc4b:/app#
+
+

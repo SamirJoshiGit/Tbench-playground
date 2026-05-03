@@ -1,0 +1,38 @@
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# whoami
+root
+root@b4b65f2ecc4b:/app# id
+uid=0(root) gid=0(root) groups=0(root)
+root@b4b65f2ecc4b:/app# ls /proc/sys/net/ 2>/dev/null || echo 'Network proc not accessible'
+bridge  core  ipv4  ipv6  mpls  netfilter  sctp  unix
+root@b4b65f2ecc4b:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

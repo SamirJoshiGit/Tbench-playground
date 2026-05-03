@@ -1,0 +1,66 @@
+New Terminal Output:
+
+root@00028073aceb:/app# cat >> analyze_and_classify.py << 'EOF'
+>
+> def classify_file(features):
+>     """Classify a file based on extracted features"""
+>     if not features:
+>         return 0  # Default to benignware if can't analyze
+>
+>     num_rows = features['num_rows']
+>     mean_all = features['mean_all']
+>
+>     # Rule-based classification based on training patterns
+>     # exec: high mean values (>20M), low-medium rows (<400)
+>     if mean_all > 20000000 and num_rows < 400:
+>         return 3  # exec
+>
+>     # exfil: moderate mean values (5-20M), low rows (<600)
+>     elif mean_all > 5000000 and num_rows < 600:
+>         return 2  # exfil
+>
+>     # recon: moderate mean values (5-20M), medium rows (600-1000)
+>     elif mean_all > 5000000 and num_rows >= 600 and num_rows < 1000:
+>         return 1  # recon
+>
+>     # benignware: lower mean values or high row count
+>     else:
+>         return 0  # benignware
+>
+> # Process test files
+> print("\nProcessing test files...")
+> test_dir = '/app/test'
+> test_files = sorted([f for f in os.listdir(test_dir) if f.endswith('.txt')])
+> print(f"Found {len(test_files)} test files")
+>
+> predictions = []
+> for test_file in test_files:
+>     filepath = os.path.join(test_dir, test_file)
+>     features = extract_features(filepath)
+>     prediction = classify_file(features)
+>     predictions.append((test_file, prediction))
+>
+>     if features:
+>         print(f"{test_file}: {features['num_rows']} rows, mean={features['mean_all']:.0f} -> class {prediction}")
+>     else:
+>         print(f"{test_file}: Error reading -> class {prediction}")
+>
+> # Write predictions to CSV
+> print("\nWriting predictions to /app/predictions.csv...")
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label'])
+>     for filename, label in predictions:
+>         writer.writerow([filename, label])
+>
+> print(f"Done! Wrote {len(predictions)} predictions.")
+>
+> # Show prediction summary
+> from collections import Counter
+> pred_counts = Counter([p[1] for p in predictions])
+> print("\nPrediction summary:")
+> class_names = {0: 'benignware', 1: 'recon', 2: 'exfil', 3: 'exec'}
+> for class_id in sorted(pred_counts.keys()):
+>     print(f"  Class {class_id} ({class_names[class_id]}): {pred_counts[class_id]} files")
+> EOF
+root@00028073aceb:/app#

@@ -1,0 +1,10 @@
+{
+  "analysis": "The file unlabelled_012.txt appears to be corrupted or contains binary data rather than performance counter data. Let me examine one of the 2-line files and some representative files from different size categories to understand the patterns better.",
+  "plan": "I'll examine files from different categories to identify patterns: very short executions (2 lines), medium duration, and very long executions. I'll look for distinguishing characteristics in the performance metrics that could indicate different types of behavior.",
+  "commands": [
+    {
+      "keystrokes": "head -5 test/unlabelled_155.txt\n",
+      "duration": 0.1
+    }
+  ]
+}

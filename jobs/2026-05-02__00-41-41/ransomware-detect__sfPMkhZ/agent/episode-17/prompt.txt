@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@49629b4914ff:/app# wc -l /app/predictions.csv
+253 /app/predictions.csv
+root@49629b4914ff:/app#

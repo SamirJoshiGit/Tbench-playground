@@ -1,0 +1,85 @@
+New Terminal Output:
+
+root@49629b4914ff:/app# cat > analyze_files.py << 'EOF'
+> import os
+> import csv
+> import statistics
+>
+> def analyze_file(filepath):
+>     """Extract features from a performance trace file"""
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     if len(lines) <= 1:  # Only header or empty
+>         return {
+>             'line_count': len(lines),
+>             'duration': 0,
+>             'avg_instructions': 0,
+>             'avg_mem_stores': 0,
+>             'avg_cache_refs': 0,
+>             'total_activity': 0
+>         }
+>
+>     # Parse CSV data
+>     reader = csv.DictReader(lines)
+>     data_rows = list(reader)
+>
+>     if not data_rows:
+>         return {
+>             'line_count': len(lines),
+>             'duration': 0,
+>             'avg_instructions': 0,
+>             'avg_mem_stores': 0,
+>             'avg_cache_refs': 0,
+>             'total_activity': 0
+>         }
+>
+>     # Extract numeric values for key metrics
+>     instructions = []
+>     mem_stores = []
+>     cache_refs = []
+>     times = []
+>
+>     for row in data_rows:
+>         try:
+>             if 'time' in row and row['time']:
+>                 times.append(float(row['time']))
+>             if 'instructions' in row and row['instructions']:
+>                 instructions.append(int(row['instructions']))
+>             if 'mem-stores' in row and row['mem-stores']:
+>                 mem_stores.append(int(row['mem-stores']))
+>             if 'cache-references' in row and row['cache-references']:
+>                 cache_refs.append(int(row['cache-references']))
+>         except (ValueError, KeyError):
+>             continue
+>
+>     duration = max(times) if times else 0
+>     avg_instructions = statistics.mean(instructions) if instructions else 0
+>     avg_mem_stores = statistics.mean(mem_stores) if mem_stores else 0
+>     avg_cache_refs = statistics.mean(cache_refs) if cache_refs else 0
+>
+>     # Calculate total activity score
+>     total_activity = avg_instructions + avg_mem_stores + avg_cache_refs
+>
+>     return {
+>         'line_count': len(lines) - 1,  # Subtract header
+>         'duration': duration,
+>         'avg_instructions': avg_instructions,
+>         'avg_mem_stores': avg_mem_stores,
+>         'avg_cache_refs': avg_cache_refs,
+>         'total_activity': total_activity
+>     }
+>
+> # Analyze all files
+> test_files = sorted([f for f in os.listdir('/app/test/') if f.startswith('unlabelled_')])
+> print(f'Analyzing {len(test_files)} files...')
+>
+> file_features = {}
+> for filename in test_files[:10]:  # Analyze first 10 for now
+>     filepath = f'/app/test/{filename}'
+>     features = analyze_file(filepath)
+>     file_features[filename] = features
+>     print(f'{filename}: lines={features["line_count"]}, duration={features["duration"]:.1f}, activity={features["total_activity"]:.0f}')
+>
+> EOF
+root@49629b4914ff:/app#

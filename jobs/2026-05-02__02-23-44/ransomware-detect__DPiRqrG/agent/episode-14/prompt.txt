@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# python3 classifier.py
+Processing 252 files...
+Traceback (most recent call last):
+  File "/app/classifier.py", line 116, in <module>
+    features = extract_features(filepath)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/classifier.py", line 8, in extract_features
+    lines = f.readlines()
+            ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@03c186fc7da0:/app#

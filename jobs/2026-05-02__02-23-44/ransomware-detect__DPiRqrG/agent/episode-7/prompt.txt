@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@03c186fc7da0:/app# wc -l test/unlabelled_010.txt
+4189 test/unlabelled_010.txt
+root@03c186fc7da0:/app#

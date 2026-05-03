@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@6312a48aa8d7:/app# tail -5 /app/predictions.csv
+unlabelled_247.txt,1,0.700
+unlabelled_248.txt,0,0.450
+unlabelled_249.txt,1,0.900
+unlabelled_250.txt,1,0.900
+unlabelled_251.txt,0,0.300
+root@6312a48aa8d7:/app#

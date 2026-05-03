@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@60c2d614bf1b:/app# echo 'filename,label,score' > /app/predictions.csv
+root@60c2d614bf1b:/app#

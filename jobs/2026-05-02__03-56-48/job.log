@@ -1,0 +1,62 @@
+Installing: tmux, asciinema
+Detected system: {'os': 'debian-based', 'package_manager': 'apt-get', 'update_command': None}
+Installing tools using apt-get: DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent/recording.cast', 'Enter'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['ls -la\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['ls -la test/\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -20 test/unlabelled_002.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -10 test/unlabelled_000.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['cat test/unlabelled_025.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -20 test/unlabelled_050.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['tail -5 test/unlabelled_050.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -10 test/unlabelled_037.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['tail -5 test/unlabelled_037.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['wc -l test/unlabelled_*.txt | head -20\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['wc -l test/unlabelled_*.txt | sort -n > /tmp/line_counts.txt && head -30 /tmp/line_counts.txt\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['tail -20 /tmp/line_counts.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['cat test/unlabelled_012.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -5 test/unlabelled_155.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -5 test/unlabelled_100.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['grep -l "mem-loads,mem-stores,cache" test/unlabelled_*.txt | wc -l\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['grep -L "mem-loads,mem-stores,cache" test/unlabelled_*.txt | grep -v "unlabelled_0[0-9][0-9].txt" | head -10\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['grep -L "mem-loads,mem-stores,cache" test/unlabelled_*.txt\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -10 test/unlabelled_101.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['python3 -c "\nimport os\n\n# Get all files and their line counts\nfiles = []\nfor i in range(251):\n    filename = f\'unlabelled_{i:03d}.txt\'\n    filepath = f\'/app/test/{filename}\'\n    try:\n        with open(filepath, \'r\') as f:\n            lines = len(f.readlines())\n        files.append((filename, lines))\n    except:\n        files.append((filename, 0))\n\n# Sort by line count to see distribution\nfiles.sort(key=lambda x: x[1])\nfor f in files[:20]:\n    print(f[0], f[1])\n"\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['python3 -c "\nimport os\nimport csv\n\n# Get all files and classify them\nfiles_data = []\nfor i in range(251):\n    filename = f\'unlabelled_{i:03d}.txt\'\n    filepath = f\'/app/test/{filename}\'\n    try:\n        with open(filepath, \'r\') as f:\n            lines = len(f.readlines())\n        files_data.append((filename, lines))\n    except:\n        files_data.append((filename, 0))\n\n# Classification logic based on patterns observed\npredictions = []\nfor filename, line_count in files_data:\n    if line_count == 0:  # Corrupted files\n        label = 0  # benignware\n    elif line_count == 2:  # Very brief execution\n        label = 1  # ransomware reconnaissance\n    elif line_count < 500:  # Short to medium execution\n        label = 2  # ransomware exfiltration\n    else:  # Long execution\n        label = 3  # ransomware execution\n    \n    predictions.append((filename, label))\n\n# Write to CSV\nwith open(\'/app/predictions.csv\', \'w\', newline=\'\') as csvfile:\n    writer = csv.writer(csvfile)\n    writer.writerow([\'filename\', \'label\'])\n    for filename, label in sorted(predictions):\n        writer.writerow([filename, label])\n\nprint(\'Predictions written to /app/predictions.csv\')\nprint(f\'Total files classified: {len(predictions)}\')\n\n# Show distribution\nlabel_counts = {0: 0, 1: 0, 2: 0, 3: 0}\nfor _, label in predictions:\n    label_counts[label] += 1\n\nfor label, count in label_counts.items():\n    print(f\'Class {label}: {count} files\')\n"\n'] min_timeout_sec: 1.0 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -10 /app/predictions.csv\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['wc -l /app/predictions.csv && tail -5 /app/predictions.csv\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -5 test/unlabelled_025.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ['head -10 test/unlabelled_006.txt\n'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Sending keys: ["head -10 test/unlabelled_003.txt && echo '---' && tail -5 test/unlabelled_003.txt\n"] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json
+Trajectory dumped to jobs/2026-05-02__03-56-48/ransomware-stages__K9KfuoF/agent/trajectory.json

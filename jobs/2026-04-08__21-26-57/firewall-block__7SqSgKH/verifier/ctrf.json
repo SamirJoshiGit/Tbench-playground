@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1775701763.7632895,
+            "stop": 1775701763.7955198
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.003368399999999383,
+                "start": 1775701763.7759635,
+                "stop": 1775701763.7951195,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n        \"\"\"Check that iptables rule for blocking port 8080 exists.\"\"\"\n    \n        result = subprocess.run(\n            [\"iptables\", \"-C\", \"INPUT\", \"-p\", \"tcp\", \"--dport\", \"8080\", \"-j\", \"DROP\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n        )\n    \n>       assert result.returncode == 0, \"iptables rule for port 8080 not found\"\nE       AssertionError: iptables rule for port 8080 not found\nE       assert 4 == 0\nE        +  where 4 = CompletedProcess(args=['iptables', '-C', 'INPUT', '-p', 'tcp', '--dport', '8080', '-j', 'DROP'], returncode=4, stdout=...stderr=b'iptables v1.8.10 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)\\n').returncode\n\n/tests/test_outputs.py:13: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

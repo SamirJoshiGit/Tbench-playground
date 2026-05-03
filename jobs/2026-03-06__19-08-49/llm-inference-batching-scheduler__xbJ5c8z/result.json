@@ -1,0 +1,96 @@
+{
+    "id": "413cb407-1fc7-4562-b173-c316f7652f0b",
+    "task_name": "llm-inference-batching-scheduler",
+    "trial_name": "llm-inference-batching-scheduler__xbJ5c8z",
+    "trial_uri": "file:///Users/samirjoshi/samir_user/compsec/lab2/jobs/2026-03-06__19-08-49/llm-inference-batching-scheduler__xbJ5c8z",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "llm-inference-batching-scheduler"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "3a08e63e0643ea5914eedeecb08cb93a1f0a10b9dc7d19d1f570004af84531c8",
+    "config": {
+        "task": {
+            "path": "llm-inference-batching-scheduler",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "llm-inference-batching-scheduler__xbJ5c8z",
+        "trials_dir": "jobs/2026-03-06__19-08-49",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "5b74c199-73c8-4ef4-8320-15e50d9ce567"
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-03-07T01:08:55.164842Z",
+    "finished_at": "2026-03-07T01:09:27.620113Z",
+    "environment_setup": {
+        "started_at": "2026-03-07T01:08:55.167794Z",
+        "finished_at": "2026-03-07T01:09:03.427311Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-03-07T01:09:03.427405Z",
+        "finished_at": "2026-03-07T01:09:03.427482Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-03-07T01:09:03.427558Z",
+        "finished_at": "2026-03-07T01:09:12.857662Z"
+    },
+    "verifier": {
+        "started_at": "2026-03-07T01:09:12.858139Z",
+        "finished_at": "2026-03-07T01:09:15.809569Z"
+    }
+}

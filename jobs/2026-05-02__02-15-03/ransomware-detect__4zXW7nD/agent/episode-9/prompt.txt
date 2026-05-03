@@ -1,0 +1,40 @@
+New Terminal Output:
+
+root@639bc1dda133:/app# grep -l "avx_insts.all" /app/test/unlabelled_*.txt | head -5 | xargs -I {} sh -c 'echo "=== {} ==="; head -5 {}'
+=== /app/test/unlabelled_000.txt ===
+time,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,uops_executed_port.port_0,uops_executed_port.port_1
+,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,instructions,br_inst_retired.all_branches,avx_insts.a
+ll,block:block_rq_issue,
+0.1,7476325,7520073,1039510,445021,9817616,7582385,6564726,68669643,0,1035674,2954,52,81446970,26045351,80,0,
+0.2,7481358,7529995,1048809,449131,9894276,7674057,6486756,68618376,0,1047646,8700,129,81548782,26072122,437,0,
+0.3,7461873,7503048,1040898,440389,9834647,7577654,6577442,68632299,0,1030184,5343,96,81676099,26114837,417,0,
+0.4,7449735,7488797,1038732,439741,9740962,7473931,6645375,68503699,0,1037199,619,428,81739003,26136214,417,0,
+=== /app/test/unlabelled_001.txt ===
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.1,0,43534237,4906876,59518,0,0,0,0,0,0,0,0,0,0,0,0,
+0.2,0,10317294,793777,4951,14039653,15591833,15228808,23879310,38658217,4038468,13754,0,15314978,15793799,15779398,7245360,
+=== /app/test/unlabelled_002.txt ===
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.1,0,42266211,5056360,59422,38920453,47188214,42140294,89618586,112379667,22145180,302177,0,0,0,0,0,
+0.2,0,5182925,706977,7783,7600674,8527786,8090527,14879154,8497534,1551818,11230,0,11498148,11667320,10714587,5414197,
+=== /app/test/unlabelled_003.txt ===
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.2,0,3134448,305383,1457,5163542,5755592,6001311,8336009,22180994,2992475,13229,0,6717033,6776707,5481350,2901724,
+0.3,0,1028932,83122,0,551632,596626,601560,1083713,6753598,1272737,6164,0,794329,829170,870419,452405,
+0.4,0,2479696,163311,0,2818442,3106753,3042181,5276011,18135703,3215690,20120,0,3497582,3494860,3292839,1418777,
+0.5,0,6820002,114344,31941,10688993,12163432,13741369,15075155,68076384,7674261,236969,0,13129597,13354765,9509953,6342382,
+=== /app/test/unlabelled_004.txt ===
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port
+_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uo
+ps_executed_port.port_7,
+0.2,0,5944462,677255,3750,7596004,8507010,8063293,14729605,24384789,3386029,14378,0,10498752,10665985,9720624,4985049,
+0.3,0,3245074,194877,2241,3882930,4394549,4740967,6441112,8923992,1606029,11102,0,4734606,4792832,3967921,2166782,
+0.4,0,583768,252138,448,1464789,1643781,1641170,2917135,72918657,8586612,248158,0,1737338,1738721,1717089,732058,
+0.5,0,12931979,374715,12764,12481869,14130332,15680539,18528515,8479047,1503268,2790,0,15559908,15834961,12023409,7451378,
+root@639bc1dda133:/app#

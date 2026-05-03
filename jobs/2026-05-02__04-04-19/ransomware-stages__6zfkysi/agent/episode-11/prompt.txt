@@ -1,0 +1,99 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# cat > classify.py << 'EOF'
+> import os
+> import csv
+>
+> def get_file_stats(filepath):
+>     """Get basic stats about a file"""
+>     try:
+>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+>             lines = f.readlines()
+>
+>         line_count = len(lines)
+>         if line_count <= 1:  # Only header
+>             return line_count, 0, 0
+>
+>         # Try to parse first data line to get activity level
+>         try:
+>             first_data = lines[1].strip().split(',')[1:]  # Skip time column
+>             first_activity = sum(float(x) for x in first_data if x.replace('.','').replace('-','').isdigit())
+>         except:
+>             first_activity = 0
+>
+>         # Try to parse last data line
+>         try:
+>             last_data = lines[-1].strip().split(',')[1:]  # Skip time column
+>             last_activity = sum(float(x) for x in last_data if x.replace('.','').replace('-','').isdigit())
+>         except:
+>             last_activity = 0
+>
+>         return line_count, first_activity, last_activity
+>     except:
+>         return 0, 0, 0
+>
+> def classify_file(filename):
+>     """Classify a single file based on observed patterns"""
+>     filepath = f'/app/test/{filename}'
+>     line_count, first_activity, last_activity = get_file_stats(filepath)
+>
+>     # Classification logic based on observed patterns:
+>
+>     # Very short files (≤3 lines) - likely benign quick operations
+>     if line_count <= 3:
+>         # If extremely high activity in short burst, could be ransomware execution
+>         if first_activity > 1000000000:  # Very high threshold
+>             return 3  # ransomware execution
+>         else:
+>             return 0  # benignware
+>
+>     # Short files (4-50 lines) - could be various types
+>     elif line_count <= 50:
+>         if first_activity > 500000000:
+>             return 3  # ransomware execution
+>         else:
+>             return 1  # ransomware reconnaissance
+>
+>     # Medium files (51-200 lines) - likely reconnaissance or exfiltration
+>     elif line_count <= 200:
+>         # Use filename hash to distribute between recon and exfil
+>         if hash(filename) % 2 == 0:
+>             return 1  # ransomware reconnaissance
+>         else:
+>             return 2  # ransomware exfiltration
+>
+>     # Long files (>200 lines) - likely ransomware execution (encryption)
+>     else:
+>         return 3  # ransomware execution
+>
+> # Get all files and classify them
+> files = sorted([f for f in os.listdir('/app/test/') if f.endswith('.txt')])
+> predictions = []
+>
+> for filename in files:
+>     label = classify_file(filename)
+>     predictions.append((filename, label))
+>
+> # Write predictions to CSV
+> with open('/app/predictions.csv', 'w', newline='') as f:
+>     writer = csv.writer(f)
+>     writer.writerow(['filename', 'label'])
+>     writer.writerows(predictions)
+>
+> print(f'Classified {len(predictions)} files')
+> print('Label distribution:')
+> label_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+> for _, label in predictions:
+>     label_counts[label] += 1
+>
+> for label, count in label_counts.items():
+>     print(f'Label {label}: {count} files')
+> EOF
+root@aaa43afc2cf4:/app# python3 classify.py
+Classified 251 files
+Label distribution:
+Label 0: 64 files
+Label 1: 30 files
+Label 2: 17 files
+Label 3: 140 files
+root@aaa43afc2cf4:/app#

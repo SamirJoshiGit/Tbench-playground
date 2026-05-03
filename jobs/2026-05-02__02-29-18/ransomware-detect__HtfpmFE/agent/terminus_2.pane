@@ -1,0 +1,817 @@
+[?2004hroot@edf16d5aa623:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@edf16d5aa623:/app# clear
+[?2004l[H[J[3J[?2004hroot@edf16d5aa623:/app# ls -la /app/test/
+[?2004ltotal 14296
+drwxr-xr-x 1 root root  12288 May  2 07:15 [0m[01;34m.[0m
+drwxr-xr-x 1 root root   4096 May  2 07:15 [01;34m..[0m
+-rw-r--r-- 1 root root  66150 May  2 07:15 unlabelled_000.txt
+-rw-r--r-- 1 root root    523 May  2 07:15 unlabelled_001.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_002.txt
+-rw-r--r-- 1 root root 112380 May  2 07:15 unlabelled_003.txt
+-rw-r--r-- 1 root root 114926 May  2 07:15 unlabelled_004.txt
+-rw-r--r-- 1 root root  16671 May  2 07:15 unlabelled_005.txt
+-rw-r--r-- 1 root root  16116 May  2 07:15 unlabelled_006.txt
+-rw-r--r-- 1 root root  12551 May  2 07:15 unlabelled_007.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_008.txt
+-rw-r--r-- 1 root root  27678 May  2 07:15 unlabelled_009.txt
+-rw-r--r-- 1 root root 424529 May  2 07:15 unlabelled_010.txt
+-rw-r--r-- 1 root root  90822 May  2 07:15 unlabelled_011.txt
+-rw-r--r-- 1 root root    476 May  2 07:15 unlabelled_012.txt
+-rw-r--r-- 1 root root 115167 May  2 07:15 unlabelled_013.txt
+-rw-r--r-- 1 root root  91675 May  2 07:15 unlabelled_014.txt
+-rw-r--r-- 1 root root 205441 May  2 07:15 unlabelled_015.txt
+-rw-r--r-- 1 root root  66073 May  2 07:15 unlabelled_016.txt
+-rw-r--r-- 1 root root 115299 May  2 07:15 unlabelled_017.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_018.txt
+-rw-r--r-- 1 root root  14013 May  2 07:15 unlabelled_019.txt
+-rw-r--r-- 1 root root  63747 May  2 07:15 unlabelled_020.txt
+-rw-r--r-- 1 root root  13182 May  2 07:15 unlabelled_021.txt
+-rw-r--r-- 1 root root  33694 May  2 07:15 unlabelled_022.txt
+-rw-r--r-- 1 root root  92489 May  2 07:15 unlabelled_023.txt
+-rw-r--r-- 1 root root    523 May  2 07:15 unlabelled_024.txt
+-rw-r--r-- 1 root root 201266 May  2 07:15 unlabelled_025.txt
+-rw-r--r-- 1 root root    563 May  2 07:15 unlabelled_026.txt
+-rw-r--r-- 1 root root  90234 May  2 07:15 unlabelled_027.txt
+-rw-r--r-- 1 root root  27117 May  2 07:15 unlabelled_028.txt
+-rw-r--r-- 1 root root  18879 May  2 07:15 unlabelled_029.txt
+-rw-r--r-- 1 root root 118330 May  2 07:15 unlabelled_030.txt
+-rw-r--r-- 1 root root  17004 May  2 07:15 unlabelled_031.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_032.txt
+-rw-r--r-- 1 root root  61920 May  2 07:15 unlabelled_033.txt
+-rw-r--r-- 1 root root    567 May  2 07:15 unlabelled_034.txt
+-rw-r--r-- 1 root root  64477 May  2 07:15 unlabelled_035.txt
+-rw-r--r-- 1 root root  80718 May  2 07:15 unlabelled_036.txt
+-rw-r--r-- 1 root root 117563 May  2 07:15 unlabelled_037.txt
+-rw-r--r-- 1 root root   6148 May  2 07:15 unlabelled_038.txt
+-rw-r--r-- 1 root root  91024 May  2 07:15 unlabelled_039.txt
+-rw-r--r-- 1 root root    597 May  2 07:15 unlabelled_040.txt
+-rw-r--r-- 1 root root  15975 May  2 07:15 unlabelled_041.txt
+-rw-r--r-- 1 root root    571 May  2 07:15 unlabelled_042.txt
+-rw-r--r-- 1 root root  15561 May  2 07:15 unlabelled_043.txt
+-rw-r--r-- 1 root root  33767 May  2 07:15 unlabelled_044.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_045.txt
+-rw-r--r-- 1 root root    575 May  2 07:15 unlabelled_046.txt
+-rw-r--r-- 1 root root 117570 May  2 07:15 unlabelled_047.txt
+-rw-r--r-- 1 root root  28116 May  2 07:15 unlabelled_048.txt
+-rw-r--r-- 1 root root   8158 May  2 07:15 unlabelled_049.txt
+-rw-r--r-- 1 root root    549 May  2 07:15 unlabelled_050.txt
+-rw-r--r-- 1 root root  47532 May  2 07:15 unlabelled_051.txt
+-rw-r--r-- 1 root root 118281 May  2 07:15 unlabelled_052.txt
+-rw-r--r-- 1 root root   7457 May  2 07:15 unlabelled_053.txt
+-rw-r--r-- 1 root root  67248 May  2 07:15 unlabelled_054.txt
+-rw-r--r-- 1 root root  64508 May  2 07:15 unlabelled_055.txt
+-rw-r--r-- 1 root root  16920 May  2 07:15 unlabelled_056.txt
+-rw-r--r-- 1 root root 173935 May  2 07:15 unlabelled_057.txt
+-rw-r--r-- 1 root root  67026 May  2 07:15 unlabelled_058.txt
+-rw-r--r-- 1 root root 388138 May  2 07:15 unlabelled_059.txt
+-rw-r--r-- 1 root root    567 May  2 07:15 unlabelled_060.txt
+-rw-r--r-- 1 root root  63730 May  2 07:15 unlabelled_061.txt
+-rw-r--r-- 1 root root    592 May  2 07:15 unlabelled_062.txt
+-rw-r--r-- 1 root root  27548 May  2 07:15 unlabelled_063.txt
+-rw-r--r-- 1 root root    589 May  2 07:15 unlabelled_064.txt
+-rw-r--r-- 1 root root  16239 May  2 07:15 unlabelled_065.txt
+-rw-r--r-- 1 root root    568 May  2 07:15 unlabelled_066.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_067.txt
+-rw-r--r-- 1 root root  93487 May  2 07:15 unlabelled_068.txt
+-rw-r--r-- 1 root root  80304 May  2 07:15 unlabelled_069.txt
+-rw-r--r-- 1 root root  77987 May  2 07:15 unlabelled_070.txt
+-rw-r--r-- 1 root root 115500 May  2 07:15 unlabelled_071.txt
+-rw-r--r-- 1 root root 114951 May  2 07:15 unlabelled_072.txt
+-rw-r--r-- 1 root root  65127 May  2 07:15 unlabelled_073.txt
+-rw-r--r-- 1 root root  66242 May  2 07:15 unlabelled_074.txt
+-rw-r--r-- 1 root root  13193 May  2 07:15 unlabelled_075.txt
+-rw-r--r-- 1 root root 112699 May  2 07:15 unlabelled_076.txt
+-rw-r--r-- 1 root root    563 May  2 07:15 unlabelled_077.txt
+-rw-r--r-- 1 root root  80175 May  2 07:15 unlabelled_078.txt
+-rw-r--r-- 1 root root  93295 May  2 07:15 unlabelled_079.txt
+-rw-r--r-- 1 root root   7426 May  2 07:15 unlabelled_080.txt
+-rw-r--r-- 1 root root    565 May  2 07:15 unlabelled_081.txt
+-rw-r--r-- 1 root root 188904 May  2 07:15 unlabelled_082.txt
+-rw-r--r-- 1 root root   8686 May  2 07:15 unlabelled_083.txt
+-rw-r--r-- 1 root root  33741 May  2 07:15 unlabelled_084.txt
+-rw-r--r-- 1 root root  76770 May  2 07:15 unlabelled_085.txt
+-rw-r--r-- 1 root root  18807 May  2 07:15 unlabelled_086.txt
+-rw-r--r-- 1 root root 173957 May  2 07:15 unlabelled_087.txt
+-rw-r--r-- 1 root root  92997 May  2 07:15 unlabelled_088.txt
+-rw-r--r-- 1 root root  33672 May  2 07:15 unlabelled_089.txt
+-rw-r--r-- 1 root root    564 May  2 07:15 unlabelled_090.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_091.txt
+-rw-r--r-- 1 root root  71507 May  2 07:15 unlabelled_092.txt
+-rw-r--r-- 1 root root 118078 May  2 07:15 unlabelled_093.txt
+-rw-r--r-- 1 root root  93061 May  2 07:15 unlabelled_094.txt
+-rw-r--r-- 1 root root  92688 May  2 07:15 unlabelled_095.txt
+-rw-r--r-- 1 root root  10509 May  2 07:15 unlabelled_096.txt
+-rw-r--r-- 1 root root 188503 May  2 07:15 unlabelled_097.txt
+-rw-r--r-- 1 root root    567 May  2 07:15 unlabelled_098.txt
+-rw-r--r-- 1 root root 117313 May  2 07:15 unlabelled_099.txt
+-rw-r--r-- 1 root root    557 May  2 07:15 unlabelled_100.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_101.txt
+-rw-r--r-- 1 root root  76623 May  2 07:15 unlabelled_102.txt
+-rw-r--r-- 1 root root   7435 May  2 07:15 unlabelled_103.txt
+-rw-r--r-- 1 root root 115671 May  2 07:15 unlabelled_104.txt
+-rw-r--r-- 1 root root  13423 May  2 07:15 unlabelled_105.txt
+-rw-r--r-- 1 root root  92532 May  2 07:15 unlabelled_106.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_107.txt
+-rw-r--r-- 1 root root 434440 May  2 07:15 unlabelled_108.txt
+-rw-r--r-- 1 root root 112425 May  2 07:15 unlabelled_109.txt
+-rw-r--r-- 1 root root 104563 May  2 07:15 unlabelled_110.txt
+-rw-r--r-- 1 root root 173743 May  2 07:15 unlabelled_111.txt
+-rw-r--r-- 1 root root   8774 May  2 07:15 unlabelled_112.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_113.txt
+-rw-r--r-- 1 root root 118108 May  2 07:15 unlabelled_114.txt
+-rw-r--r-- 1 root root  33341 May  2 07:15 unlabelled_115.txt
+-rw-r--r-- 1 root root    564 May  2 07:15 unlabelled_116.txt
+-rw-r--r-- 1 root root  90811 May  2 07:15 unlabelled_117.txt
+-rw-r--r-- 1 root root  64415 May  2 07:15 unlabelled_118.txt
+-rw-r--r-- 1 root root   8700 May  2 07:15 unlabelled_119.txt
+-rw-r--r-- 1 root root    563 May  2 07:15 unlabelled_120.txt
+-rw-r--r-- 1 root root  18936 May  2 07:15 unlabelled_121.txt
+-rw-r--r-- 1 root root    520 May  2 07:15 unlabelled_122.txt
+-rw-r--r-- 1 root root   1129 May  2 07:15 unlabelled_123.txt
+-rw-r--r-- 1 root root  13251 May  2 07:15 unlabelled_124.txt
+-rw-r--r-- 1 root root  90144 May  2 07:15 unlabelled_125.txt
+-rw-r--r-- 1 root root    564 May  2 07:15 unlabelled_126.txt
+-rw-r--r-- 1 root root  29458 May  2 07:15 unlabelled_127.txt
+-rw-r--r-- 1 root root 115277 May  2 07:15 unlabelled_128.txt
+-rw-r--r-- 1 root root  11223 May  2 07:15 unlabelled_129.txt
+-rw-r--r-- 1 root root    575 May  2 07:15 unlabelled_130.txt
+-rw-r--r-- 1 root root    594 May  2 07:15 unlabelled_131.txt
+-rw-r--r-- 1 root root  90447 May  2 07:15 unlabelled_132.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_133.txt
+-rw-r--r-- 1 root root   7469 May  2 07:15 unlabelled_134.txt
+-rw-r--r-- 1 root root    581 May  2 07:15 unlabelled_135.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_136.txt
+-rw-r--r-- 1 root root    571 May  2 07:15 unlabelled_137.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_138.txt
+-rw-r--r-- 1 root root 205449 May  2 07:15 unlabelled_139.txt
+-rw-r--r-- 1 root root  10244 May  2 07:15 unlabelled_140.txt
+-rw-r--r-- 1 root root   6148 May  2 07:15 unlabelled_141.txt
+-rw-r--r-- 1 root root    577 May  2 07:15 unlabelled_142.txt
+-rw-r--r-- 1 root root    595 May  2 07:15 unlabelled_143.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_144.txt
+-rw-r--r-- 1 root root  46524 May  2 07:15 unlabelled_145.txt
+-rw-r--r-- 1 root root  11235 May  2 07:15 unlabelled_146.txt
+-rw-r--r-- 1 root root  18944 May  2 07:15 unlabelled_147.txt
+-rw-r--r-- 1 root root 192599 May  2 07:15 unlabelled_148.txt
+-rw-r--r-- 1 root root    563 May  2 07:15 unlabelled_149.txt
+-rw-r--r-- 1 root root  66405 May  2 07:15 unlabelled_150.txt
+-rw-r--r-- 1 root root  79337 May  2 07:15 unlabelled_151.txt
+-rw-r--r-- 1 root root  67020 May  2 07:15 unlabelled_152.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_153.txt
+-rw-r--r-- 1 root root 115402 May  2 07:15 unlabelled_154.txt
+-rw-r--r-- 1 root root    550 May  2 07:15 unlabelled_155.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_156.txt
+-rw-r--r-- 1 root root  10836 May  2 07:15 unlabelled_157.txt
+-rw-r--r-- 1 root root  63860 May  2 07:15 unlabelled_158.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_159.txt
+-rw-r--r-- 1 root root  76326 May  2 07:15 unlabelled_160.txt
+-rw-r--r-- 1 root root  12920 May  2 07:15 unlabelled_161.txt
+-rw-r--r-- 1 root root  11887 May  2 07:15 unlabelled_162.txt
+-rw-r--r-- 1 root root  64939 May  2 07:15 unlabelled_163.txt
+-rw-r--r-- 1 root root  13460 May  2 07:15 unlabelled_164.txt
+-rw-r--r-- 1 root root 115355 May  2 07:15 unlabelled_165.txt
+-rw-r--r-- 1 root root    570 May  2 07:15 unlabelled_166.txt
+-rw-r--r-- 1 root root  13720 May  2 07:15 unlabelled_167.txt
+-rw-r--r-- 1 root root  61984 May  2 07:15 unlabelled_168.txt
+-rw-r--r-- 1 root root  66268 May  2 07:15 unlabelled_169.txt
+-rw-r--r-- 1 root root  90969 May  2 07:15 unlabelled_170.txt
+-rw-r--r-- 1 root root   7499 May  2 07:15 unlabelled_171.txt
+-rw-r--r-- 1 root root 354647 May  2 07:15 unlabelled_172.txt
+-rw-r--r-- 1 root root  33700 May  2 07:15 unlabelled_173.txt
+-rw-r--r-- 1 root root    569 May  2 07:15 unlabelled_174.txt
+-rw-r--r-- 1 root root   7696 May  2 07:15 unlabelled_175.txt
+-rw-r--r-- 1 root root   8764 May  2 07:15 unlabelled_176.txt
+-rw-r--r-- 1 root root  66614 May  2 07:15 unlabelled_177.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_178.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_179.txt
+-rw-r--r-- 1 root root 192655 May  2 07:15 unlabelled_180.txt
+-rw-r--r-- 1 root root 115012 May  2 07:15 unlabelled_181.txt
+-rw-r--r-- 1 root root  28511 May  2 07:15 unlabelled_182.txt
+-rw-r--r-- 1 root root  79425 May  2 07:15 unlabelled_183.txt
+-rw-r--r-- 1 root root  17072 May  2 07:15 unlabelled_184.txt
+-rw-r--r-- 1 root root  92398 May  2 07:15 unlabelled_185.txt
+-rw-r--r-- 1 root root   7416 May  2 07:15 unlabelled_186.txt
+-rw-r--r-- 1 root root  80164 May  2 07:15 unlabelled_187.txt
+-rw-r--r-- 1 root root   8796 May  2 07:15 unlabelled_188.txt
+-rw-r--r-- 1 root root    579 May  2 07:15 unlabelled_189.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_190.txt
+-rw-r--r-- 1 root root 118019 May  2 07:15 unlabelled_191.txt
+-rw-r--r-- 1 root root    519 May  2 07:15 unlabelled_192.txt
+-rw-r--r-- 1 root root    552 May  2 07:15 unlabelled_193.txt
+-rw-r--r-- 1 root root  33791 May  2 07:15 unlabelled_194.txt
+-rw-r--r-- 1 root root 110366 May  2 07:15 unlabelled_195.txt
+-rw-r--r-- 1 root root    476 May  2 07:15 unlabelled_196.txt
+-rw-r--r-- 1 root root    541 May  2 07:15 unlabelled_197.txt
+-rw-r--r-- 1 root root    570 May  2 07:15 unlabelled_198.txt
+-rw-r--r-- 1 root root  91897 May  2 07:15 unlabelled_199.txt
+-rw-r--r-- 1 root root  93122 May  2 07:15 unlabelled_200.txt
+-rw-r--r-- 1 root root    478 May  2 07:15 unlabelled_201.txt
+-rw-r--r-- 1 root root  44399 May  2 07:15 unlabelled_202.txt
+-rw-r--r-- 1 root root  36765 May  2 07:15 unlabelled_203.txt
+-rw-r--r-- 1 root root  92379 May  2 07:15 unlabelled_204.txt
+-rw-r--r-- 1 root root    516 May  2 07:15 unlabelled_205.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_206.txt
+-rw-r--r-- 1 root root 115263 May  2 07:15 unlabelled_207.txt
+-rw-r--r-- 1 root root  18883 May  2 07:15 unlabelled_208.txt
+-rw-r--r-- 1 root root    598 May  2 07:15 unlabelled_209.txt
+-rw-r--r-- 1 root root 188143 May  2 07:15 unlabelled_210.txt
+-rw-r--r-- 1 root root  92666 May  2 07:15 unlabelled_211.txt
+-rw-r--r-- 1 root root    512 May  2 07:15 unlabelled_212.txt
+-rw-r--r-- 1 root root  75313 May  2 07:15 unlabelled_213.txt
+-rw-r--r-- 1 root root  16302 May  2 07:15 unlabelled_214.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_215.txt
+-rw-r--r-- 1 root root  93167 May  2 07:15 unlabelled_216.txt
+-rw-r--r-- 1 root root    573 May  2 07:15 unlabelled_217.txt
+-rw-r--r-- 1 root root   8196 May  2 07:15 unlabelled_218.txt
+-rw-r--r-- 1 root root   6148 May  2 07:15 unlabelled_219.txt
+-rw-r--r-- 1 root root    574 May  2 07:15 unlabelled_220.txt
+-rw-r--r-- 1 root root 101466 May  2 07:15 unlabelled_221.txt
+-rw-r--r-- 1 root root    551 May  2 07:15 unlabelled_222.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_223.txt
+-rw-r--r-- 1 root root    567 May  2 07:15 unlabelled_224.txt
+-rw-r--r-- 1 root root  10846 May  2 07:15 unlabelled_225.txt
+-rw-r--r-- 1 root root  11141 May  2 07:15 unlabelled_226.txt
+-rw-r--r-- 1 root root  66286 May  2 07:15 unlabelled_227.txt
+-rw-r--r-- 1 root root  88848 May  2 07:15 unlabelled_228.txt
+-rw-r--r-- 1 root root  89040 May  2 07:15 unlabelled_229.txt
+-rw-r--r-- 1 root root  71264 May  2 07:15 unlabelled_230.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_231.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_232.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_233.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_234.txt
+-rw-r--r-- 1 root root 115553 May  2 07:15 unlabelled_235.txt
+-rw-r--r-- 1 root root  92705 May  2 07:15 unlabelled_236.txt
+-rw-r--r-- 1 root root 112760 May  2 07:15 unlabelled_237.txt
+-rw-r--r-- 1 root root 173990 May  2 07:15 unlabelled_238.txt
+-rw-r--r-- 1 root root  14187 May  2 07:15 unlabelled_239.txt
+-rw-r--r-- 1 root root 307805 May  2 07:15 unlabelled_240.txt
+-rw-r--r-- 1 root root  66493 May  2 07:15 unlabelled_241.txt
+-rw-r--r-- 1 root root  88491 May  2 07:15 unlabelled_242.txt
+-rw-r--r-- 1 root root 173626 May  2 07:15 unlabelled_243.txt
+-rw-r--r-- 1 root root  65986 May  2 07:15 unlabelled_244.txt
+-rw-r--r-- 1 root root   8691 May  2 07:15 unlabelled_245.txt
+-rw-r--r-- 1 root root    570 May  2 07:15 unlabelled_246.txt
+-rw-r--r-- 1 root root  78111 May  2 07:15 unlabelled_247.txt
+-rw-r--r-- 1 root root  66900 May  2 07:15 unlabelled_248.txt
+-rw-r--r-- 1 root root 197376 May  2 07:15 unlabelled_249.txt
+-rw-r--r-- 1 root root 205460 May  2 07:15 unlabelled_250.txt
+-rw-r--r-- 1 root root  18777 May  2 07:15 unlabelled_251.txt
+[?2004hroot@edf16d5aa623:/app# head -20 /app/test/unlabelled_001.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.1,0,43534237,4906876,59518,0,0,0,0,0,0,0,0,0,0,0,0,
+0.2,0,10317294,793777,4951,14039653,15591833,15228808,23879310,38658217,4038468,13754,0,15314978,15793799,15779398,7245360,
+[?2004hroot@edf16d5aa623:/app# head -10 /app/test/unlabelled_010.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,30371,32087,68336,26726,36999,7740,82,0,28745,32200,38511,83724,0,258782,46432,315,
+0.2,38887,40895,72926,29906,133925,26816,458,0,34084,38409,43311,94687,0,254147,56650,238,
+0.3,40373,42438,74110,30815,68167,13449,429,0,40100,44606,50974,110007,0,239254,48669,232,
+0.4,37656,39536,75329,30503,67986,13419,429,0,29913,34195,39900,86663,0,241846,40002,2,
+0.5,48647,51049,101598,40789,107133,20312,431,0,23035,26163,30308,66189,0,224669,41598,152,
+0.6,37704,39609,75306,30454,68167,13424,429,0,27814,31372,36279,79265,0,241050,49030,106,
+0.7,38507,40630,72534,29789,80478,15670,429,0,45319,51339,58068,128698,0,236968,47484,0,
+0.8,54004,57055,98753,40897,67295,13287,429,0,29946,33503,38684,83598,0,235749,46315,148,
+0.9,37410,39158,75119,30346,68052,13397,429,0,25752,28759,32969,71084,0,248110,57037,2,
+[?2004hroot@edf16d5aa623:/app# cat /app/test/unlabelled_008.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+0.2,80436449,82439774,66015198,28396494,343832818,45704559,2323097,0,0,58080811,9562787,236430,52372305,56481750,55732869,86741902,
+[?2004hroot@edf16d5aa623:/app# python3 << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import glob
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all test files
+[?2004l[?2004h> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+[?2004l[?2004h> print(f"Found {len(test_files)} files to analyze")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Analyze first few files to understand patterns
+[?2004l[?2004h> for i, filepath in enumerate(test_files[:5]):
+[?2004l[?2004h>     print(f"\nAnalyzing {os.path.basename(filepath)}:")
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004l[?2004h>         lines = f.readlines()
+[?2004l[?2004h>         print(f"  Lines: {len(lines)}")
+[?2004l[?2004h>         if len(lines) > 1:
+[?2004l[?2004h>             # Parse header
+[?2004l[?2004h>             header = lines[0].strip().split(',')
+[?2004l[?2004h>             print(f"  Columns: {len(header)}")
+[?2004l[?2004h>             
+[?2004l[?2004h>             # Look at data range
+[?2004l[?2004h>             data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>             if data_lines:
+[?2004l[?2004h>                 print(f"  Time range: {data_lines[0][0]} to {data_lines[-1][0]}")
+[?2004l[?2004h>                 print(f"  Duration: {len(data_lines) * 0.1} seconds")
+[?2004l[?2004h> EOF
+[?2004lFound 252 files to analyze
+
+Analyzing unlabelled_000.txt:
+  Lines: 589
+  Columns: 18
+  Time range: 0.1 to 58.8
+  Duration: 58.800000000000004 seconds
+
+Analyzing unlabelled_001.txt:
+  Lines: 3
+  Columns: 18
+  Time range: 0.1 to 0.2
+  Duration: 0.2 seconds
+
+Analyzing unlabelled_002.txt:
+  Lines: 3
+  Columns: 18
+  Time range: 0.1 to 0.2
+  Duration: 0.2 seconds
+
+Analyzing unlabelled_003.txt:
+  Lines: 1007
+  Columns: 18
+  Time range: 0.2 to 100.7
+  Duration: 100.60000000000001 seconds
+
+Analyzing unlabelled_004.txt:
+  Lines: 1003
+  Columns: 18
+  Time range: 0.2 to 100.3
+  Duration: 100.2 seconds
+[?2004hroot@edf16d5aa623:/app# python3 << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import glob
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> def analyze_file(filepath):
+[?2004l[?2004h>     """Analyze a single performance trace file and return features"""
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004l[?2004h>         lines = f.readlines()
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(lines) < 2:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Parse header and data
+[?2004l[?2004h>     header = lines[0].strip().split(',')
+[?2004l[?2004h>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>     
+[?2004l[?2004h>     if not data_lines:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Convert to numeric data
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         data = []
+[?2004l[?2004h>         for line in data_lines:
+[?2004l[?2004h>             row = [float(x) if x else 0.0 for x in line]
+[?2004l[?2004h>             data.append(row)
+[?2004l[?2004h>     except ValueError:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate features
+[?2004l[?2004h>     duration = len(data) * 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Find column indices
+[?2004l[?2004h>     col_indices = {}
+[?2004l[?2004h>     for i, col in enumerate(header):
+[?2004l[?2004h>         col = col.strip()
+[?2004l[?2004h>         if 'instructions' in col:
+[?2004l[?2004h>             col_indices['instructions'] = i
+[?2004l[?2004h>         elif 'avx_insts' in col:
+[?2004l[?2004h>             col_indices['avx'] = i
+[?2004l[?2004h>         elif 'mem-stores' in col:
+[?2004l[?2004h>             col_indices['mem_stores'] = i
+[?2004l[?2004h>         elif 'mem-loads' in col:
+[?2004l[?2004h>             col_indices['mem_loads'] = i
+[?2004l[?2004h>         elif 'cache-references' in col:
+[?2004l[?2004h>             col_indices['cache_refs'] = i
+[?2004l[?2004h>     
+[?2004l[?2004h>     features = {
+[?2004l[?2004h>         'duration': duration,
+[?2004l[?2004h>         'num_samples': len(data)
+[?2004l[?2004h>     }
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate averages and patterns
+[?2004l[?2004h>     if 'instructions' in col_indices:
+[?2004l[?2004h>         instr_values = [row[col_indices['instructions']] for row in data]
+[?2004l[?2004h>         features['avg_instructions'] = statistics.mean(instr_values)
+[?2004l[?2004h>         features['max_instructions'] = max(instr_values)
+[?2004l[?2004h>         features['instruction_variance'] = statistics.variance(instr_values) if len(instr_values) > 1 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     if 'avx' in col_indices:
+[?2004l[?2004h>         avx_values = [row[col_indices['avx']] for row in data]
+[?2004l[?2004h>         features['avg_avx'] = statistics.mean(avx_values)
+[?2004l[?2004h>         features['total_avx'] = sum(avx_values)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if 'mem_stores' in col_indices:
+[?2004l[?2004h>         store_values = [row[col_indices['mem_stores']] for row in data]
+[?2004l[?2004h>         features['avg_mem_stores'] = statistics.mean(store_values)
+[?2004l[?2004h>         features['total_mem_stores'] = sum(store_values)
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> # Test on a few files
+[?2004l[?2004h> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))[:10]
+[?2004l[?2004h> 
+[?2004l[?2004h> for filepath in test_files:
+[?2004l[?2004h>     features = analyze_file(filepath)
+[?2004l[?2004h>     if features:
+[?2004l[?2004h>         print(f"{os.path.basename(filepath)}: duration={features['duration']:.1f}s, avg_instr={features.get('avg_instructions', 0):.0f}, avg_avx={features.get('avg_avx', 0):.0f}")
+[?2004l[?2004h> EOF
+[?2004lunlabelled_000.txt: duration=58.8s, avg_instr=80772896, avg_avx=448
+unlabelled_001.txt: duration=0.2s, avg_instr=19329108, avg_avx=6877
+unlabelled_002.txt: duration=0.2s, avg_instr=60438600, avg_avx=156704
+unlabelled_003.txt: duration=100.6s, avg_instr=19006902, avg_avx=44477
+unlabelled_004.txt: duration=100.2s, avg_instr=18761955, avg_avx=43833
+unlabelled_005.txt: duration=16.6s, avg_instr=64242751, avg_avx=583243
+unlabelled_006.txt: duration=13.4s, avg_instr=90150492, avg_avx=451692
+unlabelled_007.txt: duration=11.0s, avg_instr=88324682, avg_avx=558303
+unlabelled_008.txt: duration=0.1s, avg_instr=343832818, avg_avx=2323097
+unlabelled_009.txt: duration=29.5s, avg_instr=457757, avg_avx=530
+[?2004hroot@edf16d5aa623:/app# python3 << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import glob
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> import math
+[?2004l[?2004h> 
+[?2004l[?2004h> def analyze_file(filepath):
+[?2004lfile[?2004h>     """Analyze a single performance trace file and return features"""
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004l[?2004h>         lines = f.readlines()
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(lines) < 2:
+[?2004l  results.append({
+    [?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Parse header and data
+[?2004l[?2004h>     header = lines[0].strip().split(',')
+[?2004l[?2004h>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>     
+[?2004l[?2004h>     if not data_lines:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Convert to numeric data
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         data = []
+[?2004lwith open('[?2004h>         for line in data_lines:
+[?2004l[?2004h>             row = [float(x) if x else 0.0 for x in line]
+[?2004l[?2004h>             data.append(row)
+[?2004lD[?2004h>     except ValueError:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate features
+[?2004l[?2004h>     duration = len(data) * 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Find column indices
+[?2004l[?2004h>     col_indices = {}
+[?2004l[?2004h>     for i, col in enumerate(header):
+[?2004l[?2004h>         col = col.strip()
+[?2004ledictio[?2004h>         if 'instructions' in col:
+[?2004l[?2004h>             col_indices['instructions'] = i
+[?2004lti[?2004h>         elif 'avx_insts' in col:
+[?2004l[?2004h>             col_indices['avx'] = i
+[?2004l[?2004h>         elif 'mem-stores' in col:
+[?2004l[?2004h>             col_indices['mem_stores'] = i
+[?2004l[?2004h>         elif 'mem-loads' in col:
+[?2004l[?2004h>             col_indices['mem_loads'] = i
+[?2004l[?2004h>         elif 'cache-references' in col:
+[?2004l[?2004h>             col_indices['cache_refs'] = i
+[?2004l[?2004h>     
+[?2004l[?2004h>     features = {
+[?2004l[?2004h>         'duration': duration,
+[?2004l[?2004h>         'num_samples': len(data)
+[?2004l[?2004h>     }
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate metrics
+[?2004l[?2004h>     if 'instructions' in col_indices:
+[?2004l[?2004h>         instr_values = [row[col_indices['instructions']] for row in data]
+[?2004l[?2004h>         features['avg_instructions'] = statistics.mean(instr_values)
+[?2004l[?2004h>         features['max_instructions'] = max(instr_values)
+[?2004l[?2004h>         features['total_instructions'] = sum(instr_values)
+[?2004l[?2004h>         features['instruction_variance'] = statistics.variance(instr_values) if len(instr_values) > 1 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     if 'avx' in col_indices:
+[?2004l[?2004h>         avx_values = [row[col_indices['avx']] for row in data]
+[?2004l[?2004h>         features['avg_avx'] = statistics.mean(avx_values)
+[?2004l[?2004h>         features['total_avx'] = sum(avx_values)
+[?2004l[?2004h>         features['max_avx'] = max(avx_values)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if 'mem_stores' in col_indices:
+[?2004l[?2004h>         store_values = [row[col_indices['mem_stores']] for row in data]
+[?2004l[?2004h>         features['avg_mem_stores'] = statistics.mean(store_values)
+[?2004l[?2004h>         features['total_mem_stores'] = sum(store_values)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if 'mem_loads' in col_indices:
+[?2004l[?2004h>         load_values = [row[col_indices['mem_loads']] for row in data]
+[?2004l[?2004h>         features['avg_mem_loads'] = statistics.mean(load_values)
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_ransomware(features):
+[?2004l[?2004h>     """Classify based on features and return (label, score)"""
+[?2004l[?2004h>     if not features:
+[?2004l[?2004h>         return 0, 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     score = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Duration factor - longer running programs more likely to be ransomware
+[?2004l[?2004h>     duration = features.get('duration', 0)
+[?2004l[?2004h>     if duration > 60:  # Very long running
+[?2004l[?2004h>         score += 0.4
+[?2004l[?2004h>     elif duration > 30:  # Long running
+[?2004l[?2004h>         score += 0.25
+[?2004l[?2004h>     elif duration > 10:  # Medium running
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     elif duration < 1:  # Very short - likely benign
+[?2004l[?2004h>         score -= 0.2
+[?2004l[?2004h>     
+[?2004l[?2004h>     # AVX instructions factor - high crypto usage
+[?2004l[?2004h>     avg_avx = features.get('avg_avx', 0)
+[?2004l[?2004h>     total_avx = features.get('total_avx', 0)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if avg_avx > 100000:  # Very high AVX usage
+[?2004l[?2004h>         score += 0.3
+[?2004l[?2004h>     elif avg_avx > 10000:  # High AVX usage
+[?2004l[?2004h>         score += 0.2
+[?2004l[?2004h>     elif avg_avx > 1000:  # Moderate AVX usage
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Sustained high activity
+[?2004l[?2004h>     avg_instructions = features.get('avg_instructions', 0)
+[?2004l[?2004h>     if avg_instructions > 50000000 and duration > 10:
+[?2004l[?2004h>         score += 0.2
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Memory operations intensity
+[?2004l[?2004h>     avg_mem_stores = features.get('avg_mem_stores', 0)
+[?2004l[?2004h>     if avg_mem_stores > 10000000:
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Very high burst activity in short time (suspicious)
+[?2004l[?2004h>     if duration < 1 and avg_instructions > 200000000:
+[?2004l[?2004h>         score += 0.3
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Normalize score to 0-1 range
+[?2004l[?2004h>     score = max(0.0, min(1.0, score))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Classify: >0.5 = ransomware
+[?2004l[?2004h>     label = 1 if score > 0.5 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return label, score
+[?2004l[?2004h> 
+[?2004l[?2004h> # Process all files
+[?2004l[?2004h> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+[?2004l[?2004h> results = []
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Processing {len(test_files)} files...")
+[?2004l[?2004h> 
+[?2004l[?2004h> for i, filepath in enumerate(test_files):
+[?2004l[?2004h>     filename = os.path.basename(filepath)
+[?2004l[?2004h>     features = analyze_file(filepath)
+[?2004l[?2004h>     label, score = classify_ransomware(features)
+[?2004l[?2004h>     
+[?2004l[?2004h>     results.append({
+[?2004l[?2004h>         'filename': filename,
+[?2004l[?2004h>         'label': label,
+[?2004l[?2004h>         'score': round(score, 3)
+[?2004l[?2004h>     })
+[?2004l[?2004h>     
+[?2004l[?2004h>     if i < 10:  # Show first 10 for debugging
+[?2004l[?2004h>         print(f"{filename}: label={label}, score={score:.3f}, duration={features.get('duration', 0):.1f}s")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write predictions.csv
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+[?2004l[?2004h>     fieldnames = ['filename', 'label', 'score']
+[?2004l[?2004h>     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+[?2004l[?2004h>     
+[?2004l[?2004h>     writer.writeheader()
+[?2004l[?2004h>     for result in results:
+[?2004l[?2004h>         writer.writerow(result)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"\nGenerated predictions for {len(results)} files")
+[?2004l[?2004h> print(f"Ransomware predictions: {sum(1 for r in results if r['label'] == 1)}")
+[?2004l[?2004h> print(f"Benignware predictions: {sum(1 for r in results if r['label'] == 0)}")
+[?2004l[?2004h> EOF
+[?2004lProcessing 252 files...
+unlabelled_000.txt: label=0, score=0.450, duration=58.8s
+unlabelled_001.txt: label=0, score=0.000, duration=0.2s
+unlabelled_002.txt: label=0, score=0.200, duration=0.2s
+unlabelled_003.txt: label=1, score=0.600, duration=100.6s
+unlabelled_004.txt: label=1, score=0.600, duration=100.2s
+unlabelled_005.txt: label=1, score=0.600, duration=16.6s
+unlabelled_006.txt: label=1, score=0.600, duration=13.4s
+unlabelled_007.txt: label=1, score=0.600, duration=11.0s
+unlabelled_008.txt: label=0, score=0.500, duration=0.1s
+unlabelled_009.txt: label=0, score=0.100, duration=29.5s
+Traceback (most recent call last):
+  File "<stdin>", line 138, in <module>
+  File "<stdin>", line 10, in analyze_file
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+[?2004hroot@edf16d5aa623:/app# python3 << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import glob
+[?2004ld_*.txt'))
+results = []
+error_count = 0[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> def analyze_file(filepath):
+[?2004l[?2004h>     """Analyze a single performance trace file and return features"""
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         # Try UTF-8 first, then latin-1 as fallback
+[?2004l[?2004h>         with open(filepath, 'r', encoding='utf-8') as f:
+[?2004l[?2004h>             lines = f.readlines()
+[?2004l[?2004h>     except UnicodeDecodeError:
+[?2004l[?2004h>         try:
+[?2004lel, score = 0, 0.1
+    e[?2004h>             with open(filepath, 'r', encoding='latin-1') as f:
+[?2004l[?2004h>                 lines = f.readlines()
+[?2004l[?2004h>         except:
+[?2004l[?2004h>             print(f"Error reading {filepath}")
+[?2004l[?2004h>             return None
+[?2004l[?2004h>     except:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(lines) < 2:
+[?2004l[?2004h>         return None
+[?2004le='') as csvfile:
+  [?2004h>     
+[?2004l  fie[?2004h>     # Parse header and data
+[?2004l[?2004h>     header = lines[0].strip().split(',')
+[?2004l[?2004h>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>     
+[?2004lt in result[?2004h>     if not data_lines:
+[?2004l[?2004h>         return None
+[?2004lint(f[?2004h>     
+[?2004l[?2004h>     # Convert to numeric data
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         data = []
+[?2004l[?2004h>         for line in data_lines:
+[?2004l[?2004h>             row = []
+[?2004l[?2004h>             for x in line:
+[?2004l[?2004h>                 try:
+[?2004l[?2004h>                     row.append(float(x) if x else 0.0)
+[?2004l[?2004h>                 except ValueError:
+[?2004l[?2004h>                     row.append(0.0)
+[?2004l[?2004h>             data.append(row)
+[?2004l[?2004h>     except:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate features
+[?2004l[?2004h>     duration = len(data) * 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Find column indices
+[?2004l[?2004h>     col_indices = {}
+[?2004l[?2004h>     for i, col in enumerate(header):
+[?2004l[?2004h>         col = col.strip()
+[?2004l[?2004h>         if 'instructions' in col:
+[?2004l[?2004h>             col_indices['instructions'] = i
+[?2004l[?2004h>         elif 'avx_insts' in col:
+[?2004l[?2004h>             col_indices['avx'] = i
+[?2004l[?2004h>         elif 'mem-stores' in col:
+[?2004l[?2004h>             col_indices['mem_stores'] = i
+[?2004l[?2004h>         elif 'mem-loads' in col:
+[?2004l[?2004h>             col_indices['mem_loads'] = i
+[?2004l[?2004h>     
+[?2004l[?2004h>     features = {
+[?2004l[?2004h>         'duration': duration,
+[?2004l[?2004h>         'num_samples': len(data)
+[?2004l[?2004h>     }
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate metrics safely
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         if 'instructions' in col_indices and col_indices['instructions'] < len(data[0]):
+[?2004l[?2004h>             instr_values = [row[col_indices['instructions']] for row in data if len(row) > col_indices['instructions']]
+[?2004l[?2004h>             if instr_values:
+[?2004l[?2004h>                 features['avg_instructions'] = statistics.mean(instr_values)
+[?2004l[?2004h>                 features['max_instructions'] = max(instr_values)
+[?2004l[?2004h>         
+[?2004l[?2004h>         if 'avx' in col_indices and col_indices['avx'] < len(data[0]):
+[?2004l[?2004h>             avx_values = [row[col_indices['avx']] for row in data if len(row) > col_indices['avx']]
+[?2004l[?2004h>             if avx_values:
+[?2004l[?2004h>                 features['avg_avx'] = statistics.mean(avx_values)
+[?2004l[?2004h>                 features['total_avx'] = sum(avx_values)
+[?2004l[?2004h>         
+[?2004l[?2004h>         if 'mem_stores' in col_indices and col_indices['mem_stores'] < len(data[0]):
+[?2004l[?2004h>             store_values = [row[col_indices['mem_stores']] for row in data if len(row) > col_indices['mem_stores']]
+[?2004l[?2004h>             if store_values:
+[?2004l[?2004h>                 features['avg_mem_stores'] = statistics.mean(store_values)
+[?2004l[?2004h>     except:
+[?2004l[?2004h>         pass
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_ransomware(features):
+[?2004l[?2004h>     """Classify based on features and return (label, score)"""
+[?2004l[?2004h>     if not features:
+[?2004l[?2004h>         return 0, 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     score = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Duration factor
+[?2004l[?2004h>     duration = features.get('duration', 0)
+[?2004l[?2004h>     if duration > 60:
+[?2004l[?2004h>         score += 0.4
+[?2004l[?2004h>     elif duration > 30:
+[?2004l[?2004h>         score += 0.25
+[?2004l[?2004h>     elif duration > 10:
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     elif duration < 1:
+[?2004l[?2004h>         score -= 0.2
+[?2004l[?2004h>     
+[?2004l[?2004h>     # AVX instructions factor
+[?2004l[?2004h>     avg_avx = features.get('avg_avx', 0)
+[?2004l[?2004h>     if avg_avx > 100000:
+[?2004l[?2004h>         score += 0.3
+[?2004l[?2004h>     elif avg_avx > 10000:
+[?2004l[?2004h>         score += 0.2
+[?2004l[?2004h>     elif avg_avx > 1000:
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Sustained high activity
+[?2004l[?2004h>     avg_instructions = features.get('avg_instructions', 0)
+[?2004l[?2004h>     if avg_instructions > 50000000 and duration > 10:
+[?2004l[?2004h>         score += 0.2
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Memory operations
+[?2004l[?2004h>     avg_mem_stores = features.get('avg_mem_stores', 0)
+[?2004l[?2004h>     if avg_mem_stores > 10000000:
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # High burst activity
+[?2004l[?2004h>     if duration < 1 and avg_instructions > 200000000:
+[?2004l[?2004h>         score += 0.3
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Normalize score
+[?2004l[?2004h>     score = max(0.0, min(1.0, score))
+[?2004l[?2004h>     label = 1 if score > 0.5 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return label, score
+[?2004l[?2004h> 
+[?2004l[?2004h> # Process all files
+[?2004l[?2004h> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+[?2004l[?2004h> results = []
+[?2004l[?2004h> error_count = 0
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Processing {len(test_files)} files...")
+[?2004l[?2004h> 
+[?2004l[?2004h> for i, filepath in enumerate(test_files):
+[?2004l[?2004h>     filename = os.path.basename(filepath)
+[?2004l[?2004h>     features = analyze_file(filepath)
+[?2004l[?2004h>     
+[?2004l[?2004h>     if features is None:
+[?2004l[?2004h>         error_count += 1
+[?2004l[?2004h>         # Default to benign for problematic files
+[?2004l[?2004h>         label, score = 0, 0.1
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         label, score = classify_ransomware(features)
+[?2004l[?2004h>     
+[?2004l[?2004h>     results.append({
+[?2004l[?2004h>         'filename': filename,
+[?2004l[?2004h>         'label': label,
+[?2004l[?2004h>         'score': round(score, 3)
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write predictions.csv
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+[?2004l[?2004h>     fieldnames = ['filename', 'label', 'score']
+[?2004l[?2004h>     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+[?2004l[?2004h>     
+[?2004l[?2004h>     writer.writeheader()
+[?2004l[?2004h>     for result in results:
+[?2004l[?2004h>         writer.writerow(result)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"\nGenerated predictions for {len(results)} files")
+[?2004l[?2004h> print(f"Errors encountered: {error_count}")
+[?2004l[?2004h> print(f"Ransomware predictions: {sum(1 for r in results if r['label'] == 1)}")
+[?2004l[?2004h> print(f"Benignware predictions: {sum(1 for r in results if r['label'] == 0)}")
+[?2004l[?2004h> EOF
+[?2004lProcessing 252 files...
+
+Generated predictions for 252 files
+Errors encountered: 3
+Ransomware predictions: 112
+Benignware predictions: 140
+[?2004hroot@edf16d5aa623:/app# head -10 /app/predictions.csv
+[?2004lfilename,label,score
+unlabelled_000.txt,0,0.45
+unlabelled_001.txt,0,0.0
+unlabelled_002.txt,0,0.2
+unlabelled_003.txt,1,0.6
+unlabelled_004.txt,1,0.6
+unlabelled_005.txt,1,0.6
+unlabelled_006.txt,1,0.6
+unlabelled_007.txt,1,0.6
+unlabelled_008.txt,0,0.5
+[?2004hroot@edf16d5aa623:/app# wc -l /app/predictions.csv
+[?2004l253 /app/predictions.csv
+[?2004hroot@edf16d5aa623:/app# tail -10 /app/predictions.csv
+[?2004lunlabelled_242.txt,1,0.7
+unlabelled_243.txt,1,0.6
+unlabelled_244.txt,0,0.45
+unlabelled_245.txt,0,0.4
+unlabelled_246.txt,0,0.2
+unlabelled_247.txt,1,0.6
+unlabelled_248.txt,0,0.45
+unlabelled_249.txt,1,0.9
+unlabelled_250.txt,1,0.8
+unlabelled_251.txt,0,0.3
+[?2004hroot@edf16d5aa623:/app# echo "Task completed successfully! Generated /app/predictions.csv with 252 predictions."
+[?2004lTask completed successfully! Generated /app/predictions.csv with 252 predictions.
+[?2004hroot@edf16d5aa623:/app# 

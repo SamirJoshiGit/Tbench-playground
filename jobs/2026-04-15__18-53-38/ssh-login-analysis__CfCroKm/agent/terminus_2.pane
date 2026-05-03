@@ -1,0 +1,38 @@
+[?2004hroot@172cd2dbcb57:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@172cd2dbcb57:/app# clear
+[?2004l[H[J[?2004hroot@172cd2dbcb57:/app# ls -la /var/log/auth.log
+[?2004l-rw-r--r-- 1 root root 1618 Apr 15 23:39 /var/log/auth.log
+[?2004hroot@172cd2dbcb57:/app# head -10 /var/log/auth.log
+[?2004lApr 15 10:11:22 server sshd[1234]: Failed password for invalid user admin from 192.168.1.25 port 51422 ssh2
+Apr 15 10:11:24 server sshd[1235]: Failed password for root from 10.0.0.8 port 41321 ssh2
+Apr 15 10:11:26 server sshd[1236]: Failed password for invalid user test from 192.168.1.25 port 51423 ssh2
+Apr 15 10:11:28 server sshd[1237]: Failed password for root from 10.0.0.8 port 41322 ssh2
+Apr 15 10:11:30 server sshd[1238]: Failed password for invalid user guest from 192.168.1.25 port 51424 ssh2
+Apr 15 10:11:32 server sshd[1239]: Failed password for root from 10.0.0.8 port 41323 ssh2
+Apr 15 10:11:34 server sshd[1240]: Failed password for invalid user oracle from 192.168.1.25 port 51425 ssh2
+Apr 15 10:11:36 server sshd[1241]: Failed password for root from 10.0.0.8 port 41324 ssh2
+Apr 15 10:11:38 server sshd[1242]: Failed password for invalid user postgres from 192.168.1.25 port 51426 ssh2
+Apr 15 10:11:40 server sshd[1243]: Failed password for root from 10.0.0.8 port 41325 ssh2
+[?2004hroot@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | awk '{print $9}' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /tmp/blocked_ips.txt
+[?2004l[?2004hroot@172cd2dbcb57:/app# cat /tmp/blocked_ips.txt
+[?2004linvalid
+[?2004hroot@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | head -3
+[?2004lApr 15 10:11:22 server sshd[1234]: Failed password for invalid user admin from 192.168.1.25 port 51422 ssh2
+Apr 15 10:11:24 server sshd[1235]: Failed password for root from 10.0.0.8 port 41321 ssh2
+Apr 15 10:11:26 server sshd[1236]: Failed password for invalid user test from 192.168.1.25 port 51423 ssh2
+[?2004hroot@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | sed -n 's/.*from \([0-9.]\+\).*/\1/p' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /tmp/blocked_ips.txt
+[?2004l[?2004hroot@172cd2dbcb57:/app# cat /tmp/blocked_ips.txt
+[?2004l192.168.1.25
+[?2004hroot@172cd2dbcb57:/app# grep 'Failed password' /var/log/auth.log | sed -n 's/.*from \([0-9.]\+\).*/\1/p' | sort | uniq -c
+[?2004l      5 10.0.0.8
+      3 172.16.0.3
+      6 192.168.1.25
+[?2004hroot@172cd2dbcb57:/app# ls -la /tmp/blocked_ips.txt && echo "File contents:" && cat /tmp/blocked_ips.txt && echo "Verification - IPs with >5 occurrences:" && grep 'Failed password' /var/log/auth.log | sed -n 's/.*from \([0-9.]\+\).*/\1/p' | sort | uniq -c | awk '$1 > 5'
+[?2004l-rw-r--r-- 1 root root 13 Apr 15 23:54 /tmp/blocked_ips.txt
+File contents:
+192.168.1.25
+Verification - IPs with >5 occurrences:
+      6 192.168.1.25
+[?2004hroot@172cd2dbcb57:/app# 

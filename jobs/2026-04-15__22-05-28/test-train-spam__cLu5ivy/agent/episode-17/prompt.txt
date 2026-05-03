@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# head -10 /app/predictions.csv
+prediction
+ham
+ham
+ham
+ham
+ham
+ham
+ham
+ham
+ham
+root@f6e430bea919:/app#

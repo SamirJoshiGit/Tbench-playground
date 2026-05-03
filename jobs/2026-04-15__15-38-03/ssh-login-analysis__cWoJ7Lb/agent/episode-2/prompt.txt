@@ -1,0 +1,40 @@
+New Terminal Output:
+
+root@7301a5fc14a7:/app# ls -la /var/log/
+total 280
+drwxr-xr-x 1 root root   4096 Mar 24 07:15 .
+drwxr-xr-x 1 root root   4096 Mar 24 07:24 ..
+-rw-r--r-- 1 root root   4682 Mar 24 07:24 alternatives.log
+drwxr-xr-x 1 root root   4096 Apr 15 20:38 apt
+-rw-r--r-- 1 root root  61229 Mar 24 07:15 bootstrap.log
+-rw-rw---- 1 root utmp      0 Mar 24 07:15 btmp
+-rw-r--r-- 1 root root 191859 Apr 15 20:38 dpkg.log
+-rw-r--r-- 1 root root      0 Mar 24 07:15 faillog
+-rw-rw-r-- 1 root utmp      0 Mar 24 07:15 lastlog
+-rw-rw-r-- 1 root utmp      0 Mar 24 07:15 wtmp
+root@7301a5fc14a7:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

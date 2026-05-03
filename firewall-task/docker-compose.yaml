@@ -1,0 +1,6 @@
+services:
+  client:
+    build: .
+    container_name: ${T_BENCH_TASK_DOCKER_CLIENT_IMAGE_NAME}
+    working_dir: /app
+    tty: true

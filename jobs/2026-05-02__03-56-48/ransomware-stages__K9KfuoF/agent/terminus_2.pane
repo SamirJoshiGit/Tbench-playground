@@ -1,0 +1,567 @@
+[?2004hroot@e71fc0a32a10:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@e71fc0a32a10:/app# clear
+[?2004l[H[J[3J[?2004hroot@e71fc0a32a10:/app# ls -la
+[?2004ltotal 28
+drwxr-xr-x 1 root root  4096 May  2 08:57 [0m[01;34m.[0m
+drwxr-xr-x 1 root root  4096 May  2 08:57 [01;34m..[0m
+-rw-r--r-- 1 root root  1522 May  2 08:55 setup_data.py
+drwxr-xr-x 1 root root 12288 May  2 08:57 [01;34mtest[0m
+[?2004hroot@e71fc0a32a10:/app# ls -la test/
+[?2004ltotal 14284
+drwxr-xr-x 1 root root  12288 May  2 08:57 [0m[01;34m.[0m
+drwxr-xr-x 1 root root   4096 May  2 08:57 [01;34m..[0m
+-rw-r--r-- 1 root root  63747 May  2 08:57 unlabelled_000.txt
+-rw-r--r-- 1 root root  47532 May  2 08:57 unlabelled_001.txt
+-rw-r--r-- 1 root root    577 May  2 08:57 unlabelled_002.txt
+-rw-r--r-- 1 root root 115500 May  2 08:57 unlabelled_003.txt
+-rw-r--r-- 1 root root  92705 May  2 08:57 unlabelled_004.txt
+-rw-r--r-- 1 root root 112760 May  2 08:57 unlabelled_005.txt
+-rw-r--r-- 1 root root  17004 May  2 08:57 unlabelled_006.txt
+-rw-r--r-- 1 root root  77987 May  2 08:57 unlabelled_007.txt
+-rw-r--r-- 1 root root 118108 May  2 08:57 unlabelled_008.txt
+-rw-r--r-- 1 root root  61920 May  2 08:57 unlabelled_009.txt
+-rw-r--r-- 1 root root  65986 May  2 08:57 unlabelled_010.txt
+-rw-r--r-- 1 root root  67248 May  2 08:57 unlabelled_011.txt
+-rw-r--r-- 1 root root   6148 May  2 08:57 unlabelled_012.txt
+-rw-r--r-- 1 root root    552 May  2 08:57 unlabelled_013.txt
+-rw-r--r-- 1 root root 117570 May  2 08:57 unlabelled_014.txt
+-rw-r--r-- 1 root root  90969 May  2 08:57 unlabelled_015.txt
+-rw-r--r-- 1 root root  66614 May  2 08:57 unlabelled_016.txt
+-rw-r--r-- 1 root root  92532 May  2 08:57 unlabelled_017.txt
+-rw-r--r-- 1 root root  10846 May  2 08:57 unlabelled_018.txt
+-rw-r--r-- 1 root root    563 May  2 08:57 unlabelled_019.txt
+-rw-r--r-- 1 root root    549 May  2 08:57 unlabelled_020.txt
+-rw-r--r-- 1 root root  33672 May  2 08:57 unlabelled_021.txt
+-rw-r--r-- 1 root root    565 May  2 08:57 unlabelled_022.txt
+-rw-r--r-- 1 root root  27548 May  2 08:57 unlabelled_023.txt
+-rw-r--r-- 1 root root  11235 May  2 08:57 unlabelled_024.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_025.txt
+-rw-r--r-- 1 root root    519 May  2 08:57 unlabelled_026.txt
+-rw-r--r-- 1 root root   6148 May  2 08:57 unlabelled_027.txt
+-rw-r--r-- 1 root root  16302 May  2 08:57 unlabelled_028.txt
+-rw-r--r-- 1 root root    566 May  2 08:57 unlabelled_029.txt
+-rw-r--r-- 1 root root  92997 May  2 08:57 unlabelled_030.txt
+-rw-r--r-- 1 root root    567 May  2 08:57 unlabelled_031.txt
+-rw-r--r-- 1 root root 104563 May  2 08:57 unlabelled_032.txt
+-rw-r--r-- 1 root root  44399 May  2 08:57 unlabelled_033.txt
+-rw-r--r-- 1 root root 117563 May  2 08:57 unlabelled_034.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_035.txt
+-rw-r--r-- 1 root root  61984 May  2 08:57 unlabelled_036.txt
+-rw-r--r-- 1 root root 307805 May  2 08:57 unlabelled_037.txt
+-rw-r--r-- 1 root root  63860 May  2 08:57 unlabelled_038.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_039.txt
+-rw-r--r-- 1 root root    569 May  2 08:57 unlabelled_040.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_041.txt
+-rw-r--r-- 1 root root    598 May  2 08:57 unlabelled_042.txt
+-rw-r--r-- 1 root root    564 May  2 08:57 unlabelled_043.txt
+-rw-r--r-- 1 root root 115167 May  2 08:57 unlabelled_044.txt
+-rw-r--r-- 1 root root 114926 May  2 08:57 unlabelled_045.txt
+-rw-r--r-- 1 root root 110366 May  2 08:57 unlabelled_046.txt
+-rw-r--r-- 1 root root   7426 May  2 08:57 unlabelled_047.txt
+-rw-r--r-- 1 root root  12551 May  2 08:57 unlabelled_048.txt
+-rw-r--r-- 1 root root   8158 May  2 08:57 unlabelled_049.txt
+-rw-r--r-- 1 root root 424529 May  2 08:57 unlabelled_050.txt
+-rw-r--r-- 1 root root  93487 May  2 08:57 unlabelled_051.txt
+-rw-r--r-- 1 root root  33791 May  2 08:57 unlabelled_052.txt
+-rw-r--r-- 1 root root    564 May  2 08:57 unlabelled_053.txt
+-rw-r--r-- 1 root root  75313 May  2 08:57 unlabelled_054.txt
+-rw-r--r-- 1 root root  76770 May  2 08:57 unlabelled_055.txt
+-rw-r--r-- 1 root root   7696 May  2 08:57 unlabelled_056.txt
+-rw-r--r-- 1 root root  91675 May  2 08:57 unlabelled_057.txt
+-rw-r--r-- 1 root root 205441 May  2 08:57 unlabelled_058.txt
+-rw-r--r-- 1 root root    551 May  2 08:57 unlabelled_059.txt
+-rw-r--r-- 1 root root    581 May  2 08:57 unlabelled_060.txt
+-rw-r--r-- 1 root root   8764 May  2 08:57 unlabelled_061.txt
+-rw-r--r-- 1 root root 112699 May  2 08:57 unlabelled_062.txt
+-rw-r--r-- 1 root root    541 May  2 08:57 unlabelled_063.txt
+-rw-r--r-- 1 root root   8196 May  2 08:57 unlabelled_064.txt
+-rw-r--r-- 1 root root    557 May  2 08:57 unlabelled_065.txt
+-rw-r--r-- 1 root root  92398 May  2 08:57 unlabelled_066.txt
+-rw-r--r-- 1 root root  14013 May  2 08:57 unlabelled_067.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_068.txt
+-rw-r--r-- 1 root root 354647 May  2 08:57 unlabelled_069.txt
+-rw-r--r-- 1 root root  92666 May  2 08:57 unlabelled_070.txt
+-rw-r--r-- 1 root root   7416 May  2 08:57 unlabelled_071.txt
+-rw-r--r-- 1 root root  76326 May  2 08:57 unlabelled_072.txt
+-rw-r--r-- 1 root root  66150 May  2 08:57 unlabelled_073.txt
+-rw-r--r-- 1 root root 115402 May  2 08:57 unlabelled_074.txt
+-rw-r--r-- 1 root root    566 May  2 08:57 unlabelled_075.txt
+-rw-r--r-- 1 root root 118078 May  2 08:57 unlabelled_076.txt
+-rw-r--r-- 1 root root  92688 May  2 08:57 unlabelled_077.txt
+-rw-r--r-- 1 root root 205449 May  2 08:57 unlabelled_078.txt
+-rw-r--r-- 1 root root    570 May  2 08:57 unlabelled_079.txt
+-rw-r--r-- 1 root root 205460 May  2 08:57 unlabelled_080.txt
+-rw-r--r-- 1 root root  66493 May  2 08:57 unlabelled_081.txt
+-rw-r--r-- 1 root root  78111 May  2 08:57 unlabelled_082.txt
+-rw-r--r-- 1 root root  80164 May  2 08:57 unlabelled_083.txt
+-rw-r--r-- 1 root root  33700 May  2 08:57 unlabelled_084.txt
+-rw-r--r-- 1 root root   7435 May  2 08:57 unlabelled_085.txt
+-rw-r--r-- 1 root root  28511 May  2 08:57 unlabelled_086.txt
+-rw-r--r-- 1 root root  10836 May  2 08:57 unlabelled_087.txt
+-rw-r--r-- 1 root root  17072 May  2 08:57 unlabelled_088.txt
+-rw-r--r-- 1 root root  13720 May  2 08:57 unlabelled_089.txt
+-rw-r--r-- 1 root root  18883 May  2 08:57 unlabelled_090.txt
+-rw-r--r-- 1 root root  16116 May  2 08:57 unlabelled_091.txt
+-rw-r--r-- 1 root root  64939 May  2 08:57 unlabelled_092.txt
+-rw-r--r-- 1 root root    563 May  2 08:57 unlabelled_093.txt
+-rw-r--r-- 1 root root  12920 May  2 08:57 unlabelled_094.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_095.txt
+-rw-r--r-- 1 root root    563 May  2 08:57 unlabelled_096.txt
+-rw-r--r-- 1 root root  92379 May  2 08:57 unlabelled_097.txt
+-rw-r--r-- 1 root root 118019 May  2 08:57 unlabelled_098.txt
+-rw-r--r-- 1 root root  64415 May  2 08:57 unlabelled_099.txt
+-rw-r--r-- 1 root root  80718 May  2 08:57 unlabelled_100.txt
+-rw-r--r-- 1 root root   6148 May  2 08:57 unlabelled_101.txt
+-rw-r--r-- 1 root root  33767 May  2 08:57 unlabelled_102.txt
+-rw-r--r-- 1 root root  93122 May  2 08:57 unlabelled_103.txt
+-rw-r--r-- 1 root root  14187 May  2 08:57 unlabelled_104.txt
+-rw-r--r-- 1 root root    523 May  2 08:57 unlabelled_105.txt
+-rw-r--r-- 1 root root  65127 May  2 08:57 unlabelled_106.txt
+-rw-r--r-- 1 root root  90234 May  2 08:57 unlabelled_107.txt
+-rw-r--r-- 1 root root 192655 May  2 08:57 unlabelled_108.txt
+-rw-r--r-- 1 root root  16920 May  2 08:57 unlabelled_109.txt
+-rw-r--r-- 1 root root  93295 May  2 08:57 unlabelled_110.txt
+-rw-r--r-- 1 root root 118330 May  2 08:57 unlabelled_111.txt
+-rw-r--r-- 1 root root    476 May  2 08:57 unlabelled_112.txt
+-rw-r--r-- 1 root root 101466 May  2 08:57 unlabelled_113.txt
+-rw-r--r-- 1 root root    516 May  2 08:57 unlabelled_114.txt
+-rw-r--r-- 1 root root    575 May  2 08:57 unlabelled_115.txt
+-rw-r--r-- 1 root root 173957 May  2 08:57 unlabelled_116.txt
+-rw-r--r-- 1 root root  90811 May  2 08:57 unlabelled_117.txt
+-rw-r--r-- 1 root root  33341 May  2 08:57 unlabelled_118.txt
+-rw-r--r-- 1 root root  64477 May  2 08:57 unlabelled_119.txt
+-rw-r--r-- 1 root root 173743 May  2 08:57 unlabelled_120.txt
+-rw-r--r-- 1 root root  18879 May  2 08:57 unlabelled_121.txt
+-rw-r--r-- 1 root root  88491 May  2 08:57 unlabelled_122.txt
+-rw-r--r-- 1 root root  71507 May  2 08:57 unlabelled_123.txt
+-rw-r--r-- 1 root root 188904 May  2 08:57 unlabelled_124.txt
+-rw-r--r-- 1 root root 115553 May  2 08:57 unlabelled_125.txt
+-rw-r--r-- 1 root root    523 May  2 08:57 unlabelled_126.txt
+-rw-r--r-- 1 root root  33741 May  2 08:57 unlabelled_127.txt
+-rw-r--r-- 1 root root   7469 May  2 08:57 unlabelled_128.txt
+-rw-r--r-- 1 root root  28116 May  2 08:57 unlabelled_129.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_130.txt
+-rw-r--r-- 1 root root    573 May  2 08:57 unlabelled_131.txt
+-rw-r--r-- 1 root root  11141 May  2 08:57 unlabelled_132.txt
+-rw-r--r-- 1 root root   7499 May  2 08:57 unlabelled_133.txt
+-rw-r--r-- 1 root root  18936 May  2 08:57 unlabelled_134.txt
+-rw-r--r-- 1 root root 115355 May  2 08:57 unlabelled_135.txt
+-rw-r--r-- 1 root root  66242 May  2 08:57 unlabelled_136.txt
+-rw-r--r-- 1 root root 188503 May  2 08:57 unlabelled_137.txt
+-rw-r--r-- 1 root root  90144 May  2 08:57 unlabelled_138.txt
+-rw-r--r-- 1 root root  90447 May  2 08:57 unlabelled_139.txt
+-rw-r--r-- 1 root root  71264 May  2 08:57 unlabelled_140.txt
+-rw-r--r-- 1 root root 188143 May  2 08:57 unlabelled_141.txt
+-rw-r--r-- 1 root root  93061 May  2 08:57 unlabelled_142.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_143.txt
+-rw-r--r-- 1 root root  66286 May  2 08:57 unlabelled_144.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_145.txt
+-rw-r--r-- 1 root root  13460 May  2 08:57 unlabelled_146.txt
+-rw-r--r-- 1 root root 115263 May  2 08:57 unlabelled_147.txt
+-rw-r--r-- 1 root root 115012 May  2 08:57 unlabelled_148.txt
+-rw-r--r-- 1 root root 115277 May  2 08:57 unlabelled_149.txt
+-rw-r--r-- 1 root root  27678 May  2 08:57 unlabelled_150.txt
+-rw-r--r-- 1 root root    592 May  2 08:57 unlabelled_151.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_152.txt
+-rw-r--r-- 1 root root    550 May  2 08:57 unlabelled_153.txt
+-rw-r--r-- 1 root root  63730 May  2 08:57 unlabelled_154.txt
+-rw-r--r-- 1 root root 173626 May  2 08:57 unlabelled_155.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_156.txt
+-rw-r--r-- 1 root root  13423 May  2 08:57 unlabelled_157.txt
+-rw-r--r-- 1 root root 118281 May  2 08:57 unlabelled_158.txt
+-rw-r--r-- 1 root root  64508 May  2 08:57 unlabelled_159.txt
+-rw-r--r-- 1 root root    595 May  2 08:57 unlabelled_160.txt
+-rw-r--r-- 1 root root  18777 May  2 08:57 unlabelled_161.txt
+-rw-r--r-- 1 root root  92489 May  2 08:57 unlabelled_162.txt
+-rw-r--r-- 1 root root 115671 May  2 08:57 unlabelled_163.txt
+-rw-r--r-- 1 root root   8700 May  2 08:57 unlabelled_164.txt
+-rw-r--r-- 1 root root  18944 May  2 08:57 unlabelled_165.txt
+-rw-r--r-- 1 root root  66268 May  2 08:57 unlabelled_166.txt
+-rw-r--r-- 1 root root  15561 May  2 08:57 unlabelled_167.txt
+-rw-r--r-- 1 root root    567 May  2 08:57 unlabelled_168.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_169.txt
+-rw-r--r-- 1 root root  79337 May  2 08:57 unlabelled_170.txt
+-rw-r--r-- 1 root root  27117 May  2 08:57 unlabelled_171.txt
+-rw-r--r-- 1 root root  13193 May  2 08:57 unlabelled_172.txt
+-rw-r--r-- 1 root root    512 May  2 08:57 unlabelled_173.txt
+-rw-r--r-- 1 root root    597 May  2 08:57 unlabelled_174.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_175.txt
+-rw-r--r-- 1 root root  33694 May  2 08:57 unlabelled_176.txt
+-rw-r--r-- 1 root root 201266 May  2 08:57 unlabelled_177.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_178.txt
+-rw-r--r-- 1 root root  18807 May  2 08:57 unlabelled_179.txt
+-rw-r--r-- 1 root root  13182 May  2 08:57 unlabelled_180.txt
+-rw-r--r-- 1 root root  10509 May  2 08:57 unlabelled_181.txt
+-rw-r--r-- 1 root root    567 May  2 08:57 unlabelled_182.txt
+-rw-r--r-- 1 root root  36765 May  2 08:57 unlabelled_183.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_184.txt
+-rw-r--r-- 1 root root  91897 May  2 08:57 unlabelled_185.txt
+-rw-r--r-- 1 root root    571 May  2 08:57 unlabelled_186.txt
+-rw-r--r-- 1 root root 388138 May  2 08:57 unlabelled_187.txt
+-rw-r--r-- 1 root root  46524 May  2 08:57 unlabelled_188.txt
+-rw-r--r-- 1 root root    570 May  2 08:57 unlabelled_189.txt
+-rw-r--r-- 1 root root  16239 May  2 08:57 unlabelled_190.txt
+-rw-r--r-- 1 root root  80304 May  2 08:57 unlabelled_191.txt
+-rw-r--r-- 1 root root    570 May  2 08:57 unlabelled_192.txt
+-rw-r--r-- 1 root root  11223 May  2 08:57 unlabelled_193.txt
+-rw-r--r-- 1 root root 112380 May  2 08:57 unlabelled_194.txt
+-rw-r--r-- 1 root root 173990 May  2 08:57 unlabelled_195.txt
+-rw-r--r-- 1 root root  66405 May  2 08:57 unlabelled_196.txt
+-rw-r--r-- 1 root root   7457 May  2 08:57 unlabelled_197.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_198.txt
+-rw-r--r-- 1 root root    563 May  2 08:57 unlabelled_199.txt
+-rw-r--r-- 1 root root  76623 May  2 08:57 unlabelled_200.txt
+-rw-r--r-- 1 root root    574 May  2 08:57 unlabelled_201.txt
+-rw-r--r-- 1 root root   1129 May  2 08:57 unlabelled_202.txt
+-rw-r--r-- 1 root root  66073 May  2 08:57 unlabelled_203.txt
+-rw-r--r-- 1 root root  67020 May  2 08:57 unlabelled_204.txt
+-rw-r--r-- 1 root root    520 May  2 08:57 unlabelled_205.txt
+-rw-r--r-- 1 root root 192599 May  2 08:57 unlabelled_206.txt
+-rw-r--r-- 1 root root  91024 May  2 08:57 unlabelled_207.txt
+-rw-r--r-- 1 root root 114951 May  2 08:57 unlabelled_208.txt
+-rw-r--r-- 1 root root  29458 May  2 08:57 unlabelled_209.txt
+-rw-r--r-- 1 root root    567 May  2 08:57 unlabelled_210.txt
+-rw-r--r-- 1 root root    476 May  2 08:57 unlabelled_211.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_212.txt
+-rw-r--r-- 1 root root   8686 May  2 08:57 unlabelled_213.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_214.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_215.txt
+-rw-r--r-- 1 root root    575 May  2 08:57 unlabelled_216.txt
+-rw-r--r-- 1 root root 112425 May  2 08:57 unlabelled_217.txt
+-rw-r--r-- 1 root root    566 May  2 08:57 unlabelled_218.txt
+-rw-r--r-- 1 root root  11887 May  2 08:57 unlabelled_219.txt
+-rw-r--r-- 1 root root 117313 May  2 08:57 unlabelled_220.txt
+-rw-r--r-- 1 root root 434440 May  2 08:57 unlabelled_221.txt
+-rw-r--r-- 1 root root  93167 May  2 08:57 unlabelled_222.txt
+-rw-r--r-- 1 root root  15975 May  2 08:57 unlabelled_223.txt
+-rw-r--r-- 1 root root   8796 May  2 08:57 unlabelled_224.txt
+-rw-r--r-- 1 root root    579 May  2 08:57 unlabelled_225.txt
+-rw-r--r-- 1 root root 197376 May  2 08:57 unlabelled_226.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_227.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_228.txt
+-rw-r--r-- 1 root root    589 May  2 08:57 unlabelled_229.txt
+-rw-r--r-- 1 root root  16671 May  2 08:57 unlabelled_230.txt
+-rw-r--r-- 1 root root 173935 May  2 08:57 unlabelled_231.txt
+-rw-r--r-- 1 root root    564 May  2 08:57 unlabelled_232.txt
+-rw-r--r-- 1 root root    594 May  2 08:57 unlabelled_233.txt
+-rw-r--r-- 1 root root  67026 May  2 08:57 unlabelled_234.txt
+-rw-r--r-- 1 root root    568 May  2 08:57 unlabelled_235.txt
+-rw-r--r-- 1 root root   8691 May  2 08:57 unlabelled_236.txt
+-rw-r--r-- 1 root root  89040 May  2 08:57 unlabelled_237.txt
+-rw-r--r-- 1 root root 115299 May  2 08:57 unlabelled_238.txt
+-rw-r--r-- 1 root root    571 May  2 08:57 unlabelled_239.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_240.txt
+-rw-r--r-- 1 root root    477 May  2 08:57 unlabelled_241.txt
+-rw-r--r-- 1 root root  66900 May  2 08:57 unlabelled_242.txt
+-rw-r--r-- 1 root root  13251 May  2 08:57 unlabelled_243.txt
+-rw-r--r-- 1 root root  80175 May  2 08:57 unlabelled_244.txt
+-rw-r--r-- 1 root root  88848 May  2 08:57 unlabelled_245.txt
+-rw-r--r-- 1 root root  90822 May  2 08:57 unlabelled_246.txt
+-rw-r--r-- 1 root root   8774 May  2 08:57 unlabelled_247.txt
+-rw-r--r-- 1 root root    566 May  2 08:57 unlabelled_248.txt
+-rw-r--r-- 1 root root    478 May  2 08:57 unlabelled_249.txt
+-rw-r--r-- 1 root root  79425 May  2 08:57 unlabelled_250.txt
+[?2004hroot@e71fc0a32a10:/app# head -20 test/unlabelled_002.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.1,0,43805437,4886717,52472,38881592,47174488,42180838,89726052,0,0,0,0,71348533,73941899,59169941,36046271,
+0.2,0,9960291,734420,4401,13639018,15230230,14783109,22948043,9957463,1764904,11356,0,14893295,15299636,15404771,6953912,
+[?2004hroot@e71fc0a32a10:/app# head -10 test/unlabelled_000.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,41044,43238,86558,34551,36720,7688,82,0,32866,36895,44483,96148,0,252494,41720,233,
+0.2,46323,48798,84060,34949,126739,24861,477,0,25815,29512,33665,73157,0,256867,62091,67,
+0.3,42091,44402,68228,29235,96591,19213,435,0,29059,32876,37598,80404,0,258118,49805,36,
+0.4,28863,30305,51435,21425,99141,19901,458,0,28373,32274,37370,80948,0,232040,41987,22,
+0.5,33700,35553,60082,25037,80209,16188,431,0,45502,51711,58607,128506,0,243581,46741,54,
+0.6,36932,38806,67022,27990,307387,60119,501,0,30122,34350,40224,86845,0,230293,50518,5,
+0.7,40279,42474,81759,32655,91857,18365,435,0,45895,52286,62157,132705,0,228221,49118,34,
+0.8,38671,40774,64177,27298,124735,23750,433,0,28034,31832,37038,80200,0,252622,40612,0,
+0.9,33092,34924,63325,25808,83516,16328,429,0,34717,38864,45180,97489,0,236322,50802,12,
+[?2004hroot@e71fc0a32a10:/app# cat test/unlabelled_025.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+0.2,162652414,169169803,127138326,75732275,453997333,65875285,29938,0,0,78931552,1233269,22093,64528160,79592189,75926818,135994994,
+[?2004hroot@e71fc0a32a10:/app# head -20 test/unlabelled_050.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,30371,32087,68336,26726,36999,7740,82,0,28745,32200,38511,83724,0,258782,46432,315,
+0.2,38887,40895,72926,29906,133925,26816,458,0,34084,38409,43311,94687,0,254147,56650,238,
+0.3,40373,42438,74110,30815,68167,13449,429,0,40100,44606,50974,110007,0,239254,48669,232,
+0.4,37656,39536,75329,30503,67986,13419,429,0,29913,34195,39900,86663,0,241846,40002,2,
+0.5,48647,51049,101598,40789,107133,20312,431,0,23035,26163,30308,66189,0,224669,41598,152,
+0.6,37704,39609,75306,30454,68167,13424,429,0,27814,31372,36279,79265,0,241050,49030,106,
+0.7,38507,40630,72534,29789,80478,15670,429,0,45319,51339,58068,128698,0,236968,47484,0,
+0.8,54004,57055,98753,40897,67295,13287,429,0,29946,33503,38684,83598,0,235749,46315,148,
+0.9,37410,39158,75119,30346,68052,13397,429,0,25752,28759,32969,71084,0,248110,57037,2,
+1.0,31417,33144,54174,23004,68038,13394,429,0,37091,41873,49174,106272,0,255862,45667,460,
+1.1,37978,39954,68464,28529,139961,27469,441,0,35897,40267,46693,100839,0,250193,39917,11,
+1.2,35550,37282,69912,28080,68537,13651,429,0,51040,56847,65105,138727,0,259804,46022,0,
+1.3,30722,32337,57055,23422,83404,16301,429,0,34906,39387,46272,100171,0,236697,52208,4,
+1.4,30596,32159,56937,23411,68959,13702,429,0,34882,39220,46200,99920,0,235668,44982,51,
+1.5,43820,46119,89095,35702,84109,16436,429,0,20918,23512,26323,57764,0,240113,40707,390,
+1.6,52153,54551,104341,42120,68988,13703,429,0,29671,34258,37555,84574,0,241327,44994,100,
+1.7,46382,48834,87869,36056,84116,16418,429,0,35495,39786,45566,100445,0,220477,51272,0,
+1.8,43981,46100,93005,37060,83415,16306,429,0,32278,36520,42581,92624,0,286516,51688,161,
+1.9,33917,35713,63984,26099,83494,16318,429,0,27726,31487,36699,79590,0,256723,39890,0,
+[?2004hroot@e71fc0a32a10:/app# tail -5 test/unlabelled_050.txt
+[?2004l418.4,35551,37154,69748,28057,0,0,0,0,0,0,0,0,0,0,0,0,
+418.5,30990,32705,57367,23633,0,0,0,0,0,0,0,0,0,0,0,0,
+418.6,219845,228083,303425,137113,0,0,0,0,0,0,0,0,0,0,0,0,
+418.7,2737466,2832117,2661266,1677710,0,0,0,0,0,0,0,0,0,0,0,0,
+418.8,190257,200294,275482,123323,0,0,0,0,0,0,0,0,0,0,0,0,
+[?2004hroot@e71fc0a32a10:/app# head -10 test/unlabelled_037.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,30529,32138,68456,26853,36992,7736,82,0,44381,50011,59240,128917,0,260666,50607,440,
+0.2,28104,29694,43232,18780,84870,16700,449,0,27610,31577,36261,78554,0,287477,58243,76,
+0.3,40669,42863,70935,29299,89379,17297,429,0,41777,46547,51926,114556,0,225640,54048,76,
+0.4,36466,38391,66628,27713,136191,27111,436,0,50810,57465,66059,143251,0,234110,39658,78,
+0.5,47827,50516,78949,33234,68900,13554,429,0,37891,41954,48147,103814,0,234535,43656,0,
+0.6,34900,36712,68890,27883,82617,16027,429,0,35852,40760,46916,102463,0,231029,44103,126,
+0.7,45770,48350,75945,32714,130220,24246,431,0,30348,33652,39099,84104,0,237807,43475,263,
+0.8,37332,39360,75222,30297,82242,15963,429,0,38271,42563,49264,106342,0,228918,46416,64,
+0.9,32901,34649,63150,25842,81443,15841,429,0,20908,23171,26154,57120,0,238163,51381,51,
+[?2004hroot@e71fc0a32a10:/app# tail -5 test/unlabelled_037.txt
+[?2004l317.3,0,0,0,0,69787,13901,429,0,0,0,0,0,0,0,0,0,
+317.4,0,0,0,0,68559,13658,429,0,0,0,0,0,0,0,0,0,
+317.5,0,0,0,0,68643,13663,429,0,0,0,0,0,0,0,0,0,
+317.6,0,0,0,0,68640,13662,429,0,0,0,0,0,0,0,0,0,
+317.7,0,0,0,0,18901287,3317951,2538,0,0,0,0,0,0,0,0,0,
+[?2004hroot@e71fc0a32a10:/app# wc -l test/unlabelled_*.txt | head -20
+[?2004l     644 test/unlabelled_000.txt
+     528 test/unlabelled_001.txt
+       3 test/unlabelled_002.txt
+    1030 test/unlabelled_003.txt
+     751 test/unlabelled_004.txt
+    1011 test/unlabelled_005.txt
+     211 test/unlabelled_006.txt
+     674 test/unlabelled_007.txt
+    1028 test/unlabelled_008.txt
+     643 test/unlabelled_009.txt
+     568 test/unlabelled_010.txt
+     560 test/unlabelled_011.txt
+       0 test/unlabelled_012.txt
+       3 test/unlabelled_013.txt
+    1022 test/unlabelled_014.txt
+     791 test/unlabelled_015.txt
+     592 test/unlabelled_016.txt
+     719 test/unlabelled_017.txt
+     117 test/unlabelled_018.txt
+       3 test/unlabelled_019.txt
+[?2004hroot@e71fc0a32a10:/app# wc -l test/unlabelled_*.txt | sort -n > /tmp/line_counts.txt && head -30 /tmp/line_counts.txt
+[?2004l       0 test/unlabelled_012.txt
+       0 test/unlabelled_027.txt
+       0 test/unlabelled_064.txt
+       0 test/unlabelled_101.txt
+       2 test/unlabelled_025.txt
+       2 test/unlabelled_035.txt
+       2 test/unlabelled_039.txt
+       2 test/unlabelled_041.txt
+       2 test/unlabelled_068.txt
+       2 test/unlabelled_095.txt
+       2 test/unlabelled_112.txt
+       2 test/unlabelled_130.txt
+       2 test/unlabelled_143.txt
+       2 test/unlabelled_145.txt
+       2 test/unlabelled_152.txt
+       2 test/unlabelled_156.txt
+       2 test/unlabelled_169.txt
+       2 test/unlabelled_175.txt
+       2 test/unlabelled_178.txt
+       2 test/unlabelled_184.txt
+       2 test/unlabelled_198.txt
+       2 test/unlabelled_211.txt
+       2 test/unlabelled_212.txt
+       2 test/unlabelled_214.txt
+       2 test/unlabelled_215.txt
+       2 test/unlabelled_227.txt
+       2 test/unlabelled_228.txt
+       2 test/unlabelled_240.txt
+       2 test/unlabelled_241.txt
+       2 test/unlabelled_249.txt
+[?2004hroot@e71fc0a32a10:/app# tail -20 /tmp/line_counts.txt
+[?2004l    1540 test/unlabelled_155.txt
+    1541 test/unlabelled_120.txt
+    1541 test/unlabelled_231.txt
+    1542 test/unlabelled_195.txt
+    1683 test/unlabelled_226.txt
+    1693 test/unlabelled_177.txt
+    1731 test/unlabelled_078.txt
+    1737 test/unlabelled_080.txt
+    1755 test/unlabelled_058.txt
+    2046 test/unlabelled_141.txt
+    2082 test/unlabelled_137.txt
+    2087 test/unlabelled_108.txt
+    2090 test/unlabelled_124.txt
+    2130 test/unlabelled_206.txt
+    3178 test/unlabelled_037.txt
+    3993 test/unlabelled_069.txt
+    4116 test/unlabelled_221.txt
+    4177 test/unlabelled_187.txt
+    4189 test/unlabelled_050.txt
+  127647 total
+[?2004hroot@e71fc0a32a10:/app# cat test/unlabelled_012.txt
+[?2004l   Bud1            %                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @      €                                        @      €                                          @      €                                          @                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   E   %                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       DSDB                             `          €                                           @      €                                          @      €                                          @                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              [?2004hroot@e71fc0a32a10:/app# head -5 test/unlabelled_155.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,
+0.1,7469476,7519186,1039426,441715,9857743,7565066,6598317,68693582,0,1035022,4924,56,81523589,26072080,80,0,
+0.2,7485951,7540479,1050270,445504,9839938,7551806,6624948,68708664,0,1046435,10713,123,81400694,26025795,437,0,
+0.3,7466493,7516423,1045180,446860,9825213,7568749,6581537,68563158,0,1031466,5136,71,81509705,26062810,417,0,
+0.4,7452746,7498418,1040155,443959,9877931,7526157,6628788,68545637,0,1041569,1631,202,81450908,26045918,417,0,
+[?2004hroot@e71fc0a32a10:/app# head -5 test/unlabelled_100.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.2,0,12768567,789291,4563,14073399,15615824,15251944,23879031,46661380,5494569,24453,0,14939457,15408671,15473006,7052003,
+0.3,0,2131288,170915,2969,2228508,2475827,2447051,4246108,140523330,12581924,249764,0,1714075,1717217,1735231,724825,
+0.4,0,17730859,213626,7361,24959436,27455924,27912783,34851630,4497076,773010,121,0,17607666,19112139,23423766,9182875,
+0.5,0,2293191,199245,601,3734436,4107928,4134104,5956286,29161223,3856717,22367,0,3319824,3464862,3794069,1619427,
+[?2004hroot@e71fc0a32a10:/app# grep -l "mem-loads,mem-stores,cache" test/unlabelled_*.txt | wc -l
+[?2004l247
+[?2004hroot@e71fc0a32a10:/app# grep -L "mem-loads,mem-stores,cache" test/unlabelled_*.txt | grep -v "unlabelled_0[0-9][0-9].txt" | head -10
+[?2004ltest/unlabelled_101.txt
+[?2004hroot@e71fc0a32a10:/app# grep -L "mem-loads,mem-stores,cache" test/unlabelled_*.txt
+[?2004l[35m[Ktest/unlabelled_012.txt[m[K
+[35m[Ktest/unlabelled_027.txt[m[K
+[35m[Ktest/unlabelled_064.txt[m[K
+[35m[Ktest/unlabelled_101.txt[m[K
+[?2004hroot@e71fc0a32a10:/app# head -10 test/unlabelled_101.txt
+[?2004l   Bud1            %                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @      €                                        @      €                                          @      €                                          @                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   E   %                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       DSDB                             `          €                                           @      €                                          @      €                                          @                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              [?2004hroot@e71fc0a32a10:/app# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all files and their line counts
+[?2004l[?2004h> files = []
+[?2004l[?2004h> for i in range(251):
+[?2004l[?2004h>     filename = f'unlabelled_{i:03d}.txt'
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         with open(filepath, 'r') as f:
+[?2004l[?2004h>             lines = len(f.readlines())
+[?2004l[?2004h>         files.append((filename, lines))
+[?2004l[?2004h>     except:
+[?2004l[?2004h>         files.append((filename, 0))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sort by line count to see distribution
+[?2004l[?2004h> files.sort(key=lambda x: x[1])
+[?2004l[?2004h> for f in files[:20]:
+[?2004l[?2004h>     print(f[0], f[1])
+[?2004l[?2004h> "
+[?2004lunlabelled_012.txt 0
+unlabelled_027.txt 0
+unlabelled_064.txt 0
+unlabelled_101.txt 0
+unlabelled_025.txt 2
+unlabelled_035.txt 2
+unlabelled_039.txt 2
+unlabelled_041.txt 2
+unlabelled_068.txt 2
+unlabelled_095.txt 2
+unlabelled_112.txt 2
+unlabelled_130.txt 2
+unlabelled_143.txt 2
+unlabelled_145.txt 2
+unlabelled_152.txt 2
+unlabelled_156.txt 2
+unlabelled_169.txt 2
+unlabelled_175.txt 2
+unlabelled_178.txt 2
+unlabelled_184.txt 2
+[?2004hroot@e71fc0a32a10:/app# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all files and classify them
+[?2004l[?2004h> files_data = []
+[?2004l[?2004h> for i in range(251):
+[?2004l[?2004h>     filename = f'unlabelled_{i:03d}.txt'
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         with open(filepath, 'r') as f:
+[?2004l[?2004h>             lines = len(f.readlines())
+[?2004l[?2004h>         files_data.append((filename, lines))
+[?2004l[?2004h>     except:
+[?2004l[?2004h>         files_data.append((filename, 0))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Classification logic based on patterns observed
+[?2004l[?2004h> predictions = []
+[?2004l[?2004h> for filename, line_count in files_data:
+[?2004l[?2004h>     if line_count == 0:  # Corrupted files
+[?2004l[?2004h>         label = 0  # benignware
+[?2004l[?2004h>     elif line_count == 2:  # Very brief execution
+[?2004l[?2004h>         label = 1  # ransomware reconnaissance
+[?2004l[?2004h>     elif line_count < 500:  # Short to medium execution
+[?2004l[?2004h>         label = 2  # ransomware exfiltration
+[?2004l[?2004h>     else:  # Long execution
+[?2004l[?2004h>         label = 3  # ransomware execution
+[?2004l[?2004h>     
+[?2004l[?2004h>     predictions.append((filename, label))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write to CSV
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+[?2004l[?2004h>     writer = csv.writer(csvfile)
+[?2004l[?2004h>     writer.writerow(['filename', 'label'])
+[?2004l[?2004h>     for filename, label in sorted(predictions):
+[?2004l[?2004h>         writer.writerow([filename, label])
+[?2004l[?2004h> 
+[?2004l[?2004h> print('Predictions written to /app/predictions.csv')
+[?2004l[?2004h> print(f'Total files classified: {len(predictions)}')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Show distribution
+[?2004l[?2004h> label_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+[?2004l[?2004h> for _, label in predictions:
+[?2004l[?2004h>     label_counts[label] += 1
+[?2004l[?2004h> 
+[?2004l[?2004h> for label, count in label_counts.items():
+[?2004l[?2004h>     print(f'Class {label}: {count} files')
+[?2004l[?2004h> "
+[?2004lPredictions written to /app/predictions.csv
+Total files classified: 251
+Class 0: 4 files
+Class 1: 26 files
+Class 2: 110 files
+Class 3: 111 files
+[?2004hroot@e71fc0a32a10:/app# head -10 /app/predictions.csv
+[?2004lfilename,label
+unlabelled_000.txt,3
+unlabelled_001.txt,3
+unlabelled_002.txt,2
+unlabelled_003.txt,3
+unlabelled_004.txt,3
+unlabelled_005.txt,3
+unlabelled_006.txt,2
+unlabelled_007.txt,3
+unlabelled_008.txt,3
+[?2004hroot@e71fc0a32a10:/app# wc -l /app/predictions.csv && tail -5 /app/predictions.csv
+[?2004l252 /app/predictions.csv
+unlabelled_246.txt,3
+unlabelled_247.txt,2
+unlabelled_248.txt,2
+unlabelled_249.txt,1
+unlabelled_250.txt,3
+[?2004hroot@e71fc0a32a10:/app# head -5 test/unlabelled_025.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+0.2,162652414,169169803,127138326,75732275,453997333,65875285,29938,0,0,78931552,1233269,22093,64528160,79592189,75926818,135994994,
+[?2004hroot@e71fc0a32a10:/app# head -10 test/unlabelled_006.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+71.3,65428520,68038807,58564862,32547881,0,0,0,0,0,0,0,0,0,0,0,0,
+71.4,54810653,56585618,39479232,22322325,0,0,0,0,0,0,0,0,0,0,0,0,
+71.5,40642447,41520724,21037682,10789917,0,0,0,0,0,0,0,0,0,0,0,0,
+71.6,29790884,30767573,20935541,9971964,0,0,0,0,0,38416569,2795057,230196,0,0,0,0,
+71.7,25222732,26215525,20531972,9732066,477246117,66351485,412142,0,0,20426476,1736089,355715,0,0,0,0,
+71.8,24636623,25650129,20513139,9706059,474695524,41597172,654095,0,0,20471232,4116759,175247,0,0,0,0,
+71.9,26131369,27116333,20912088,9943751,377642455,22030148,1678206,0,0,18135904,3755423,116971,46326138,39529656,40756407,81670702,
+72.0,25990503,27050110,21951291,10414228,237403115,15459058,2015210,0,0,19739387,4607292,146636,148303,162714,185416,407276,
+72.1,25474453,26499254,21332163,10127837,206540770,17006894,2038454,0,0,20184689,4338911,116386,55181,62177,71390,157114,
+[?2004hroot@e71fc0a32a10:/app# head -10 test/unlabelled_003.txt && echo '---' && tail -5 test/unlabelled_003.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.2,0,5423708,358190,1810,3955344,4370998,4261264,6836939,36611088,3722779,13113,0,5199919,5562210,6423289,2549974,
+0.3,0,1072410,97314,0,4892116,5369970,5437614,6787216,8248416,1513546,8423,0,1502762,1499683,1373163,572351,
+0.4,0,11050655,294730,2733,2510335,2794110,2723062,4612466,15321367,2705520,16652,0,10260502,11084873,13419327,5254296,
+0.5,0,7665335,9746,29665,24699753,27157983,27563704,34177434,132640277,11128806,238011,0,7843738,8540261,10291990,4202436,
+0.6,0,2923933,0,3149,1622435,1773302,1742098,2936472,21721704,2823650,11643,0,3295214,3432643,3667096,1575256,
+0.7,0,1338891,0,246,2092928,2303921,2336716,2990339,766817,137002,332,0,1695999,1696913,1707669,651139,
+0.8,0,1073352,0,155,3179023,3531007,3474911,5311396,11434000,1694911,10964,0,1533357,1534789,1454571,572286,
+0.9,0,844923,0,114,1088834,1233297,1193253,2048064,9325193,1524119,11084,0,11241,12123,11431,5505,
+1.0,0,1462219,0,85,1982100,2216945,2195298,3300434,7489007,1372821,10967,0,1274813,1256141,1113014,432670,
+---
+102.6,0,0,0,0,0,0,0,0,8238103,1446816,10992,0,0,0,0,0,
+102.7,0,0,0,0,0,0,0,0,8716638,1469252,10946,0,0,0,0,0,
+102.8,0,0,0,0,0,0,0,0,8671106,1465397,10856,0,0,0,0,0,
+102.9,0,0,0,0,0,0,0,0,14847683,1962099,11414,0,0,0,0,0,
+103.0,0,0,0,0,0,0,0,0,124861686,25536155,575075,0,0,0,0,0,
+[?2004hroot@e71fc0a32a10:/app# 

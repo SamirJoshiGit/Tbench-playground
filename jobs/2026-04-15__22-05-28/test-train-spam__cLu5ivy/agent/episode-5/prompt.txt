@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@f6e430bea919:/app# wc -l data/emails_*.csv
+  1381247 data/emails_labelled.csv
+  1374411 data/emails_unlabelled.csv
+  2755658 total
+root@f6e430bea919:/app#

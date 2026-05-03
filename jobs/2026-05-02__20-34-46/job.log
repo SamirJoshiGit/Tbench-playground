@@ -1,0 +1,5 @@
+Installing: asciinema
+Detected system: {'os': 'debian-based', 'package_manager': 'apt-get', 'update_command': None}
+Installing tools using apt-get: DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y asciinema
+Trial ransomware-stages__6MtSGEz failed: Agent setup timed out after 360.0 seconds
+Not retrying trial because the maximum number of retries has been reached

@@ -1,0 +1,3 @@
+time,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.1,0,46733899,3330861,131672,0,0,0,0,298024032,59380622,1537931,0,43360092,44849379,39722349,21716574,
+0.2,0,4673751,143587,445,6583904,7267629,7294370,9519065,36953382,3787698,13216,0,4686356,5006741,5825469,2251848,

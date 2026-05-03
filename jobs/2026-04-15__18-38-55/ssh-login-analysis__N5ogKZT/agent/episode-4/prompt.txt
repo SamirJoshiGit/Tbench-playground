@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@def8f789607d:/app# grep 'Failed password' /var/log/auth.log | sed 's/.*from \([0-9.]\+\) port.*/\1/' | sort | uniq -c | awk '$1 > 5 {print $2}' | sort > /t
+mp/blocked_ips.txt
+root@def8f789607d:/app#
+
+
+
+
+
+
+

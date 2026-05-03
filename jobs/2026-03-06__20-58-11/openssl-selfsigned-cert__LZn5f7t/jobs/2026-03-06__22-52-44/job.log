@@ -1,0 +1,10 @@
+Trial openssl-selfsigned-cert__6QmEy8V failed: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__6QmEy8V/agent/setup
+Trial openssl-selfsigned-cert__cupUbVv failed: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__cupUbVv/agent/setup
+Trial openssl-selfsigned-cert__BudfYjJ failed: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__BudfYjJ/agent/setup
+Trial openssl-selfsigned-cert__vAnvH9J failed: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__vAnvH9J/agent/setup
+Not retrying trial because the maximum number of retries has been reached
+Not retrying trial because the maximum number of retries has been reached
+Not retrying trial because the maximum number of retries has been reached
+Not retrying trial because the maximum number of retries has been reached
+Trial openssl-selfsigned-cert__QyFxKmh failed: Agent setup failed with exit code 100. See logs in jobs/2026-03-06__22-52-44/openssl-selfsigned-cert__QyFxKmh/agent/setup
+Not retrying trial because the maximum number of retries has been reached

@@ -1,0 +1,27 @@
+{
+    "id": "12eae368-344b-4625-8c0b-d9f431512630",
+    "started_at": "2026-04-15T22:05:28.149870",
+    "finished_at": "2026-04-15T22:13:17.564366",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 1,
+        "evals": {
+            "terminus-2__claude-sonnet-4-20250514__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "RewardFileNotFoundError": [
+                        "test-train-spam__cLu5ivy"
+                    ]
+                }
+            }
+        }
+    }
+}

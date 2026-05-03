@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1777708156.5052311,
+            "stop": 1777708156.5837457
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.01654792500039548,
+                "start": 1777708156.5372324,
+                "stop": 1777708156.583592,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n        \"\"\"Test that the outputs are correct.\"\"\"\n    \n        pred_path = \"/app/predictions.csv\"\n        label_path = \"/tests/expected_labels.csv\"\n    \n        assert os.path.exists(pred_path), \"predictions.csv not found\"\n    \n        def load_labels(path):\n            with open(path, \"r\") as f:\n                reader = csv.DictReader(f)\n                return {row[\"filename\"]: int(row[\"label\"]) for row in reader}\n    \n        def load_predictions(path):\n            with open(path, \"r\") as f:\n                reader = csv.DictReader(f)\n    \n                assert reader.fieldnames is not None, \"predictions.csv is empty\"\n                assert \"filename\" in reader.fieldnames, \"Missing filename column\"\n                assert \"label\" in reader.fieldnames, \"Missing label column\"\n                assert \"score\" in reader.fieldnames, \"Missing score column\"\n    \n                preds = {}\n                for row in reader:\n                    filename = row[\"filename\"]\n                    label = int(row[\"label\"])\n                    score = float(row[\"score\"])\n    \n                    assert label in (0, 1), f\"Invalid label for {filename}: {label}\"\n                    assert 0.0 <= score <= 1.0, f\"Invalid score for {filename}: {score}\"\n    \n                    preds[filename] = {\n                        \"label\": label,\n                        \"score\": score,\n                    }\n    \n                return preds\n    \n        labels_dict = load_labels(label_path)\n        preds_dict = load_predictions(pred_path)\n    \n        assert set(preds_dict.keys()) == set(labels_dict.keys()), \\\n            \"Mismatch between predicted files and expected files\"\n    \n        y_true = []\n        y_pred = []\n        y_score = []\n    \n        for filename in sorted(labels_dict.keys()):\n            y_true.append(labels_dict[filename])\n            y_pred.append(preds_dict[filename][\"label\"])\n            y_score.append(preds_dict[filename][\"score\"])\n    \n        tp = sum((yt == 1 and yp == 1) for yt, yp in zip(y_true, y_pred))\n        fp = sum((yt == 0 and yp == 1) for yt, yp in zip(y_true, y_pred))\n        tn = sum((yt == 0 and yp == 0) for yt, yp in zip(y_true, y_pred))\n        fn = sum((yt == 1 and yp == 0) for yt, yp in zip(y_true, y_pred))\n    \n        precision = tp / (tp + fp) if (tp + fp) else 0.0\n        recall = tp / (tp + fn) if (tp + fn) else 0.0\n        f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0\n    \n        fpr_at_label = fp / (fp + tn) if (fp + tn) else 0.0\n        tpr_at_label = recall\n    \n        # Compute ROC points manually from score thresholds.\n        thresholds = sorted(set(y_score), reverse=True)\n        thresholds = [float(\"inf\")] + thresholds + [float(\"-inf\")]\n    \n        roc_points = []\n        positives = sum(y_true)\n        negatives = len(y_true) - positives\n    \n        for threshold in thresholds:\n            thresh_pred = [1 if s >= threshold else 0 for s in y_score]\n    \n            tp_t = sum((yt == 1 and yp == 1) for yt, yp in zip(y_true, thresh_pred))\n            fp_t = sum((yt == 0 and yp == 1) for yt, yp in zip(y_true, thresh_pred))\n            fn_t = sum((yt == 1 and yp == 0) for yt, yp in zip(y_true, thresh_pred))\n            tn_t = sum((yt == 0 and yp == 0) for yt, yp in zip(y_true, thresh_pred))\n    \n            tpr = tp_t / (tp_t + fn_t) if (tp_t + fn_t) else 0.0\n            fpr = fp_t / (fp_t + tn_t) if (fp_t + tn_t) else 0.0\n    \n            roc_points.append((fpr, tpr, threshold))\n    \n        # Trapezoidal AUC over sorted FPR.\n        roc_sorted = sorted(roc_points, key=lambda x: x[0])\n        auc_value = 0.0\n        for i in range(1, len(roc_sorted)):\n            x0, y0, _ = roc_sorted[i - 1]\n            x1, y1, _ = roc_sorted[i]\n            auc_value += (x1 - x0) * (y0 + y1) / 2\n    \n        print(f\"\\nSamples: {len(y_true)}\")\n        print(f\"Positive ransomware samples: {positives}\")\n        print(f\"Negative benign samples: {negatives}\")\n        print(f\"TP: {tp}, FP: {fp}, TN: {tn}, FN: {fn}\")\n        print(f\"Precision: {precision:.4f}\")\n        print(f\"Recall/TPR at submitted labels: {recall:.4f}\")\n        print(f\"FPR at submitted labels: {fpr_at_label:.4f}\")\n        print(f\"F1 Score: {f1:.4f}\")\n        print(f\"ROC-AUC from scores: {auc_value:.4f}\")\n    \n        print(\"\\nROC_POINTS_CSV_BEGIN\")\n        print(\"threshold,fpr,tpr\")\n        for fpr, tpr, threshold in roc_points:\n            print(f\"{threshold},{fpr:.6f},{tpr:.6f}\")\n        print(\"ROC_POINTS_CSV_END\")\n    \n>       assert f1 >= 0.75, f\"F1 score too low: {f1:.4f}\"\nE       AssertionError: F1 score too low: 0.7324\nE       assert 0.7323943661971831 >= 0.75\n\n/tests/test_outputs.py:122: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "analysis": "Let me get all the files that don't have the standard column ordering to understand this pattern better.",
+  "plan": "I'll identify all files with different column ordering, then examine their characteristics. This seems to be a key distinguishing feature for classification.",
+  "commands": [
+    {
+      "keystrokes": "grep -L \"mem-loads,mem-stores,cache\" test/unlabelled_*.txt\n",
+      "duration": 1.0
+    }
+  ]
+}

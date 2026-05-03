@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# # Verify we have all files
+root@aaa43afc2cf4:/app# echo "Files in test directory: $(ls test/*.txt | wc -l)"
+Files in test directory: 251
+root@aaa43afc2cf4:/app# echo "Predictions in CSV: $(($(wc -l < /app/predictions.csv) - 1))"
+Predictions in CSV: 251
+root@aaa43afc2cf4:/app#
+root@aaa43afc2cf4:/app# # Check some specific cases
+root@aaa43afc2cf4:/app# echo "\nSample classifications:"
+\nSample classifications:
+root@aaa43afc2cf4:/app# grep -E "unlabelled_(002|025|248|249)" /app/predictions.csv
+unlabelled_002.txt,0
+unlabelled_025.txt,3
+unlabelled_248.txt,0
+unlabelled_249.txt,3
+root@aaa43afc2cf4:/app# # Final verification - check the format is exactly correct
+root@aaa43afc2cf4:/app# echo "CSV format check:"
+CSV format check:
+root@aaa43afc2cf4:/app# head -5 /app/predictions.csv
+filename,label
+unlabelled_000.txt,3
+unlabelled_001.txt,3
+unlabelled_002.txt,0
+unlabelled_003.txt,3
+root@aaa43afc2cf4:/app# echo "\nFile exists and is readable:"
+\nFile exists and is readable:
+root@aaa43afc2cf4:/app# ls -la /app/predictions.csv
+-rw-r--r-- 1 root root 5538 May  2 09:06 /app/predictions.csv
+root@aaa43afc2cf4:/app#

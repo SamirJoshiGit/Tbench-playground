@@ -1,0 +1,21 @@
+Current terminal state:
+New Terminal Output:
+
+root@b4b65f2ecc4b:/app# echo ''
+
+root@b4b65f2ecc4b:/app# echo 'SOLUTION: To block port 8080, run the following command on a system with iptables access:'
+SOLUTION: To block port 8080, run the following command on a system with iptables access:
+root@b4b65f2ecc4b:/app# echo 'iptables -A INPUT -p tcp --dport 8080 -j DROP'
+iptables -A INPUT -p tcp --dport 8080 -j DROP
+root@b4b65f2ecc4b:/app# echo ''
+
+root@b4b65f2ecc4b:/app# echo 'This rule adds a DROP target to the INPUT chain for TCP packets destined for port 8080.'
+This rule adds a DROP target to the INPUT chain for TCP packets destined for port 8080.
+root@b4b65f2ecc4b:/app#
+
+
+
+
+
+
+Are you sure you want to mark the task as complete? This will trigger your solution to be graded and you won't be able to make any further corrections. If so, include "task_complete": true in your JSON response again.

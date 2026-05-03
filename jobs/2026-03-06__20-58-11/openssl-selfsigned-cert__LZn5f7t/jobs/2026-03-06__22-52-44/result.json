@@ -1,0 +1,31 @@
+{
+    "id": "581e050b-fcac-4132-9492-6c1a3a9bb11d",
+    "started_at": "2026-03-06T22:52:44.888586",
+    "finished_at": "2026-03-06T22:53:21.942520",
+    "n_total_trials": 5,
+    "stats": {
+        "n_trials": 5,
+        "n_errors": 5,
+        "evals": {
+            "codex__gpt-5.4__terminal-bench": {
+                "n_trials": 0,
+                "n_errors": 5,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "openssl-selfsigned-cert__vAnvH9J",
+                        "openssl-selfsigned-cert__BudfYjJ",
+                        "openssl-selfsigned-cert__6QmEy8V",
+                        "openssl-selfsigned-cert__cupUbVv",
+                        "openssl-selfsigned-cert__QyFxKmh"
+                    ]
+                }
+            }
+        }
+    }
+}

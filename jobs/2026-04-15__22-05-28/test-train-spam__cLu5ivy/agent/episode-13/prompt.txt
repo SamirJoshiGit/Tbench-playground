@@ -1,0 +1,5 @@
+New Terminal Output:
+
+Creating TF-IDF features...
+Killed
+root@f6e430bea919:/app#

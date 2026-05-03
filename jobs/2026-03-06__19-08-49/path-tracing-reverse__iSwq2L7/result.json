@@ -1,0 +1,96 @@
+{
+    "id": "4456910b-9bf3-4fd7-bafe-17d6e2399962",
+    "task_name": "path-tracing-reverse",
+    "trial_name": "path-tracing-reverse__iSwq2L7",
+    "trial_uri": "file:///Users/samirjoshi/samir_user/compsec/lab2/jobs/2026-03-06__19-08-49/path-tracing-reverse__iSwq2L7",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "path-tracing-reverse"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "93852df3e66fe6e3b04e1f1039b06b03d5b1a36787e876a094d6c9011653ffae",
+    "config": {
+        "task": {
+            "path": "path-tracing-reverse",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "path-tracing-reverse__iSwq2L7",
+        "trials_dir": "jobs/2026-03-06__19-08-49",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "5b74c199-73c8-4ef4-8320-15e50d9ce567"
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-03-07T01:11:50.928294Z",
+    "finished_at": "2026-03-07T01:12:39.241941Z",
+    "environment_setup": {
+        "started_at": "2026-03-07T01:11:50.933836Z",
+        "finished_at": "2026-03-07T01:12:13.819400Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-03-07T01:12:13.819505Z",
+        "finished_at": "2026-03-07T01:12:13.819679Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-03-07T01:12:13.819879Z",
+        "finished_at": "2026-03-07T01:12:16.015772Z"
+    },
+    "verifier": {
+        "started_at": "2026-03-07T01:12:16.016245Z",
+        "finished_at": "2026-03-07T01:12:26.797799Z"
+    }
+}

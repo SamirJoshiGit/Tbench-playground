@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@7fa227e228dd:/app# python3 -c "
+> import os
+> import csv
+>
+> # Get list of all files
+> files = [f for f in os.listdir('/app/test/') if f.startswith('unlabelled_') and f.endswith('.txt')]
+> files.sort()
+> print(f'Found {len(files)} files')
+>
+> # Quick analysis of first few files
+> for i in range(3):
+>     filepath = f'/app/test/{files[i]}'
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>     print(f'{files[i]}: {len(lines)} lines, size: {os.path.getsize(filepath)} bytes')
+> "
+Found 252 files
+unlabelled_000.txt: 589 lines, size: 66150 bytes
+unlabelled_001.txt: 3 lines, size: 523 bytes
+unlabelled_002.txt: 3 lines, size: 566 bytes
+root@7fa227e228dd:/app#

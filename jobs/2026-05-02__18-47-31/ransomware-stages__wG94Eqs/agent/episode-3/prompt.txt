@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@39aa3758a67a:/app# ls -la train/benignware/ | wc -l
+54
+root@39aa3758a67a:/app# ls -la train/recon/ | wc -l
+9
+root@39aa3758a67a:/app# ls -la train/exfil/ | wc -l
+70
+root@39aa3758a67a:/app# ls -la train/exec/ | wc -l
+53
+root@39aa3758a67a:/app#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

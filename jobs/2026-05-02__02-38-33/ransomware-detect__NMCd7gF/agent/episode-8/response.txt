@@ -1,0 +1,10 @@
+{
+  "analysis": "Interesting! This small file (unlabelled_008.txt) has only 2 lines but shows VERY high activity in just 0.2 seconds - extremely high instructions (343M), memory stores (58M), and other metrics. This intense burst of activity in a short time could also indicate ransomware. Let me check a few more small files to see if there are different patterns - some might be truly minimal programs.",
+  "plan": "I'll examine a few more small files to understand the different patterns. Then I'll start developing classification criteria. It seems like both very long duration with sustained activity AND very high intensity in short bursts could indicate ransomware, while truly minimal activity might indicate benignware.",
+  "commands": [
+    {
+      "keystrokes": "cat /app/test/unlabelled_012.txt\n",
+      "duration": 0.1
+    }
+  ]
+}

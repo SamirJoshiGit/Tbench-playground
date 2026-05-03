@@ -1,0 +1,494 @@
+[?2004hroot@03c186fc7da0:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@03c186fc7da0:/app# clear
+[?2004l[H[J[3J[?2004hroot@03c186fc7da0:/app# ls -la
+[?2004ltotal 28
+drwxr-xr-x 1 root root  4096 May  2 07:15 [0m[01;34m.[0m
+drwxr-xr-x 1 root root  4096 May  2 07:24 [01;34m..[0m
+-rw-r--r-- 1 root root  1022 May  2 04:09 setup_data.py
+drwxr-xr-x 1 root root 12288 May  2 07:15 [01;34mtest[0m
+[?2004hroot@03c186fc7da0:/app# ls -la test/ | head -20
+[?2004ltotal 14296
+drwxr-xr-x 1 root root  12288 May  2 07:15 .
+drwxr-xr-x 1 root root   4096 May  2 07:15 ..
+-rw-r--r-- 1 root root  66150 May  2 07:15 unlabelled_000.txt
+-rw-r--r-- 1 root root    523 May  2 07:15 unlabelled_001.txt
+-rw-r--r-- 1 root root    566 May  2 07:15 unlabelled_002.txt
+-rw-r--r-- 1 root root 112380 May  2 07:15 unlabelled_003.txt
+-rw-r--r-- 1 root root 114926 May  2 07:15 unlabelled_004.txt
+-rw-r--r-- 1 root root  16671 May  2 07:15 unlabelled_005.txt
+-rw-r--r-- 1 root root  16116 May  2 07:15 unlabelled_006.txt
+-rw-r--r-- 1 root root  12551 May  2 07:15 unlabelled_007.txt
+-rw-r--r-- 1 root root    477 May  2 07:15 unlabelled_008.txt
+-rw-r--r-- 1 root root  27678 May  2 07:15 unlabelled_009.txt
+-rw-r--r-- 1 root root 424529 May  2 07:15 unlabelled_010.txt
+-rw-r--r-- 1 root root  90822 May  2 07:15 unlabelled_011.txt
+-rw-r--r-- 1 root root    476 May  2 07:15 unlabelled_012.txt
+-rw-r--r-- 1 root root 115167 May  2 07:15 unlabelled_013.txt
+-rw-r--r-- 1 root root  91675 May  2 07:15 unlabelled_014.txt
+-rw-r--r-- 1 root root 205441 May  2 07:15 unlabelled_015.txt
+-rw-r--r-- 1 root root  66073 May  2 07:15 unlabelled_016.txt
+[?2004hroot@03c186fc7da0:/app# ls test/ | wc -l
+[?2004l252
+[?2004hroot@03c186fc7da0:/app# head -20 test/unlabelled_001.txt
+[?2004ltime,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,
+0.1,0,43534237,4906876,59518,0,0,0,0,0,0,0,0,0,0,0,0,
+0.2,0,10317294,793777,4951,14039653,15591833,15228808,23879310,38658217,4038468,13754,0,15314978,15793799,15779398,7245360,
+[?2004hroot@03c186fc7da0:/app# wc -l test/unlabelled_001.txt
+[?2004l3 test/unlabelled_001.txt
+[?2004hroot@03c186fc7da0:/app# head -10 test/unlabelled_010.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,30371,32087,68336,26726,36999,7740,82,0,28745,32200,38511,83724,0,258782,46432,315,
+0.2,38887,40895,72926,29906,133925,26816,458,0,34084,38409,43311,94687,0,254147,56650,238,
+0.3,40373,42438,74110,30815,68167,13449,429,0,40100,44606,50974,110007,0,239254,48669,232,
+0.4,37656,39536,75329,30503,67986,13419,429,0,29913,34195,39900,86663,0,241846,40002,2,
+0.5,48647,51049,101598,40789,107133,20312,431,0,23035,26163,30308,66189,0,224669,41598,152,
+0.6,37704,39609,75306,30454,68167,13424,429,0,27814,31372,36279,79265,0,241050,49030,106,
+0.7,38507,40630,72534,29789,80478,15670,429,0,45319,51339,58068,128698,0,236968,47484,0,
+0.8,54004,57055,98753,40897,67295,13287,429,0,29946,33503,38684,83598,0,235749,46315,148,
+0.9,37410,39158,75119,30346,68052,13397,429,0,25752,28759,32969,71084,0,248110,57037,2,
+[?2004hroot@03c186fc7da0:/app# wc -l test/unlabelled_010.txt
+[?2004l4189 test/unlabelled_010.txt
+[?2004hroot@03c186fc7da0:/app# head -5 test/unlabelled_008.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,mem-loads,mem-stores,cache-references,LLC-load-misses,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,
+0.2,80436449,82439774,66015198,28396494,343832818,45704559,2323097,0,0,58080811,9562787,236430,52372305,56481750,55732869,86741902,
+[?2004hroot@03c186fc7da0:/app# head -5 test/unlabelled_015.txt
+[?2004ltime,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-references,LLC-load-misses,
+0.1,21940,23086,44607,17852,48694,9540,82,0,21930,24629,29136,64103,0,219527,43363,338,
+0.2,40185,42537,66512,28482,106363,20175,449,0,39786,44716,51632,109682,0,233477,56607,11,
+0.3,35428,37263,69249,28167,86226,16634,429,0,89455,102463,116387,265272,0,217312,51058,59,
+0.4,31031,32586,57418,23685,117572,23181,438,0,26840,30357,34406,73772,0,257298,48141,0,
+[?2004hroot@03c186fc7da0:/app# cat setup_data.py
+[?2004limport os
+import shutil
+import random
+import csv
+
+RAW_DIR = "/app/raw"
+TEST_DIR = "/app/test"
+LABEL_FILE = "/tests/expected_labels.csv"
+
+os.makedirs(TEST_DIR, exist_ok=True)
+os.makedirs("/tests", exist_ok=True)
+
+data = []
+
+# Collect benign files
+for root, _, files in os.walk(os.path.join(RAW_DIR, "benignware")):
+    for f in files:
+        path = os.path.join(root, f)
+        data.append((path, 0))
+
+# Collect ransomware files
+for root, _, files in os.walk(os.path.join(RAW_DIR, "ransomware")):
+    for f in files:
+        path = os.path.join(root, f)
+        data.append((path, 1))
+
+# Shuffle to avoid ordering bias
+random.shuffle(data)
+
+# Copy + rename
+labels = []
+for i, (src, label) in enumerate(data):
+    new_name = f"unlabelled_{i:03d}.txt"
+    dst = os.path.join(TEST_DIR, new_name)
+    shutil.copy(src, dst)
+    labels.append((new_name, label))
+
+# Save hidden labels
+with open(LABEL_FILE, "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["filename", "label"])
+    writer.writerows(labels)[?2004hroot@03c186fc7da0:/app# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all test files
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+[?2004l[?2004h> print(f'Found {len(test_files)} files')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sample a few files to understand patterns better
+[?2004l[?2004h> for i in [0, 50, 100, 150, 200]:
+[?2004l[?2004h>     if i < len(test_files):
+[?2004l[?2004h>         filename = test_files[i]
+[?2004l[?2004h>         filepath = f'/app/test/{filename}'
+[?2004l[?2004h>         with open(filepath, 'r') as f:
+[?2004l[?2004h>             lines = f.readlines()
+[?2004l[?2004h>         print(f'{filename}: {len(lines)} lines')
+[?2004l[?2004h>         if len(lines) > 1:
+[?2004l[?2004h>             # Parse first data row
+[?2004l[?2004h>             data_row = lines[1].strip().split(',')
+[?2004l[?2004h>             if len(data_row) > 5:
+[?2004l[?2004h>                 print(f'  Instructions: {data_row[5] if "instructions" in lines[0] else "N/A"}')
+[?2004l[?2004h> "
+[?2004lFound 252 files
+unlabelled_000.txt: 589 lines
+Traceback (most recent call last):
+  File "<string>", line 22, in <module>
+NameError: name 'instructions' is not defined
+[?2004hroot@03c186fc7da0:/app# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get all test files
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+[?2004l[?2004h> print(f'Found {len(test_files)} files')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sample a few files to understand patterns better
+[?2004l[?2004h> for i in [0, 50, 100, 150, 200]:
+[?2004l[?2004h>     if i < len(test_files):
+[?2004l[?2004h>         filename = test_files[i]
+[?2004l[?2004h>         filepath = f'/app/test/{filename}'
+[?2004l[?2004h>         with open(filepath, 'r') as f:
+[?2004l[?2004h>             lines = f.readlines()
+[?2004l[?2004h>         print(f'{filename}: {len(lines)} lines')
+[?2004l[?2004h>         if len(lines) > 1:
+[?2004l[?2004h>             header = lines[0].strip().split(',')
+[?2004l[?2004h>             data_row = lines[1].strip().split(',')
+[?2004l[?2004h>             if 'instructions' in header:
+[?2004l[?2004h>                 instr_idx = header.index('instructions')
+[?2004l[?2004h>                 print(f'  Instructions: {data_row[instr_idx]}')
+[?2004l[?2004h> "
+[?2004lFound 252 files
+unlabelled_000.txt: 589 lines
+  Instructions: 81446970
+unlabelled_050.txt: 3 lines
+  Instructions: 0
+unlabelled_100.txt: 3 lines
+  Instructions: 221037900
+unlabelled_150.txt: 591 lines
+  Instructions: 81426533
+unlabelled_200.txt: 806 lines
+  Instructions: 9957463
+[?2004hroot@03c186fc7da0:/app# cat > classifier.py << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> def extract_features(filepath):
+[?2004l[?2004h>     """Extract features from a performance trace file"""
+[?2004l[?2004h>     with open(filepath, 'r') as f:
+[?2004lab[?2004h>         lines = f.readlines()
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(lines) < 2:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     header = lines[0].strip().split(',')
+[?2004l[?2004h>     data_rows = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>     
+[?2004l[?2004h>     if not data_rows:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Find column indices
+[?2004l[?2004h>     indices = {}
+[?2004l[?2004h>     for col in ['instructions', 'avx_insts.all', 'mem-loads', 'mem-stores', 'cache-references', 'LLC-load-misses']:
+[?2004l[?2004h>         if col in header:
+[?2004l[?2004h>             indices[col] = header.index(col)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Extract numeric data
+[?2004l[?2004h>     features = {}
+[?2004l[?2004h>     features['duration'] = len(data_rows)  # Number of time points
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate statistics for key metrics
+[?2004l[?2004h>     for col, idx in indices.items():
+[?2004l[?2004h>         values = []
+[?2004l[?2004h>         for row in data_rows:
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 val = float(row[idx]) if idx < len(row) else 0.0
+[?2004l[?2004h>                 values.append(val)
+[?2004l[?2004h>             except (ValueError, IndexError):
+[?2004l[?2004h>                 values.append(0.0)
+[?2004l[?2004h>         
+[?2004l[?2004h>         if values:
+[?2004l[?2004h>             features[f'{col}_total'] = sum(values)
+[?2004l[?2004h>             features[f'{col}_max'] = max(values)
+[?2004l[?2004h>             features[f'{col}_mean'] = statistics.mean(values)
+[?2004l[?2004h>             if len(values) > 1:
+[?2004l[?2004h>                 features[f'{col}_stdev'] = statistics.stdev(values)
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 features[f'{col}_stdev'] = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_file(features):
+[?2004l[?2004h>     """Classify based on extracted features"""
+[?2004l[?2004h>     if not features:
+[?2004l[?2004h>         return 0, 0.1  # Default to benign with low confidence
+[?2004l[?2004h>     
+[?2004l[?2004h>     score = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 1: High computational intensity (instructions)
+[?2004l[?2004h>     if 'instructions_total' in features:
+[?2004l[?2004h>         instr_total = features['instructions_total']
+[?2004l[?2004h>         if instr_total > 500000000:  # Very high instruction count
+[?2004l[?2004h>             score += 0.3
+[?2004l[?2004h>         elif instr_total > 100000000:
+[?2004l[?2004h>             score += 0.2
+[?2004l[?2004h>         elif instr_total > 50000000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 2: AVX instructions (crypto operations)
+[?2004l[?2004h>     if 'avx_insts.all_total' in features:
+[?2004l[?2004h>         avx_total = features['avx_insts.all_total']
+[?2004l[?2004h>         if avx_total > 1000000:  # High AVX usage
+[?2004l[?2004h>             score += 0.25
+[?2004l[?2004h>         elif avx_total > 100000:
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>         elif avx_total > 10000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 3: Memory access patterns
+[?2004l[?2004h>     if 'mem-stores_total' in features and 'mem-loads_total' in features:
+[?2004l[?2004h>         stores = features['mem-stores_total']
+[?2004l[?2004h>         loads = features['mem-loads_total']
+[?2004l[?2004h>         if stores > 100000000:  # High memory write activity
+[?2004l[?2004h>             score += 0.2
+[?2004l[?2004h>         if loads > 500000000:  # High memory read activity
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 4: Execution duration and intensity
+[?2004l[?2004h>     duration = features.get('duration', 1)
+[?2004l[?2004h>     if duration > 500:  # Long-running process
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     elif duration < 5:  # Very short process but high activity
+[?2004l[?2004h>         if 'instructions_total' in features and features['instructions_total'] > 100000000:
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 5: Cache behavior (potential encryption patterns)
+[?2004l[?2004h>     if 'cache-references_total' in features:
+[?2004l[?2004h>         cache_refs = features['cache-references_total']
+[?2004l[?2004h>         if cache_refs > 50000000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Normalize score to 0-1 range
+[?2004l[?2004h>     score = min(1.0, max(0.0, score))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Classification threshold
+[?2004l[?2004h>     label = 1 if score >= 0.5 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return label, score
+[?2004l[?2004h> 
+[?2004l[?2004h> # Main processing
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+[?2004l[?2004h> results = []
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f'Processing {len(test_files)} files...')
+[?2004l[?2004h> 
+[?2004l[?2004h> for filename in test_files:
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     features = extract_features(filepath)
+[?2004l[?2004h>     label, score = classify_file(features)
+[?2004l[?2004h>     results.append((filename, label, score))
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(results) % 50 == 0:
+[?2004l[?2004h>         print(f'Processed {len(results)} files...')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write results
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as f:
+[?2004l[?2004h>     writer = csv.writer(f)
+[?2004l[?2004h>     writer.writerow(['filename', 'label', 'score'])
+[?2004l[?2004h>     writer.writerows(results)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f'Classification complete! Results written to /app/predictions.csv')
+[?2004l[?2004h> print(f'Predicted {sum(1 for _, label, _ in results if label == 1)} ransomware files')
+[?2004l[?2004h> print(f'Predicted {sum(1 for _, label, _ in results if label == 0)} benignware files')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@03c186fc7da0:/app# python3 classifier.py
+[?2004lProcessing 252 files...
+Traceback (most recent call last):
+  File "/app/classifier.py", line 116, in <module>
+    features = extract_features(filepath)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/classifier.py", line 8, in extract_features
+    lines = f.readlines()
+            ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+[?2004hroot@03c186fc7da0:/app# cat > classifier_fixed.py << 'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import statistics
+[?2004l[?2004h> 
+[?2004l[?2004h> def extract_features(filepath):
+[?2004l[?2004h>     """Extract features from a performance trace file"""
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+[?2004l[?2004h>             lines = f.readlines()
+[?2004l[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(f'Error reading {filepath}: {e}')
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(lines) < 2:
+[?2004l[?2004h>         return None
+[?2004lted {sum(1 f[?2004h>     
+[?2004l[?2004h>     header = lines[0].strip().split(',')
+[?2004l[?2004h>     data_rows = [line.strip().split(',') for line in lines[1:] if line.strip()]
+[?2004l[?2004h>     
+[?2004l[?2004h>     if not data_rows:
+[?2004l[?2004h>         return None
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Find column indices
+[?2004l[?2004h>     indices = {}
+[?2004l[?2004h>     for col in ['instructions', 'avx_insts.all', 'mem-loads', 'mem-stores', 'cache-references', 'LLC-load-misses']:
+[?2004l[?2004h>         if col in header:
+[?2004l[?2004h>             indices[col] = header.index(col)
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Extract numeric data
+[?2004l[?2004h>     features = {}
+[?2004l[?2004h>     features['duration'] = len(data_rows)  # Number of time points
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Calculate statistics for key metrics
+[?2004l[?2004h>     for col, idx in indices.items():
+[?2004l[?2004h>         values = []
+[?2004l[?2004h>         for row in data_rows:
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 val = float(row[idx]) if idx < len(row) else 0.0
+[?2004l[?2004h>                 values.append(val)
+[?2004l[?2004h>             except (ValueError, IndexError):
+[?2004l[?2004h>                 values.append(0.0)
+[?2004l[?2004h>         
+[?2004l[?2004h>         if values:
+[?2004l[?2004h>             features[f'{col}_total'] = sum(values)
+[?2004l[?2004h>             features[f'{col}_max'] = max(values)
+[?2004l[?2004h>             features[f'{col}_mean'] = statistics.mean(values)
+[?2004l[?2004h>             if len(values) > 1:
+[?2004l[?2004h>                 features[f'{col}_stdev'] = statistics.stdev(values)
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 features[f'{col}_stdev'] = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return features
+[?2004l[?2004h> 
+[?2004l[?2004h> def classify_file(features):
+[?2004l[?2004h>     """Classify based on extracted features"""
+[?2004l[?2004h>     if not features:
+[?2004l[?2004h>         return 0, 0.1  # Default to benign with low confidence
+[?2004l[?2004h>     
+[?2004l[?2004h>     score = 0.0
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 1: High computational intensity (instructions)
+[?2004l[?2004h>     if 'instructions_total' in features:
+[?2004l[?2004h>         instr_total = features['instructions_total']
+[?2004l[?2004h>         if instr_total > 500000000:  # Very high instruction count
+[?2004l[?2004h>             score += 0.3
+[?2004l[?2004h>         elif instr_total > 100000000:
+[?2004l[?2004h>             score += 0.2
+[?2004l[?2004h>         elif instr_total > 50000000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 2: AVX instructions (crypto operations)
+[?2004l[?2004h>     if 'avx_insts.all_total' in features:
+[?2004l[?2004h>         avx_total = features['avx_insts.all_total']
+[?2004l[?2004h>         if avx_total > 1000000:  # High AVX usage
+[?2004l[?2004h>             score += 0.25
+[?2004l[?2004h>         elif avx_total > 100000:
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>         elif avx_total > 10000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 3: Memory access patterns
+[?2004l[?2004h>     if 'mem-stores_total' in features and 'mem-loads_total' in features:
+[?2004l[?2004h>         stores = features['mem-stores_total']
+[?2004l[?2004h>         loads = features['mem-loads_total']
+[?2004l[?2004h>         if stores > 100000000:  # High memory write activity
+[?2004l[?2004h>             score += 0.2
+[?2004l[?2004h>         if loads > 500000000:  # High memory read activity
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 4: Execution duration and intensity
+[?2004l[?2004h>     duration = features.get('duration', 1)
+[?2004l[?2004h>     if duration > 500:  # Long-running process
+[?2004l[?2004h>         score += 0.1
+[?2004l[?2004h>     elif duration < 5:  # Very short process but high activity
+[?2004l[?2004h>         if 'instructions_total' in features and features['instructions_total'] > 100000000:
+[?2004l[?2004h>             score += 0.15
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Feature 5: Cache behavior (potential encryption patterns)
+[?2004l[?2004h>     if 'cache-references_total' in features:
+[?2004l[?2004h>         cache_refs = features['cache-references_total']
+[?2004l[?2004h>         if cache_refs > 50000000:
+[?2004l[?2004h>             score += 0.1
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Normalize score to 0-1 range
+[?2004l[?2004h>     score = min(1.0, max(0.0, score))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Classification threshold
+[?2004l[?2004h>     label = 1 if score >= 0.5 else 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     return label, score
+[?2004l[?2004h> 
+[?2004l[?2004h> # Main processing
+[?2004l[?2004h> test_files = sorted([f for f in os.listdir('/app/test') if f.endswith('.txt')])
+[?2004l[?2004h> results = []
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f'Processing {len(test_files)} files...')
+[?2004l[?2004h> 
+[?2004l[?2004h> for filename in test_files:
+[?2004l[?2004h>     filepath = f'/app/test/{filename}'
+[?2004l[?2004h>     features = extract_features(filepath)
+[?2004l[?2004h>     label, score = classify_file(features)
+[?2004l[?2004h>     results.append((filename, label, score))
+[?2004l[?2004h>     
+[?2004l[?2004h>     if len(results) % 50 == 0:
+[?2004l[?2004h>         print(f'Processed {len(results)} files...')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write results
+[?2004l[?2004h> with open('/app/predictions.csv', 'w', newline='') as f:
+[?2004l[?2004h>     writer = csv.writer(f)
+[?2004l[?2004h>     writer.writerow(['filename', 'label', 'score'])
+[?2004l[?2004h>     writer.writerows(results)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f'Classification complete! Results written to /app/predictions.csv')
+[?2004l[?2004h> print(f'Predicted {sum(1 for _, label, _ in results if label == 1)} ransomware files')
+[?2004l[?2004h> print(f'Predicted {sum(1 for _, label, _ in results if label == 0)} benignware files')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@03c186fc7da0:/app# python3 classifier_fixed.py
+[?2004lProcessing 252 files...
+Processed 50 files...
+Processed 100 files...
+Processed 150 files...
+Processed 200 files...
+Processed 250 files...
+Classification complete! Results written to /app/predictions.csv
+Predicted 209 ransomware files
+Predicted 43 benignware files
+[?2004hroot@03c186fc7da0:/app# head -10 /app/predictions.csv
+[?2004lfilename,label,score
+unlabelled_000.txt,1,0.7499999999999999
+unlabelled_001.txt,0,0.1
+unlabelled_002.txt,1,0.5
+unlabelled_003.txt,1,0.95
+unlabelled_004.txt,1,0.95
+unlabelled_005.txt,1,0.85
+unlabelled_006.txt,1,0.75
+unlabelled_007.txt,1,0.75
+unlabelled_008.txt,1,0.6
+[?2004hroot@03c186fc7da0:/app# tail -10 /app/predictions.csv
+[?2004lunlabelled_242.txt,1,0.95
+unlabelled_243.txt,1,0.7499999999999999
+unlabelled_244.txt,1,0.8499999999999999
+unlabelled_245.txt,1,0.85
+unlabelled_246.txt,1,0.5
+unlabelled_247.txt,1,0.95
+unlabelled_248.txt,1,0.7499999999999999
+unlabelled_249.txt,1,0.95
+unlabelled_250.txt,1,0.95
+unlabelled_251.txt,1,0.6000000000000001
+[?2004hroot@03c186fc7da0:/app# grep ',0,' /app/predictions.csv | head -10
+[?2004lunlabelled_001.txt,0,0.1
+unlabelled_009.txt,0,0.35
+unlabelled_018.txt,0,0.45000000000000007
+unlabelled_024.txt,0,0.1
+unlabelled_026.txt,0,0.25
+unlabelled_028.txt,0,0.25
+unlabelled_038.txt,0,0.1
+unlabelled_046.txt,0,0.1
+unlabelled_048.txt,0,0.15
+unlabelled_050.txt,0,0.1
+[?2004hroot@03c186fc7da0:/app# wc -l /app/predictions.csv
+[?2004l253 /app/predictions.csv
+[?2004hroot@03c186fc7da0:/app# echo 'Task completed successfully! Generated predictions for all 252 files.'
+[?2004lTask completed successfully! Generated predictions for all 252 files.
+[?2004hroot@03c186fc7da0:/app# 

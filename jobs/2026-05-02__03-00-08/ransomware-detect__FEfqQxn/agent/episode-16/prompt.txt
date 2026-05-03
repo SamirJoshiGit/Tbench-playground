@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@60c2d614bf1b:/app# grep ',1,' /app/predictions.csv | wc -l
+79
+root@60c2d614bf1b:/app#

@@ -1,0 +1,183 @@
+New Terminal Output:
+
+root@edf16d5aa623:/app# python3 << 'EOF'
+> import os
+> import csv
+> import glob
+> import statistics
+> import math
+>
+> def analyze_file(filepath):
+file>     """Analyze a single performance trace file and return features"""
+>     with open(filepath, 'r') as f:
+>         lines = f.readlines()
+>
+>     if len(lines) < 2:
+  results.append({
+    >         return None
+>
+>     # Parse header and data
+>     header = lines[0].strip().split(',')
+>     data_lines = [line.strip().split(',') for line in lines[1:] if line.strip()]
+>
+>     if not data_lines:
+>         return None
+>
+>     # Convert to numeric data
+>     try:
+>         data = []
+with open('>         for line in data_lines:
+>             row = [float(x) if x else 0.0 for x in line]
+>             data.append(row)
+D>     except ValueError:
+>         return None
+>
+>     # Calculate features
+>     duration = len(data) * 0.1
+>
+>     # Find column indices
+>     col_indices = {}
+>     for i, col in enumerate(header):
+>         col = col.strip()
+edictio>         if 'instructions' in col:
+>             col_indices['instructions'] = i
+ti>         elif 'avx_insts' in col:
+>             col_indices['avx'] = i
+>         elif 'mem-stores' in col:
+>             col_indices['mem_stores'] = i
+>         elif 'mem-loads' in col:
+>             col_indices['mem_loads'] = i
+>         elif 'cache-references' in col:
+>             col_indices['cache_refs'] = i
+>
+>     features = {
+>         'duration': duration,
+>         'num_samples': len(data)
+>     }
+>
+>     # Calculate metrics
+>     if 'instructions' in col_indices:
+>         instr_values = [row[col_indices['instructions']] for row in data]
+>         features['avg_instructions'] = statistics.mean(instr_values)
+>         features['max_instructions'] = max(instr_values)
+>         features['total_instructions'] = sum(instr_values)
+>         features['instruction_variance'] = statistics.variance(instr_values) if len(instr_values) > 1 else 0
+>
+>     if 'avx' in col_indices:
+>         avx_values = [row[col_indices['avx']] for row in data]
+>         features['avg_avx'] = statistics.mean(avx_values)
+>         features['total_avx'] = sum(avx_values)
+>         features['max_avx'] = max(avx_values)
+>
+>     if 'mem_stores' in col_indices:
+>         store_values = [row[col_indices['mem_stores']] for row in data]
+>         features['avg_mem_stores'] = statistics.mean(store_values)
+>         features['total_mem_stores'] = sum(store_values)
+>
+>     if 'mem_loads' in col_indices:
+>         load_values = [row[col_indices['mem_loads']] for row in data]
+>         features['avg_mem_loads'] = statistics.mean(load_values)
+>
+>     return features
+>
+> def classify_ransomware(features):
+>     """Classify based on features and return (label, score)"""
+>     if not features:
+>         return 0, 0.1
+>
+>     score = 0.0
+>
+>     # Duration factor - longer running programs more likely to be ransomware
+>     duration = features.get('duration', 0)
+>     if duration > 60:  # Very long running
+>         score += 0.4
+>     elif duration > 30:  # Long running
+>         score += 0.25
+>     elif duration > 10:  # Medium running
+>         score += 0.1
+>     elif duration < 1:  # Very short - likely benign
+>         score -= 0.2
+>
+>     # AVX instructions factor - high crypto usage
+>     avg_avx = features.get('avg_avx', 0)
+>     total_avx = features.get('total_avx', 0)
+>
+>     if avg_avx > 100000:  # Very high AVX usage
+>         score += 0.3
+>     elif avg_avx > 10000:  # High AVX usage
+>         score += 0.2
+>     elif avg_avx > 1000:  # Moderate AVX usage
+>         score += 0.1
+>
+>     # Sustained high activity
+>     avg_instructions = features.get('avg_instructions', 0)
+>     if avg_instructions > 50000000 and duration > 10:
+>         score += 0.2
+>
+>     # Memory operations intensity
+>     avg_mem_stores = features.get('avg_mem_stores', 0)
+>     if avg_mem_stores > 10000000:
+>         score += 0.1
+>
+>     # Very high burst activity in short time (suspicious)
+>     if duration < 1 and avg_instructions > 200000000:
+>         score += 0.3
+>
+>     # Normalize score to 0-1 range
+>     score = max(0.0, min(1.0, score))
+>
+>     # Classify: >0.5 = ransomware
+>     label = 1 if score > 0.5 else 0
+>
+>     return label, score
+>
+> # Process all files
+> test_files = sorted(glob.glob('/app/test/unlabelled_*.txt'))
+> results = []
+>
+> print(f"Processing {len(test_files)} files...")
+>
+> for i, filepath in enumerate(test_files):
+>     filename = os.path.basename(filepath)
+>     features = analyze_file(filepath)
+>     label, score = classify_ransomware(features)
+>
+>     results.append({
+>         'filename': filename,
+>         'label': label,
+>         'score': round(score, 3)
+>     })
+>
+>     if i < 10:  # Show first 10 for debugging
+>         print(f"{filename}: label={label}, score={score:.3f}, duration={features.get('duration', 0):.1f}s")
+>
+> # Write predictions.csv
+> with open('/app/predictions.csv', 'w', newline='') as csvfile:
+>     fieldnames = ['filename', 'label', 'score']
+>     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+>
+>     writer.writeheader()
+>     for result in results:
+>         writer.writerow(result)
+>
+> print(f"\nGenerated predictions for {len(results)} files")
+> print(f"Ransomware predictions: {sum(1 for r in results if r['label'] == 1)}")
+> print(f"Benignware predictions: {sum(1 for r in results if r['label'] == 0)}")
+> EOF
+Processing 252 files...
+unlabelled_000.txt: label=0, score=0.450, duration=58.8s
+unlabelled_001.txt: label=0, score=0.000, duration=0.2s
+unlabelled_002.txt: label=0, score=0.200, duration=0.2s
+unlabelled_003.txt: label=1, score=0.600, duration=100.6s
+unlabelled_004.txt: label=1, score=0.600, duration=100.2s
+unlabelled_005.txt: label=1, score=0.600, duration=16.6s
+unlabelled_006.txt: label=1, score=0.600, duration=13.4s
+unlabelled_007.txt: label=1, score=0.600, duration=11.0s
+unlabelled_008.txt: label=0, score=0.500, duration=0.1s
+unlabelled_009.txt: label=0, score=0.100, duration=29.5s
+Traceback (most recent call last):
+  File "<stdin>", line 138, in <module>
+  File "<stdin>", line 10, in analyze_file
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 3131: invalid start byte
+root@edf16d5aa623:/app#

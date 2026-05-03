@@ -1,0 +1,55 @@
+Trial ssh-login-analysis__Bk2BCS8 failed: Docker compose command failed for environment ssh-login-analysis. Command: docker compose -p ssh-login-analysis__bk2bcs8 --project-directory /Users/samirjoshi/samir_user/compsec/lab2/ssh-login-analysis/environment -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/samirjoshi/samir_user/compsec/lab2/venv/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image hb__ssh-login-analysis Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 618B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 198B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 ...
+
+#4 [auth] library/ubuntu:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:84e77dee7d1bc93fb029a45e3c6cb9d8aa4831ccfcc7103d36e876938d28895b
+#6 DONE 0.0s
+
+#7 [2/4] WORKDIR /app
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [4/4] COPY auth.log /app/auth.logs
+#9 ERROR: failed to calculate checksum of ref 4018c4d0-8afe-4e4e-bcd5-dd2723c051e5::5m5mm01kp31gpfv8zv669vs4f: "/auth.log": not found
+
+#10 [3/4] RUN apt-get update && apt-get install -y bash coreutils grep gawk && rm -rf /var/lib/apt/lists/*
+#10 CANCELED
+------
+ > [4/4] COPY auth.log /app/auth.logs:
+------
+Dockerfile:7
+
+--------------------
+
+   5 |     RUN apt-get update && apt-get install -y bash coreutils grep gawk && rm -rf /var/lib/apt/lists/*
+
+   6 |     
+
+   7 | >>> COPY auth.log /app/auth.logs
+
+--------------------
+
+failed to solve: failed to compute cache key: failed to calculate checksum of ref 4018c4d0-8afe-4e4e-bcd5-dd2723c051e5::5m5mm01kp31gpfv8zv669vs4f: "/auth.log": not found
+
+. Stderr: None. 

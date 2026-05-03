@@ -1,0 +1,33 @@
+{
+    "id": "16c6979c-5daf-4eca-85ec-b617001f9f93",
+    "started_at": "2026-03-06T20:55:02.932696",
+    "finished_at": "2026-03-06T20:56:12.822807",
+    "n_total_trials": 5,
+    "stats": {
+        "n_trials": 5,
+        "n_errors": 0,
+        "evals": {
+            "terminus-2__terminal-bench": {
+                "n_trials": 5,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "openssl-selfsigned-cert__n4b9cKY",
+                            "openssl-selfsigned-cert__9dL39Dr",
+                            "openssl-selfsigned-cert__sh2Udzm",
+                            "openssl-selfsigned-cert__4mp3Ere",
+                            "openssl-selfsigned-cert__GPWu9GG"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        }
+    }
+}

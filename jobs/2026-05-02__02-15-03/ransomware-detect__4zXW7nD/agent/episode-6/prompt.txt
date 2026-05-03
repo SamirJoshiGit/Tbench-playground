@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@639bc1dda133:/app# wc -l /app/test/unlabelled_*.txt | head -20
+     589 /app/test/unlabelled_000.txt
+       3 /app/test/unlabelled_001.txt
+       3 /app/test/unlabelled_002.txt
+    1007 /app/test/unlabelled_003.txt
+    1003 /app/test/unlabelled_004.txt
+     167 /app/test/unlabelled_005.txt
+     135 /app/test/unlabelled_006.txt
+     111 /app/test/unlabelled_007.txt
+       2 /app/test/unlabelled_008.txt
+     296 /app/test/unlabelled_009.txt
+    4189 /app/test/unlabelled_010.txt
+     789 /app/test/unlabelled_011.txt
+       2 /app/test/unlabelled_012.txt
+    1007 /app/test/unlabelled_013.txt
+     810 /app/test/unlabelled_014.txt
+    1755 /app/test/unlabelled_015.txt
+     589 /app/test/unlabelled_016.txt
+    1007 /app/test/unlabelled_017.txt
+       2 /app/test/unlabelled_018.txt
+     116 /app/test/unlabelled_019.txt
+root@639bc1dda133:/app#

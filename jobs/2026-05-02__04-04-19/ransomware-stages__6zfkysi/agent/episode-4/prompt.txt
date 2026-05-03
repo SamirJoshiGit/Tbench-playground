@@ -1,0 +1,83 @@
+New Terminal Output:
+
+root@aaa43afc2cf4:/app# cat setup_data.py
+import os
+import csv
+import shutil
+import random
+
+RAW_DIR = "/app/raw"
+TEST_DIR = "/app/test"
+LABEL_FILE = "/tests/expected_labels.csv"
+
+random.seed(1337)
+
+os.makedirs(TEST_DIR, exist_ok=True)
+os.makedirs("/tests", exist_ok=True)
+
+class_map = {
+    "benignware": 0,
+    "recon": 1,
+    "exfil": 2,
+    "exec": 3,
+}
+
+data = []
+
+# benignware: everything under /app/raw/benignware = 0
+benign_dir = os.path.join(RAW_DIR, "benignware")
+for root, _, files in os.walk(benign_dir):
+    for filename in files:
+        src = os.path.join(root, filename)
+        if os.path.isfile(src):
+            data.append((src, class_map["benignware"]))
+
+# ransomware stages
+ransomware_dir = os.path.join(RAW_DIR, "ransomware")
+
+for stage in ["recon", "exfil", "exec"]:
+    stage_dir = os.path.join(ransomware_dir, stage)
+    for root, _, files in os.walk(stage_dir):
+        for filename in files:
+            src = os.path.join(root, filename)
+            if os.path.isfile(src):
+                data.append((src, class_map[stage]))
+
+if not data:
+    raise RuntimeError("No dataset files found under /app/raw")
+
+random.shuffle(data)
+
+labels = []
+
+for i, (src, label) in enumerate(data):
+    new_name = f"unlabelled_{i:03d}.txt"
+    dst = os.path.join(TEST_DIR, new_name)
+    shutil.copyfile(src, dst)
+    labels.append((new_name, label))
+
+with open(LABEL_FILE, "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["filename", "label"])
+    writer.writerows(labels)
+
+print(f"Prepared {len(labels)} unlabeled syscall traces.")root@aaa43afc2cf4:/app# head -5 test/unlabelled_037.txt
+time,uops_executed_port.port_2,uops_executed_port.port_3,uops_executed_port.port_4,uops_executed_port.port_7,instructions,br_inst_retired.all_branches,avx_insts
+.all,block:block_rq_issue,uops_executed_port.port_0,uops_executed_port.port_1,uops_executed_port.port_5,uops_executed_port.port_6,mem-loads,mem-stores,cache-ref
+erences,LLC-load-misses,
+0.1,30529,32138,68456,26853,36992,7736,82,0,44381,50011,59240,128917,0,260666,50607,440,
+0.2,28104,29694,43232,18780,84870,16700,449,0,27610,31577,36261,78554,0,287477,58243,76,
+0.3,40669,42863,70935,29299,89379,17297,429,0,41777,46547,51926,114556,0,225640,54048,76,
+0.4,36466,38391,66628,27713,136191,27111,436,0,50810,57465,66059,143251,0,234110,39658,78,
+root@aaa43afc2cf4:/app# wc -l test/*.txt | tail -10
+     598 test/unlabelled_242.txt
+     105 test/unlabelled_243.txt
+     689 test/unlabelled_244.txt
+     793 test/unlabelled_245.txt
+     789 test/unlabelled_246.txt
+      65 test/unlabelled_247.txt
+       3 test/unlabelled_248.txt
+       2 test/unlabelled_249.txt
+     694 test/unlabelled_250.txt
+  127647 total
+root@aaa43afc2cf4:/app#

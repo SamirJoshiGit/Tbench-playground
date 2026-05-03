@@ -1,0 +1,42 @@
+thread 'main' panicked at /build/rustc-ntAYxy/rustc-1.75.0+dfsg0ubuntu1/compiler/rustc_interface/src/util.rs:80:14:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+stack backtrace:
+   0:     0x7fdd31b9efab - <std::sys_common::backtrace::_print::DisplayBacktrace as core::fmt::Display>::fmt::hf2d48dfeb5948660
+   1:     0x7fdd31c12a40 - core::fmt::write::h4d5f6025aa566322
+   2:     0x7fdd31b8b4fd - <unknown>
+   3:     0x7fdd31b9ed94 - <unknown>
+   4:     0x7fdd31bdc0aa - <unknown>
+   5:     0x7fdd31bdbd4d - std::panicking::default_hook::h7b29000c631cc719
+   6:     0x7fdd3245ef07 - <unknown>
+   7:     0x7fdd31bdc77a - std::panicking::rust_panic_with_hook::h2a988919dd121561
+   8:     0x7fdd31b9f44e - <unknown>
+   9:     0x7fdd31b9f1c6 - <unknown>
+  10:     0x7fdd31bdc332 - rust_begin_unwind
+  11:     0x7fdd31b80ca5 - core::panicking::panic_fmt::hef0307862026e6f9
+  12:     0x7fdd31b81543 - core::result::unwrap_failed::h8393ef8d489acb45
+  13:     0x7fdd323f15c4 - <unknown>
+  14:     0x7fdd32427ffb - <unknown>
+  15:     0x7fdd32454017 - <unknown>
+  16:     0x7fdd323ff49d - <rustc_driver_impl[31f5ca5130f5c672]::RunCompiler>::run
+  17:     0x7fdd323f17fa - <unknown>
+  18:     0x7fdd32407e1e - rustc_driver_impl[31f5ca5130f5c672]::main
+  19:     0x55a5093fc197 - <unknown>
+  20:     0x55a5093fc163 - <unknown>
+  21:     0x55a5093fc179 - <unknown>
+  22:     0x7fdd31bdc0e4 - <unknown>
+  23:     0x7fdd31bb6bbb - std::rt::lang_start_internal::h8fc8e9636333b06e
+  24:     0x55a5093fc15e - <unknown>
+  25:     0x7fdd3195b1ca - <unknown>
+  26:     0x7fdd3195b28b - __libc_start_main
+  27:     0x55a5093fc065 - <unknown>
+  28:                0x0 - <unknown>
+
+error: the compiler unexpectedly panicked. this is a bug.
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball) running on x86_64-unknown-linux-gnu
+
+query stack during panic:
+end of query stack
+/solution/solve.sh: line 735: ./main: No such file or directory
